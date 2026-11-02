@@ -1345,6 +1345,12 @@ function renderStudioViewportHtml(p) {
         <span>EXPLORE CASE STUDY</span>
         <span class="btn-arrow"><svg class="btn-arrow-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17l10-10M7 7h10v10"/></svg></span>
       </button>
+      ${(p.id === "tasksync" || (p.title && p.title.toLowerCase().includes("tasksync"))) ? `
+      <a href="tasksync-prototype.html" target="_blank" class="studio-cta-btn studio-proto-btn" style="text-decoration:none; background:#3E79F7; color:#FFFFFF; margin-left:10px; display:inline-flex; align-items:center; gap:6px;" onclick="event.stopPropagation();" title="Mở bản mẫu tương tác 20 màn hình bấm thử được">
+        <span>📱 MỞ PROTOTYPE</span>
+        <span class="btn-arrow"><svg class="btn-arrow-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l10-10M7 7h10v10"/></svg></span>
+      </a>` : ""}
+
     </div>
   `;
 }
@@ -2098,7 +2104,22 @@ function openCaseStudyFullscreen(id, event) {
 
   // Populate content
   const docHtml = (p.content && p.content.trim()) ? p.content : getStarterDocContent(p);
-  content.innerHTML = docHtml;
+  const protoBanner = (p.id === "tasksync" || (p.title && p.title.toLowerCase().includes("tasksync"))) ? `
+    <div class="cs-proto-banner" style="margin-bottom:28px; padding:18px 22px; background:linear-gradient(135deg, #1E293B 0%, #0F172A 100%); border:2px solid #3E79F7; border-radius:18px; display:flex; align-items:center; justify-content:space-between; gap:16px; box-shadow:0 12px 30px rgba(62,121,247,0.25);">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div style="width:44px; height:44px; border-radius:12px; background:#3E79F7; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0;">📱</div>
+        <div>
+          <div style="font-size:16px; font-weight:700; color:#FFFFFF; margin-bottom:3px;">Interactive Mobile Prototype (20 Màn hình)</div>
+          <div style="font-size:13px; color:#94A3B8;">Trải nghiệm bấm thử như app thật trên khung iPhone 16 Pro với đầy đủ luồng nghiệp vụ</div>
+        </div>
+      </div>
+      <a href="tasksync-prototype.html" target="_blank" class="btn" style="background:#3E79F7; color:#FFFFFF; font-weight:700; text-decoration:none; padding:10px 18px; border-radius:10px; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; border:1px solid rgba(255,255,255,0.2);">
+        <span>MỞ PROTOTYPE</span>
+        <span>↗</span>
+      </a>
+    </div>
+  ` : "";
+  content.innerHTML = protoBanner + docHtml;
 
   // Determine origin coordinates for zoom animation
   let originX = window.innerWidth / 2;

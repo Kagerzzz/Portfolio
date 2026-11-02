@@ -1,0 +1,540 @@
+/* ==========================================================================
+   TaskSync Interactive Mobile Prototype: Presentation Shell Stylesheet
+   ========================================================================== */
+
+:root {
+  --proto-bg: #070A10;
+  --proto-surface: rgba(15, 23, 42, 0.85);
+  --proto-border: rgba(255, 255, 255, 0.08);
+  --proto-accent: #3E79F7;
+  --proto-accent-glow: rgba(62, 121, 247, 0.35);
+  --proto-text: #F1F5F9;
+  --proto-muted: #94A3B8;
+  --chassis-border: #2B303C;
+  --chassis-metal: #1A1E29;
+  --phone-scale: 1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--proto-bg);
+  background-image: 
+    radial-gradient(circle at 20% 15%, rgba(62, 121, 247, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(123, 44, 191, 0.10) 0%, transparent 50%),
+    linear-gradient(180deg, #070A10 0%, #0B101D 100%);
+  color: var(--proto-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* ==========================================================================
+   Top Studio Navigation Bar
+   ========================================================================== */
+.proto-topbar {
+  height: 64px;
+  background: rgba(11, 16, 29, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--proto-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 100;
+  position: sticky;
+  top: 0;
+}
+
+.proto-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.proto-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #CBD5E1;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.proto-back-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateX(-2px);
+}
+
+.proto-title-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.proto-app-name {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: #FFFFFF;
+}
+
+.proto-status-pill {
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(0, 186, 136, 0.15);
+  color: #00F5D4;
+  border: 1px solid rgba(0, 186, 136, 0.3);
+  padding: 3px 9px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.proto-status-pill::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00F5D4;
+  box-shadow: 0 0 6px #00F5D4;
+  animation: protoDotPulse 1.4s infinite;
+}
+
+@keyframes protoDotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.proto-topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.proto-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--proto-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.18s ease;
+}
+
+.proto-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.proto-btn.active {
+  background: var(--proto-accent);
+  border-color: var(--proto-accent);
+  color: #FFFFFF;
+  box-shadow: 0 0 14px var(--proto-accent-glow);
+}
+
+.proto-btn.tour-btn {
+  background: linear-gradient(135deg, #4A56E2 0%, #3D7BEF 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+}
+
+.proto-btn.tour-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Main Studio Layout
+   ========================================================================== */
+.proto-main-stage {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Sidebar Navigator */
+.proto-sidebar {
+  width: 320px;
+  background: rgba(11, 16, 29, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-right: 1px solid var(--proto-border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 40;
+}
+
+.proto-sidebar.collapsed {
+  margin-left: -320px;
+}
+
+.proto-sidebar-header {
+  padding: 16px 18px 12px;
+  border-bottom: 1px solid var(--proto-border);
+}
+
+.proto-sidebar-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--proto-muted);
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.proto-flow-chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.proto-flow-chip {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--proto-muted);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+
+.proto-flow-chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.proto-flow-chip.active {
+  background: rgba(62, 121, 247, 0.18);
+  border-color: rgba(62, 121, 247, 0.4);
+  color: #60A5FA;
+}
+
+.proto-screen-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.proto-screen-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #CBD5E1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.proto-screen-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #FFFFFF;
+}
+
+.proto-screen-item.active {
+  background: rgba(62, 121, 247, 0.15);
+  border-color: rgba(62, 121, 247, 0.35);
+  color: #FFFFFF;
+}
+
+.proto-screen-icon {
+  font-size: 16px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 7px;
+  flex-shrink: 0;
+}
+
+.proto-screen-item.active .proto-screen-icon {
+  background: #3E79F7;
+  color: #FFFFFF;
+}
+
+.proto-screen-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.proto-screen-name {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.proto-screen-flow {
+  font-size: 11px;
+  color: var(--proto-muted);
+}
+
+.proto-sidebar-footer {
+  padding: 14px 16px;
+  border-top: 1px solid var(--proto-border);
+  background: rgba(7, 10, 16, 0.4);
+}
+
+.proto-tip-box {
+  background: rgba(62, 121, 247, 0.08);
+  border: 1px solid rgba(62, 121, 247, 0.2);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 11.5px;
+  color: #93C5FD;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   Center Viewport & iPhone 16 Pro Frame
+   ========================================================================== */
+.proto-center-canvas {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  position: relative;
+  overflow: auto;
+}
+
+.phone-wrapper {
+  position: relative;
+  transform: scale(var(--proto-scale));
+  transform-origin: center center;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Titanium Chassis */
+.iphone-frame {
+  width: 399px;
+  height: 836px;
+  background: #000000;
+  border-radius: 54px;
+  border: 12px solid var(--chassis-border);
+  box-shadow: 
+    0 40px 100px -20px rgba(0, 0, 0, 0.75),
+    0 15px 35px -5px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 0 0 2px #07090F;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hardware Buttons */
+.iphone-frame::before {
+  content: '';
+  position: absolute;
+  top: 115px;
+  left: -15px;
+  width: 4px;
+  height: 28px;
+  background: #383E4C;
+  border-radius: 2px 0 0 2px;
+  box-shadow: -1px 0 2px rgba(0,0,0,0.4);
+}
+
+.iphone-frame::after {
+  content: '';
+  position: absolute;
+  top: 165px;
+  left: -15px;
+  width: 4px;
+  height: 52px;
+  background: #383E4C;
+  border-radius: 2px 0 0 2px;
+  box-shadow: -1px 0 2px rgba(0,0,0,0.4);
+}
+
+.power-button {
+  position: absolute;
+  top: 175px;
+  right: -15px;
+  width: 4px;
+  height: 72px;
+  background: #383E4C;
+  border-radius: 0 2px 2px 0;
+  box-shadow: 1px 0 2px rgba(0,0,0,0.4);
+}
+
+/* Interactive Dynamic Island */
+.dynamic-island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 108px;
+  height: 28px;
+  background: #000000;
+  border-radius: 20px;
+  z-index: 100;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  transition: width 0.32s cubic-bezier(0.16, 1, 0.3, 1), height 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.32s cubic-bezier(0.16, 1, 0.3, 1), padding 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dynamic-island.expanded {
+  width: 280px;
+  height: 56px;
+  border-radius: 28px;
+  padding: 0 16px;
+  background: #080A0F;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.dynamic-island-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.dynamic-island-collapsed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.dynamic-island-camera {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #05070A;
+  box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.4);
+}
+
+.dynamic-island.expanded .dynamic-island-collapsed {
+  display: none;
+}
+
+.dynamic-island-expanded-view {
+  display: none;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+}
+
+.dynamic-island.expanded .dynamic-island-expanded-view {
+  display: flex;
+}
+
+/* Inner Screen Viewport */
+.phone-viewport {
+  width: 375px;
+  height: 812px;
+  background: #F8F9FD;
+  position: relative;
+  overflow: hidden;
+  border-radius: 42px;
+}
+
+/* iOS Floating Toast Notification */
+.proto-toast {
+  position: absolute;
+  top: 48px;
+  left: 16px;
+  right: 16px;
+  background: rgba(15, 23, 42, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #FFFFFF;
+  padding: 12px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+  font-size: 12.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 99;
+  transform: translateY(-80px);
+  opacity: 0;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
+  pointer-events: none;
+}
+
+.proto-toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Responsive Fullscreen Mode (No Frame) */
+body.fullscreen-mode .iphone-frame {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  width: 375px;
+  height: 812px;
+}
+
+body.fullscreen-mode .iphone-frame::before,
+body.fullscreen-mode .iphone-frame::after,
+body.fullscreen-mode .power-button {
+  display: none;
+}
+
+/* Responsive on Mobile Devices */
+@media (max-width: 900px) {
+  .proto-sidebar {
+    position: fixed;
+    top: 64px;
+    bottom: 0;
+    left: 0;
+    box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+  }
+}

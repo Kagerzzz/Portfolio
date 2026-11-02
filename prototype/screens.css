@@ -1,0 +1,3894 @@
+/* ==========================================================================
+   TaskSync Interactive Prototype: Compiled Stylesheet
+   ========================================================================== */
+
+/* Base Design System Tokens & Global Component Styles */
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    .screen-view {
+      width: 375px;
+      height: 812px;
+      background: #F8F9FD;
+      color: #222B45;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .status-bar {
+      height: 44px;
+      padding: 12px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #222B45;
+      z-index: 50;
+      flex-shrink: 0;
+    }
+    .status-bar.white-text { color: #FFFFFF !important; }
+    .status-bar.white-text svg path,
+    .status-bar.white-text svg rect { fill: #FFFFFF !important; stroke: #FFFFFF !important; }
+    .status-icons { display: flex; align-items: center; gap: 6px; }
+
+    .home-indicator {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 4px;
+      background: #222B45;
+      border-radius: 2px;
+      z-index: 60;
+    }
+    .home-indicator.white-bar { background: #FFFFFF !important; }
+
+    .nav-header {
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      border-bottom: 1px solid #EDF1F7;
+    }
+    .nav-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .back-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+    .nav-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #222B45;
+      letter-spacing: -0.2px;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #8F9CAE;
+    }
+
+    .tab-strip {
+      height: 44px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #EDF1F7;
+      flex-shrink: 0;
+    }
+    .tab-item {
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #8F9CAE;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+    }
+    .tab-item.active {
+      color: #3E79F7;
+      font-weight: 600;
+      border-bottom: 2px solid #3E79F7;
+    }
+    .tab-right-dropdown {
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 500;
+      color: #3E79F7;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .content-area {
+      flex: 1;
+      padding: 16px;
+      overflow-y: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .task-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid #F1F3F9;
+    }
+    .task-card.border-blue { border-bottom: 2.5px solid #4E6AF3; }
+    .task-card.border-orange { border-bottom: 2.5px solid #FF8A00; }
+    .task-card.border-green { border-bottom: 2.5px solid #00BA88; }
+    .task-card.border-purple { border-bottom: 2.5px solid #7B2CBF; }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #222B45;
+      line-height: 1.3;
+    }
+    .card-desc {
+      font-size: 12px;
+      color: #8F9CAE;
+      line-height: 1.4;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #F7F9FC;
+    }
+    .card-time {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #8F9CAE;
+    }
+
+    .badge-progress {
+      background: #4E6AF3;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-todo {
+      background: #FF8A00;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-done {
+      background: #00BA88;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-system {
+      background: #EDF3FF;
+      color: #3E79F7;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .floating-bottom-nav {
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      height: 62px;
+      background: #FFFFFF;
+      border-radius: 36px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 50;
+      border: 1px solid #EDF1F7;
+    }
+    .nav-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: #8F9CAE;
+      font-size: 10.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .nav-tab-btn.active {
+      color: #3E79F7;
+      font-weight: 600;
+    }
+
+    .fab-btn {
+      position: absolute;
+      right: 20px;
+      bottom: 86px;
+      width: 48px;
+      height: 48px;
+      border-radius: 24px;
+      background: #4E6AF3;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(78, 106, 243, 0.4);
+      z-index: 45;
+      font-size: 26px;
+      cursor: pointer;
+    }
+  
+
+/* Screen Viewport Transitions */
+.screen-view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #F8F9FD;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transform: scale(0.98);
+  transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.24s;
+  z-index: 1;
+}
+
+.screen-view.active {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  transform: scale(1);
+  z-index: 5;
+}
+
+.screen-view.sliding-in-right {
+  visibility: visible;
+  animation: protoSlideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 6;
+}
+
+.screen-view.sliding-out-left {
+  visibility: visible;
+  animation: protoSlideOutLeft 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 4;
+}
+
+.screen-view.sliding-in-left {
+  visibility: visible;
+  animation: protoSlideInLeft 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 6;
+}
+
+.screen-view.sliding-out-right {
+  visibility: visible;
+  animation: protoSlideOutRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  z-index: 4;
+}
+
+@keyframes protoSlideInRight {
+  from { transform: translateX(100%); opacity: 0.9; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes protoSlideOutLeft {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(-22%); opacity: 0.6; }
+}
+
+@keyframes protoSlideInLeft {
+  from { transform: translateX(-22%); opacity: 0.6; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes protoSlideOutRight {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0.9; }
+}
+
+/* Interactive Clickable Hotspots */
+[data-nav], [data-action], .nav-tab-btn, .back-btn, .primary-btn, .module-item, .stat-card-pill, .task-card-mini, .task-item-card {
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease, opacity 0.14s ease;
+}
+
+[data-nav]:active, [data-action]:active, .nav-tab-btn:active, .back-btn:active, .primary-btn:active, .module-item:active {
+  transform: scale(0.96) !important;
+}
+
+/* Hotspots Highlight Mode */
+body.show-hotspots [data-nav],
+body.show-hotspots [data-action] {
+  position: relative;
+  outline: 2px dashed rgba(62, 121, 247, 0.75) !important;
+  outline-offset: 2px;
+}
+
+/* Checked Task Item Styling */
+.task-item-card.is-completed {
+  opacity: 0.55;
+  background: #F1F5F9 !important;
+}
+
+.task-item-card.is-completed .task-title {
+  text-decoration: line-through;
+  color: #94A3B8 !important;
+}
+
+.task-checkbox-circle.checked {
+  background: #00BA88 !important;
+  border-color: #00BA88 !important;
+}
+
+/* Punch Attendance Wave Animation */
+@keyframes punchPulseWave {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(78, 106, 243, 0.6); }
+  50% { transform: scale(1.08); box-shadow: 0 0 0 24px rgba(78, 106, 243, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(78, 106, 243, 0); }
+}
+
+.attendance-circle-btn.punching {
+  animation: punchPulseWave 0.75s ease;
+}
+
+/* Interactive Toggle Switch */
+.ios-switch {
+  width: 44px;
+  height: 26px;
+  background: #E2E8F0;
+  border-radius: 13px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.22s ease;
+}
+
+.ios-switch.active {
+  background: #3E79F7;
+}
+
+.ios-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ios-switch.active::after {
+  transform: translateX(18px);
+}
+
+/* --- Screen: onboarding --- */
+#screen-onboarding{ background: #FFFFFF; }
+#screen-onboarding .hero-visual{
+  height: 410px;
+  background: linear-gradient(180deg, #EBF2FF 0%, #FFFFFF 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#screen-onboarding .hero-circle-glow{
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFB703, #FB8500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 16px 40px rgba(251, 133, 0, 0.35);
+}
+#screen-onboarding .floating-task-card{
+  position: absolute;
+  right: 24px;
+  bottom: 30px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 10px 30px rgba(67, 97, 238, 0.15);
+  border: 1px solid #EDF1F7;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 170px;
+}
+#screen-onboarding .floating-avatar-badge{
+  position: absolute;
+  left: 28px;
+  bottom: 80px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+#screen-onboarding .welcome-body{
+  flex: 1;
+  padding: 24px 24px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#screen-onboarding .welcome-title{
+  font-size: 32px;
+  font-weight: 800;
+  color: #222B45;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+#screen-onboarding .welcome-title span{ color: #4E6AF3; }
+#screen-onboarding .welcome-desc{
+  font-size: 14px;
+  color: #8F9CAE;
+  line-height: 1.55;
+  margin-top: 8px;
+}
+#screen-onboarding .start-btn{
+  height: 52px;
+  background: linear-gradient(135deg, #4E6AF3, #3A0CA3);
+  color: #FFFFFF;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 22px rgba(78, 106, 243, 0.38);
+  cursor: pointer;
+}
+/* --- Screen: login --- */
+#screen-login{ background: #FFFFFF; }
+#screen-login .login-wrap{
+  flex: 1;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#screen-login .brand-mark{
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #4E6AF3, #3A0CA3);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 8px 20px rgba(78, 106, 243, 0.35);
+  margin-bottom: 16px;
+}
+#screen-login .input-label{
+  font-size: 11px;
+  font-weight: 700;
+  color: #8F9CAE;
+  margin-bottom: 6px;
+  letter-spacing: 0.05em;
+}
+#screen-login .input-group{
+  background: #F8F9FD;
+  border: 1.5px solid #EDF1F7;
+  border-radius: 12px;
+  height: 48px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #222B45;
+  margin-bottom: 14px;
+}
+#screen-login .biometric-btn{
+  height: 48px;
+  background: #EDF3FF;
+  border: 1px solid #D0E1FD;
+  border-radius: 12px;
+  color: #3E79F7;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+/* --- Screen: otp --- */
+#screen-otp{ background: #FFFFFF; }
+#screen-otp .otp-wrap{
+  flex: 1;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#screen-otp .otp-boxes{
+  display: flex;
+  justify-content: space-between;
+  margin: 24px 0 16px;
+}
+#screen-otp .otp-cell{
+  width: 44px;
+  height: 52px;
+  border-radius: 12px;
+  background: #F8F9FD;
+  border: 1.5px solid #EDF1F7;
+  font-size: 22px;
+  font-weight: 800;
+  color: #222B45;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#screen-otp .otp-cell.active{
+  border-color: #4E6AF3;
+  background: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(78, 106, 243, 0.2);
+}
+#screen-otp .keypad{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+#screen-otp .key-btn{
+  height: 50px;
+  border-radius: 12px;
+  background: #F8F9FD;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #222B45;
+}
+/* --- Screen: workspace-switch --- */
+#screen-workspace-switch .switch-drawer{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -10px 40px rgba(0,0,0,0.18);
+  padding: 12px 18px 28px;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#screen-workspace-switch .drag-pill{
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background: #CBD5E1;
+  align-self: center;
+}
+#screen-workspace-switch .org-cards-row{
+  display: flex;
+  gap: 12px;
+  overflow-x: hidden;
+}
+#screen-workspace-switch .org-card{
+  flex: 1;
+  height: 140px;
+  border-radius: 14px;
+  border: 1.5px solid #EDF1F7;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #FFFFFF;
+}
+#screen-workspace-switch .org-card.selected{
+  border-color: #3E79F7;
+  background: #F8FAFE;
+  box-shadow: 0 4px 14px rgba(62, 121, 247, 0.12);
+}
+/* --- Screen: home --- */
+#screen-home .home-hero-header{
+  background: linear-gradient(135deg, #4A56E2 0%, #3D7BEF 100%);
+  padding: 0 16px 24px;
+  border-radius: 0 0 24px 24px;
+}
+#screen-home .home-profile-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0 18px;
+}
+#screen-home .home-avatar{
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #FFFFFF;
+}
+#screen-home .stat-carousel{
+  display: flex;
+  gap: 12px;
+  overflow-x: hidden;
+  margin-top: -12px;
+  padding: 0 16px;
+}
+#screen-home .stat-card-pill{
+  flex: 1;
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 14px 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid #EDF1F7;
+}
+#screen-home .stat-icon-circle{
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+#screen-home .module-grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px 10px;
+  margin-top: 10px;
+}
+#screen-home .module-item{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+#screen-home .module-squircle{
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+#screen-home .module-label{
+  font-size: 11px;
+  font-weight: 500;
+  color: #222B45;
+  text-align: center;
+}
+/* --- Screen: tasks --- */
+#screen-tasks .calendar-week-strip{
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 16px 14px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #EDF1F7;
+}
+#screen-tasks .cal-col{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 42px;
+  padding: 6px 0;
+  border-radius: 10px;
+}
+#screen-tasks .cal-col.active{
+  background: #4E6AF3;
+  color: #FFFFFF !important;
+}
+#screen-tasks .cal-day-name{ font-size: 11px; font-weight: 500; color: #8F9CAE; }
+#screen-tasks .cal-day-num{ font-size: 16px; font-weight: 700; color: #222B45; }
+#screen-tasks .cal-col.active .cal-day-name,
+#screen-tasks .cal-col.active .cal-day-num{ color: #FFFFFF !important; }
+/* --- Screen: task-detail --- */
+#screen-task-detail *{ box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+#screen-task-detail{
+      width: 375px;
+      height: 812px;
+      background: #F8F9FD;
+      color: #222B45;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    
+    /* Standard iOS Top Status Bar */
+#screen-task-detail .status-bar{
+      height: 44px;
+      padding: 12px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #222B45;
+      z-index: 50;
+      flex-shrink: 0;
+    }
+#screen-task-detail .status-bar.white-text{ color: #FFFFFF !important; }
+#screen-task-detail .status-bar.white-text svg path,
+#screen-task-detail .status-bar.white-text svg rect{ fill: #FFFFFF !important; stroke: #FFFFFF !important; }
+#screen-task-detail .status-icons{ display: flex; align-items: center; gap: 6px; }
+
+    /* iPhone Bottom Home Indicator */
+#screen-task-detail .home-indicator{
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 4px;
+      background: #222B45;
+      border-radius: 2px;
+      z-index: 60;
+    }
+#screen-task-detail .home-indicator.white-bar{ background: #FFFFFF !important; }
+
+    /* Top Navigation Header - Type A (Back Arrow + Left Aligned Title) */
+#screen-task-detail .nav-header{
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      border-bottom: 1px solid #EDF1F7;
+    }
+#screen-task-detail .nav-header-left{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+#screen-task-detail .back-btn{
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+#screen-task-detail .nav-title{
+      font-size: 20px;
+      font-weight: 700;
+      color: #222B45;
+      letter-spacing: -0.2px;
+    }
+#screen-task-detail .nav-actions{
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #8F9CAE;
+    }
+
+    /* Tab Switcher Strip (Like forget-pw-4 & forget-pw-2) */
+#screen-task-detail .tab-strip{
+      height: 44px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #EDF1F7;
+      flex-shrink: 0;
+    }
+#screen-task-detail .tab-item{
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #8F9CAE;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+    }
+#screen-task-detail .tab-item.active{
+      color: #3E79F7;
+      font-weight: 600;
+      border-bottom: 2px solid #3E79F7;
+    }
+#screen-task-detail .tab-right-dropdown{
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 500;
+      color: #3E79F7;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Screen Content Scroll Area */
+#screen-task-detail .content-area{
+      flex: 1;
+      padding: 16px;
+      overflow-y: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* TaskSync Standard Cards with Bottom Border */
+#screen-task-detail .task-card{
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid #F1F3F9;
+    }
+#screen-task-detail .task-card.border-blue{ border-bottom: 2.5px solid #4E6AF3; }
+#screen-task-detail .task-card.border-orange{ border-bottom: 2.5px solid #FF8A00; }
+#screen-task-detail .task-card.border-green{ border-bottom: 2.5px solid #00BA88; }
+#screen-task-detail .task-card.border-purple{ border-bottom: 2.5px solid #7B2CBF; }
+
+#screen-task-detail .card-title{
+      font-size: 15px;
+      font-weight: 600;
+      color: #222B45;
+      line-height: 1.3;
+    }
+#screen-task-detail .card-desc{
+      font-size: 12px;
+      color: #8F9CAE;
+      line-height: 1.4;
+    }
+#screen-task-detail .card-footer{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #F7F9FC;
+    }
+#screen-task-detail .card-time{
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #8F9CAE;
+    }
+
+    /* Badges matching forget-pw-4 */
+#screen-task-detail .badge-progress{
+      background: #4E6AF3;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-task-detail .badge-todo{
+      background: #FF8A00;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-task-detail .badge-done{
+      background: #00BA88;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-task-detail .badge-system{
+      background: #EDF3FF;
+      color: #3E79F7;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+#screen-task-detail /* Floating Navigation Bar (Identical to forget-pw-1,#screen-task-detail 2, 6) */
+#screen-task-detail .floating-bottom-nav{
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      height: 62px;
+      background: #FFFFFF;
+      border-radius: 36px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 50;
+      border: 1px solid #EDF1F7;
+    }
+#screen-task-detail .nav-tab-btn{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: #8F9CAE;
+      font-size: 10.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+#screen-task-detail .nav-tab-btn.active{
+      color: #3E79F7;
+      font-weight: 600;
+    }
+
+    /* Floating Action Button (+) */
+#screen-task-detail .fab-btn{
+      position: absolute;
+      right: 20px;
+      bottom: 86px;
+      width: 48px;
+      height: 48px;
+      border-radius: 24px;
+      background: #4E6AF3;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(78, 106, 243, 0.4);
+      z-index: 45;
+      font-size: 26px;
+      cursor: pointer;
+    }
+  
+#screen-task-detail .row-item{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #EDF1F7;
+}
+#screen-task-detail .row-left{ display: flex; align-items: center; gap: 10px; }
+#screen-task-detail .row-label{ font-size: 11px; color: #8F9CAE; }
+#screen-task-detail .row-val{ font-size: 13.5px; font-weight: 600; color: #222B45; }
+#screen-task-detail .action-submit-btn{
+  height: 48px;
+  background: #4E6AF3;
+  color: #FFFFFF;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(78, 106, 243, 0.35);
+}
+/* --- Screen: attendance --- */
+#screen-attendance .timer-hero-card{
+  background: linear-gradient(135deg, #4D5BF9 0%, #3A8EF6 100%);
+  border-radius: 16px;
+  color: #FFFFFF;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 24px rgba(62, 121, 247, 0.28);
+}
+#screen-attendance .stop-btn{
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#screen-attendance .timeline-track{
+  position: relative;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 4px 0;
+}
+#screen-attendance .timeline-track::before{
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: #3E79F7;
+}
+#screen-attendance .timeline-node{
+  position: relative;
+}
+#screen-attendance .timeline-dot{
+  position: absolute;
+  left: -20px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #3E79F7;
+  border: 2px solid #FFFFFF;
+}
+#screen-attendance .stat-3-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+#screen-attendance .stat-box{
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+  border: 1px solid #EDF1F7;
+}
+/* --- Screen: mailbox --- */
+#screen-mailbox .mail-item{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #F1F3F9;
+}
+#screen-mailbox .mail-icon-sq{
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+#screen-mailbox .badge-count{
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FF3B30;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* --- Screen: calendar --- */
+#screen-calendar *{ box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+#screen-calendar{
+      width: 375px;
+      height: 812px;
+      background: #F8F9FD;
+      color: #222B45;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    
+    /* Standard iOS Top Status Bar */
+#screen-calendar .status-bar{
+      height: 44px;
+      padding: 12px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #222B45;
+      z-index: 50;
+      flex-shrink: 0;
+    }
+#screen-calendar .status-bar.white-text{ color: #FFFFFF !important; }
+#screen-calendar .status-bar.white-text svg path,
+#screen-calendar .status-bar.white-text svg rect{ fill: #FFFFFF !important; stroke: #FFFFFF !important; }
+#screen-calendar .status-icons{ display: flex; align-items: center; gap: 6px; }
+
+    /* iPhone Bottom Home Indicator */
+#screen-calendar .home-indicator{
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 4px;
+      background: #222B45;
+      border-radius: 2px;
+      z-index: 60;
+    }
+#screen-calendar .home-indicator.white-bar{ background: #FFFFFF !important; }
+
+    /* Top Navigation Header - Type A (Back Arrow + Left Aligned Title) */
+#screen-calendar .nav-header{
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      border-bottom: 1px solid #EDF1F7;
+    }
+#screen-calendar .nav-header-left{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+#screen-calendar .back-btn{
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+#screen-calendar .nav-title{
+      font-size: 20px;
+      font-weight: 700;
+      color: #222B45;
+      letter-spacing: -0.2px;
+    }
+#screen-calendar .nav-actions{
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #8F9CAE;
+    }
+
+    /* Tab Switcher Strip (Like forget-pw-4 & forget-pw-2) */
+#screen-calendar .tab-strip{
+      height: 44px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #EDF1F7;
+      flex-shrink: 0;
+    }
+#screen-calendar .tab-item{
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #8F9CAE;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+    }
+#screen-calendar .tab-item.active{
+      color: #3E79F7;
+      font-weight: 600;
+      border-bottom: 2px solid #3E79F7;
+    }
+#screen-calendar .tab-right-dropdown{
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 500;
+      color: #3E79F7;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Screen Content Scroll Area */
+#screen-calendar .content-area{
+      flex: 1;
+      padding: 16px;
+      overflow-y: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* TaskSync Standard Cards with Bottom Border */
+#screen-calendar .task-card{
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid #F1F3F9;
+    }
+#screen-calendar .task-card.border-blue{ border-bottom: 2.5px solid #4E6AF3; }
+#screen-calendar .task-card.border-orange{ border-bottom: 2.5px solid #FF8A00; }
+#screen-calendar .task-card.border-green{ border-bottom: 2.5px solid #00BA88; }
+#screen-calendar .task-card.border-purple{ border-bottom: 2.5px solid #7B2CBF; }
+
+#screen-calendar .card-title{
+      font-size: 15px;
+      font-weight: 600;
+      color: #222B45;
+      line-height: 1.3;
+    }
+#screen-calendar .card-desc{
+      font-size: 12px;
+      color: #8F9CAE;
+      line-height: 1.4;
+    }
+#screen-calendar .card-footer{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #F7F9FC;
+    }
+#screen-calendar .card-time{
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #8F9CAE;
+    }
+
+    /* Badges matching forget-pw-4 */
+#screen-calendar .badge-progress{
+      background: #4E6AF3;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-calendar .badge-todo{
+      background: #FF8A00;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-calendar .badge-done{
+      background: #00BA88;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-calendar .badge-system{
+      background: #EDF3FF;
+      color: #3E79F7;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+#screen-calendar /* Floating Navigation Bar (Identical to forget-pw-1,#screen-calendar 2, 6) */
+#screen-calendar .floating-bottom-nav{
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      height: 62px;
+      background: #FFFFFF;
+      border-radius: 36px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 50;
+      border: 1px solid #EDF1F7;
+    }
+#screen-calendar .nav-tab-btn{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: #8F9CAE;
+      font-size: 10.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+#screen-calendar .nav-tab-btn.active{
+      color: #3E79F7;
+      font-weight: 600;
+    }
+
+    /* Floating Action Button (+) */
+#screen-calendar .fab-btn{
+      position: absolute;
+      right: 20px;
+      bottom: 86px;
+      width: 48px;
+      height: 48px;
+      border-radius: 24px;
+      background: #4E6AF3;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(78, 106, 243, 0.4);
+      z-index: 45;
+      font-size: 26px;
+      cursor: pointer;
+    }
+  
+#screen-calendar .calendar-week-strip{
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 16px 14px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #EDF1F7;
+}
+#screen-calendar .cal-col{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 42px;
+  padding: 6px 0;
+  border-radius: 10px;
+}
+#screen-calendar .cal-col.active{
+  background: #4E6AF3;
+  color: #FFFFFF !important;
+}
+#screen-calendar .cal-day-name{ font-size: 11px; font-weight: 500; color: #8F9CAE; }
+#screen-calendar .cal-day-num{ font-size: 16px; font-weight: 700; color: #222B45; }
+#screen-calendar .cal-col.active .cal-day-name,
+#screen-calendar .cal-col.active .cal-day-num{ color: #FFFFFF !important; }
+/* --- Screen: chat --- */
+#screen-chat *{ box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+#screen-chat{
+      width: 375px;
+      height: 812px;
+      background: #F8F9FD;
+      color: #222B45;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    
+    /* Standard iOS Top Status Bar */
+#screen-chat .status-bar{
+      height: 44px;
+      padding: 12px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #222B45;
+      z-index: 50;
+      flex-shrink: 0;
+    }
+#screen-chat .status-bar.white-text{ color: #FFFFFF !important; }
+#screen-chat .status-bar.white-text svg path,
+#screen-chat .status-bar.white-text svg rect{ fill: #FFFFFF !important; stroke: #FFFFFF !important; }
+#screen-chat .status-icons{ display: flex; align-items: center; gap: 6px; }
+
+    /* iPhone Bottom Home Indicator */
+#screen-chat .home-indicator{
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 4px;
+      background: #222B45;
+      border-radius: 2px;
+      z-index: 60;
+    }
+#screen-chat .home-indicator.white-bar{ background: #FFFFFF !important; }
+
+    /* Top Navigation Header - Type A (Back Arrow + Left Aligned Title) */
+#screen-chat .nav-header{
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      border-bottom: 1px solid #EDF1F7;
+    }
+#screen-chat .nav-header-left{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+#screen-chat .back-btn{
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+#screen-chat .nav-title{
+      font-size: 20px;
+      font-weight: 700;
+      color: #222B45;
+      letter-spacing: -0.2px;
+    }
+#screen-chat .nav-actions{
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #8F9CAE;
+    }
+
+    /* Tab Switcher Strip (Like forget-pw-4 & forget-pw-2) */
+#screen-chat .tab-strip{
+      height: 44px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #EDF1F7;
+      flex-shrink: 0;
+    }
+#screen-chat .tab-item{
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #8F9CAE;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+    }
+#screen-chat .tab-item.active{
+      color: #3E79F7;
+      font-weight: 600;
+      border-bottom: 2px solid #3E79F7;
+    }
+#screen-chat .tab-right-dropdown{
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 500;
+      color: #3E79F7;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Screen Content Scroll Area */
+#screen-chat .content-area{
+      flex: 1;
+      padding: 16px;
+      overflow-y: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* TaskSync Standard Cards with Bottom Border */
+#screen-chat .task-card{
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid #F1F3F9;
+    }
+#screen-chat .task-card.border-blue{ border-bottom: 2.5px solid #4E6AF3; }
+#screen-chat .task-card.border-orange{ border-bottom: 2.5px solid #FF8A00; }
+#screen-chat .task-card.border-green{ border-bottom: 2.5px solid #00BA88; }
+#screen-chat .task-card.border-purple{ border-bottom: 2.5px solid #7B2CBF; }
+
+#screen-chat .card-title{
+      font-size: 15px;
+      font-weight: 600;
+      color: #222B45;
+      line-height: 1.3;
+    }
+#screen-chat .card-desc{
+      font-size: 12px;
+      color: #8F9CAE;
+      line-height: 1.4;
+    }
+#screen-chat .card-footer{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #F7F9FC;
+    }
+#screen-chat .card-time{
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #8F9CAE;
+    }
+
+    /* Badges matching forget-pw-4 */
+#screen-chat .badge-progress{
+      background: #4E6AF3;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-chat .badge-todo{
+      background: #FF8A00;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-chat .badge-done{
+      background: #00BA88;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-chat .badge-system{
+      background: #EDF3FF;
+      color: #3E79F7;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+#screen-chat /* Floating Navigation Bar (Identical to forget-pw-1,#screen-chat 2, 6) */
+#screen-chat .floating-bottom-nav{
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      height: 62px;
+      background: #FFFFFF;
+      border-radius: 36px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 50;
+      border: 1px solid #EDF1F7;
+    }
+#screen-chat .nav-tab-btn{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: #8F9CAE;
+      font-size: 10.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+#screen-chat .nav-tab-btn.active{
+      color: #3E79F7;
+      font-weight: 600;
+    }
+
+    /* Floating Action Button (+) */
+#screen-chat .fab-btn{
+      position: absolute;
+      right: 20px;
+      bottom: 86px;
+      width: 48px;
+      height: 48px;
+      border-radius: 24px;
+      background: #4E6AF3;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(78, 106, 243, 0.4);
+      z-index: 45;
+      font-size: 26px;
+      cursor: pointer;
+    }
+  
+#screen-chat .chat-body{
+  flex: 1;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: hidden;
+}
+#screen-chat .chat-date-pill{
+  align-self: center;
+  background: #EDF1F7;
+  color: #8F9CAE;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+#screen-chat .msg-row{
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+#screen-chat .msg-row.outgoing{
+  justify-content: flex-end;
+}
+#screen-chat .chat-avatar{
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+#screen-chat .bubble{
+  max-width: 250px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+#screen-chat .bubble.incoming{
+  background: #FFFFFF;
+  color: #222B45;
+  border-radius: 16px 16px 16px 4px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  border: 1px solid #EDF1F7;
+}
+#screen-chat .bubble.outgoing{
+  background: #4E6AF3;
+  color: #FFFFFF;
+  border-radius: 16px 16px 4px 16px;
+}
+#screen-chat .audio-card{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #FFFFFF;
+  border: 1px solid #EDF1F7;
+  border-radius: 16px 16px 16px 4px;
+  padding: 10px 14px;
+  width: 220px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+#screen-chat .play-btn{
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #4E6AF3;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+#screen-chat .wave-bars{
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  flex: 1;
+  height: 20px;
+}
+#screen-chat .wave-bar{
+  width: 3px;
+  background: #4E6AF3;
+  border-radius: 2px;
+}
+#screen-chat .figma-attachment{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #FFFFFF;
+  border: 1px solid #EDF1F7;
+  border-radius: 12px;
+  padding: 10px 12px;
+  width: 240px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+#screen-chat .figma-icon{
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #7B2CBF;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+#screen-chat .chat-input-bar{
+  height: 64px;
+  background: #FFFFFF;
+  border-top: 1px solid #EDF1F7;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#screen-chat .input-field{
+  flex: 1;
+  height: 40px;
+  background: #F8F9FD;
+  border: 1px solid #EDF1F7;
+  border-radius: 20px;
+  padding: 0 14px;
+  font-size: 13px;
+  color: #222B45;
+  display: flex;
+  align-items: center;
+}
+#screen-chat .send-btn{
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #4E6AF3;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+}
+/* --- Screen: video --- */
+#screen-video *{ box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+#screen-video{
+      width: 375px;
+      height: 812px;
+      background: #F8F9FD;
+      color: #222B45;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    
+    /* Standard iOS Top Status Bar */
+#screen-video .status-bar{
+      height: 44px;
+      padding: 12px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #222B45;
+      z-index: 50;
+      flex-shrink: 0;
+    }
+#screen-video .status-bar.white-text{ color: #FFFFFF !important; }
+#screen-video .status-bar.white-text svg path,
+#screen-video .status-bar.white-text svg rect{ fill: #FFFFFF !important; stroke: #FFFFFF !important; }
+#screen-video .status-icons{ display: flex; align-items: center; gap: 6px; }
+
+    /* iPhone Bottom Home Indicator */
+#screen-video .home-indicator{
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 4px;
+      background: #222B45;
+      border-radius: 2px;
+      z-index: 60;
+    }
+#screen-video .home-indicator.white-bar{ background: #FFFFFF !important; }
+
+    /* Top Navigation Header - Type A (Back Arrow + Left Aligned Title) */
+#screen-video .nav-header{
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      border-bottom: 1px solid #EDF1F7;
+    }
+#screen-video .nav-header-left{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+#screen-video .back-btn{
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+#screen-video .nav-title{
+      font-size: 20px;
+      font-weight: 700;
+      color: #222B45;
+      letter-spacing: -0.2px;
+    }
+#screen-video .nav-actions{
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #8F9CAE;
+    }
+
+    /* Tab Switcher Strip (Like forget-pw-4 & forget-pw-2) */
+#screen-video .tab-strip{
+      height: 44px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #EDF1F7;
+      flex-shrink: 0;
+    }
+#screen-video .tab-item{
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #8F9CAE;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+    }
+#screen-video .tab-item.active{
+      color: #3E79F7;
+      font-weight: 600;
+      border-bottom: 2px solid #3E79F7;
+    }
+#screen-video .tab-right-dropdown{
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 500;
+      color: #3E79F7;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Screen Content Scroll Area */
+#screen-video .content-area{
+      flex: 1;
+      padding: 16px;
+      overflow-y: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* TaskSync Standard Cards with Bottom Border */
+#screen-video .task-card{
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid #F1F3F9;
+    }
+#screen-video .task-card.border-blue{ border-bottom: 2.5px solid #4E6AF3; }
+#screen-video .task-card.border-orange{ border-bottom: 2.5px solid #FF8A00; }
+#screen-video .task-card.border-green{ border-bottom: 2.5px solid #00BA88; }
+#screen-video .task-card.border-purple{ border-bottom: 2.5px solid #7B2CBF; }
+
+#screen-video .card-title{
+      font-size: 15px;
+      font-weight: 600;
+      color: #222B45;
+      line-height: 1.3;
+    }
+#screen-video .card-desc{
+      font-size: 12px;
+      color: #8F9CAE;
+      line-height: 1.4;
+    }
+#screen-video .card-footer{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #F7F9FC;
+    }
+#screen-video .card-time{
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #8F9CAE;
+    }
+
+    /* Badges matching forget-pw-4 */
+#screen-video .badge-progress{
+      background: #4E6AF3;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-video .badge-todo{
+      background: #FF8A00;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-video .badge-done{
+      background: #00BA88;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-video .badge-system{
+      background: #EDF3FF;
+      color: #3E79F7;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+#screen-video /* Floating Navigation Bar (Identical to forget-pw-1,#screen-video 2, 6) */
+#screen-video .floating-bottom-nav{
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      height: 62px;
+      background: #FFFFFF;
+      border-radius: 36px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 50;
+      border: 1px solid #EDF1F7;
+    }
+#screen-video .nav-tab-btn{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: #8F9CAE;
+      font-size: 10.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+#screen-video .nav-tab-btn.active{
+      color: #3E79F7;
+      font-weight: 600;
+    }
+
+    /* Floating Action Button (+) */
+#screen-video .fab-btn{
+      position: absolute;
+      right: 20px;
+      bottom: 86px;
+      width: 48px;
+      height: 48px;
+      border-radius: 24px;
+      background: #4E6AF3;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(78, 106, 243, 0.4);
+      z-index: 45;
+      font-size: 26px;
+      cursor: pointer;
+    }
+  
+#screen-video{ background: #0E131F !important; color: #FFFFFF !important; }
+#screen-video .video-header{
+  height: 52px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#screen-video .video-grid{
+  flex: 1;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+}
+#screen-video .video-cell{
+  position: relative;
+  background: #1B2234;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+#screen-video .video-cell.active-speaker{
+  border: 2px solid #4E6AF3;
+  box-shadow: 0 0 16px rgba(78, 106, 243, 0.4);
+}
+#screen-video .cell-badge{
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #FFFFFF;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#screen-video .video-controls{
+  height: 78px;
+  padding: 10px 20px 22px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #151C2C;
+  border-radius: 24px 24px 0 0;
+}
+#screen-video .ctrl-btn{
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: #252F48;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+}
+#screen-video .ctrl-btn.end{
+  background: #FF3B30;
+}
+/* --- Screen: docs --- */
+#screen-docs *{ box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+#screen-docs{
+      width: 375px;
+      height: 812px;
+      background: #F8F9FD;
+      color: #222B45;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    
+    /* Standard iOS Top Status Bar */
+#screen-docs .status-bar{
+      height: 44px;
+      padding: 12px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #222B45;
+      z-index: 50;
+      flex-shrink: 0;
+    }
+#screen-docs .status-bar.white-text{ color: #FFFFFF !important; }
+#screen-docs .status-bar.white-text svg path,
+#screen-docs .status-bar.white-text svg rect{ fill: #FFFFFF !important; stroke: #FFFFFF !important; }
+#screen-docs .status-icons{ display: flex; align-items: center; gap: 6px; }
+
+    /* iPhone Bottom Home Indicator */
+#screen-docs .home-indicator{
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 4px;
+      background: #222B45;
+      border-radius: 2px;
+      z-index: 60;
+    }
+#screen-docs .home-indicator.white-bar{ background: #FFFFFF !important; }
+
+    /* Top Navigation Header - Type A (Back Arrow + Left Aligned Title) */
+#screen-docs .nav-header{
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      border-bottom: 1px solid #EDF1F7;
+    }
+#screen-docs .nav-header-left{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+#screen-docs .back-btn{
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+#screen-docs .nav-title{
+      font-size: 20px;
+      font-weight: 700;
+      color: #222B45;
+      letter-spacing: -0.2px;
+    }
+#screen-docs .nav-actions{
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #8F9CAE;
+    }
+
+    /* Tab Switcher Strip (Like forget-pw-4 & forget-pw-2) */
+#screen-docs .tab-strip{
+      height: 44px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #EDF1F7;
+      flex-shrink: 0;
+    }
+#screen-docs .tab-item{
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #8F9CAE;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+    }
+#screen-docs .tab-item.active{
+      color: #3E79F7;
+      font-weight: 600;
+      border-bottom: 2px solid #3E79F7;
+    }
+#screen-docs .tab-right-dropdown{
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 500;
+      color: #3E79F7;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Screen Content Scroll Area */
+#screen-docs .content-area{
+      flex: 1;
+      padding: 16px;
+      overflow-y: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* TaskSync Standard Cards with Bottom Border */
+#screen-docs .task-card{
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid #F1F3F9;
+    }
+#screen-docs .task-card.border-blue{ border-bottom: 2.5px solid #4E6AF3; }
+#screen-docs .task-card.border-orange{ border-bottom: 2.5px solid #FF8A00; }
+#screen-docs .task-card.border-green{ border-bottom: 2.5px solid #00BA88; }
+#screen-docs .task-card.border-purple{ border-bottom: 2.5px solid #7B2CBF; }
+
+#screen-docs .card-title{
+      font-size: 15px;
+      font-weight: 600;
+      color: #222B45;
+      line-height: 1.3;
+    }
+#screen-docs .card-desc{
+      font-size: 12px;
+      color: #8F9CAE;
+      line-height: 1.4;
+    }
+#screen-docs .card-footer{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #F7F9FC;
+    }
+#screen-docs .card-time{
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #8F9CAE;
+    }
+
+    /* Badges matching forget-pw-4 */
+#screen-docs .badge-progress{
+      background: #4E6AF3;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-docs .badge-todo{
+      background: #FF8A00;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-docs .badge-done{
+      background: #00BA88;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-docs .badge-system{
+      background: #EDF3FF;
+      color: #3E79F7;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+#screen-docs /* Floating Navigation Bar (Identical to forget-pw-1,#screen-docs 2, 6) */
+#screen-docs .floating-bottom-nav{
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      height: 62px;
+      background: #FFFFFF;
+      border-radius: 36px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 50;
+      border: 1px solid #EDF1F7;
+    }
+#screen-docs .nav-tab-btn{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: #8F9CAE;
+      font-size: 10.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+#screen-docs .nav-tab-btn.active{
+      color: #3E79F7;
+      font-weight: 600;
+    }
+
+    /* Floating Action Button (+) */
+#screen-docs .fab-btn{
+      position: absolute;
+      right: 20px;
+      bottom: 86px;
+      width: 48px;
+      height: 48px;
+      border-radius: 24px;
+      background: #4E6AF3;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(78, 106, 243, 0.4);
+      z-index: 45;
+      font-size: 26px;
+      cursor: pointer;
+    }
+  
+#screen-docs .doc-card{
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid #EDF1F7;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#screen-docs .doc-meta{ font-size: 11px; color: #8F9CAE; display: flex; align-items: center; gap: 8px; }
+#screen-docs .doc-h1{ font-size: 18px; font-weight: 700; color: #222B45; line-height: 1.3; }
+#screen-docs .doc-p{ font-size: 13px; color: #222B45; line-height: 1.6; }
+#screen-docs .cursor-pill{
+  display: inline-flex;
+  align-items: center;
+  background: #FF8A00;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  vertical-align: middle;
+  margin-left: 2px;
+}
+#screen-docs .check-item{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #222B45;
+  padding: 4px 0;
+}
+#screen-docs .check-box{
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid #00BA88;
+  background: #00BA88;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+#screen-docs .check-box.empty{
+  background: #fff;
+  border-color: #8F9CAE;
+}
+#screen-docs .doc-callout{
+  background: #EDF3FF;
+  border-left: 3px solid #3E79F7;
+  padding: 8px 12px;
+  border-radius: 0 8px 8px 0;
+  font-size: 12px;
+  color: #3E79F7;
+}
+#screen-docs .format-bar{
+  height: 50px;
+  background: #FFFFFF;
+  border-top: 1px solid #EDF1F7;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  font-weight: 700;
+  color: #8F9CAE;
+}
+/* --- Screen: request --- */
+#screen-request *{ box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+#screen-request{
+      width: 375px;
+      height: 812px;
+      background: #F8F9FD;
+      color: #222B45;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    
+    /* Standard iOS Top Status Bar */
+#screen-request .status-bar{
+      height: 44px;
+      padding: 12px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #222B45;
+      z-index: 50;
+      flex-shrink: 0;
+    }
+#screen-request .status-bar.white-text{ color: #FFFFFF !important; }
+#screen-request .status-bar.white-text svg path,
+#screen-request .status-bar.white-text svg rect{ fill: #FFFFFF !important; stroke: #FFFFFF !important; }
+#screen-request .status-icons{ display: flex; align-items: center; gap: 6px; }
+
+    /* iPhone Bottom Home Indicator */
+#screen-request .home-indicator{
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 4px;
+      background: #222B45;
+      border-radius: 2px;
+      z-index: 60;
+    }
+#screen-request .home-indicator.white-bar{ background: #FFFFFF !important; }
+
+    /* Top Navigation Header - Type A (Back Arrow + Left Aligned Title) */
+#screen-request .nav-header{
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      border-bottom: 1px solid #EDF1F7;
+    }
+#screen-request .nav-header-left{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+#screen-request .back-btn{
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+#screen-request .nav-title{
+      font-size: 20px;
+      font-weight: 700;
+      color: #222B45;
+      letter-spacing: -0.2px;
+    }
+#screen-request .nav-actions{
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #8F9CAE;
+    }
+
+    /* Tab Switcher Strip (Like forget-pw-4 & forget-pw-2) */
+#screen-request .tab-strip{
+      height: 44px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #EDF1F7;
+      flex-shrink: 0;
+    }
+#screen-request .tab-item{
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #8F9CAE;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+    }
+#screen-request .tab-item.active{
+      color: #3E79F7;
+      font-weight: 600;
+      border-bottom: 2px solid #3E79F7;
+    }
+#screen-request .tab-right-dropdown{
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 500;
+      color: #3E79F7;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Screen Content Scroll Area */
+#screen-request .content-area{
+      flex: 1;
+      padding: 16px;
+      overflow-y: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* TaskSync Standard Cards with Bottom Border */
+#screen-request .task-card{
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid #F1F3F9;
+    }
+#screen-request .task-card.border-blue{ border-bottom: 2.5px solid #4E6AF3; }
+#screen-request .task-card.border-orange{ border-bottom: 2.5px solid #FF8A00; }
+#screen-request .task-card.border-green{ border-bottom: 2.5px solid #00BA88; }
+#screen-request .task-card.border-purple{ border-bottom: 2.5px solid #7B2CBF; }
+
+#screen-request .card-title{
+      font-size: 15px;
+      font-weight: 600;
+      color: #222B45;
+      line-height: 1.3;
+    }
+#screen-request .card-desc{
+      font-size: 12px;
+      color: #8F9CAE;
+      line-height: 1.4;
+    }
+#screen-request .card-footer{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #F7F9FC;
+    }
+#screen-request .card-time{
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #8F9CAE;
+    }
+
+    /* Badges matching forget-pw-4 */
+#screen-request .badge-progress{
+      background: #4E6AF3;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-request .badge-todo{
+      background: #FF8A00;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-request .badge-done{
+      background: #00BA88;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-request .badge-system{
+      background: #EDF3FF;
+      color: #3E79F7;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+#screen-request /* Floating Navigation Bar (Identical to forget-pw-1,#screen-request 2, 6) */
+#screen-request .floating-bottom-nav{
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      height: 62px;
+      background: #FFFFFF;
+      border-radius: 36px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 50;
+      border: 1px solid #EDF1F7;
+    }
+#screen-request .nav-tab-btn{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: #8F9CAE;
+      font-size: 10.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+#screen-request .nav-tab-btn.active{
+      color: #3E79F7;
+      font-weight: 600;
+    }
+
+    /* Floating Action Button (+) */
+#screen-request .fab-btn{
+      position: absolute;
+      right: 20px;
+      bottom: 86px;
+      width: 48px;
+      height: 48px;
+      border-radius: 24px;
+      background: #4E6AF3;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(78, 106, 243, 0.4);
+      z-index: 45;
+      font-size: 26px;
+      cursor: pointer;
+    }
+  
+#screen-request .form-card{
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid #EDF1F7;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+}
+#screen-request .input-box{
+  background: #F8F9FD;
+  border: 1px solid #EDF1F7;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  color: #222B45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#screen-request .route-step{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#screen-request .route-num{
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #4E6AF3;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* --- Screen: salary --- */
+#screen-salary *{ box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+#screen-salary{
+      width: 375px;
+      height: 812px;
+      background: #F8F9FD;
+      color: #222B45;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    
+    /* Standard iOS Top Status Bar */
+#screen-salary .status-bar{
+      height: 44px;
+      padding: 12px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #222B45;
+      z-index: 50;
+      flex-shrink: 0;
+    }
+#screen-salary .status-bar.white-text{ color: #FFFFFF !important; }
+#screen-salary .status-bar.white-text svg path,
+#screen-salary .status-bar.white-text svg rect{ fill: #FFFFFF !important; stroke: #FFFFFF !important; }
+#screen-salary .status-icons{ display: flex; align-items: center; gap: 6px; }
+
+    /* iPhone Bottom Home Indicator */
+#screen-salary .home-indicator{
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 4px;
+      background: #222B45;
+      border-radius: 2px;
+      z-index: 60;
+    }
+#screen-salary .home-indicator.white-bar{ background: #FFFFFF !important; }
+
+    /* Top Navigation Header - Type A (Back Arrow + Left Aligned Title) */
+#screen-salary .nav-header{
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      border-bottom: 1px solid #EDF1F7;
+    }
+#screen-salary .nav-header-left{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+#screen-salary .back-btn{
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+#screen-salary .nav-title{
+      font-size: 20px;
+      font-weight: 700;
+      color: #222B45;
+      letter-spacing: -0.2px;
+    }
+#screen-salary .nav-actions{
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #8F9CAE;
+    }
+
+    /* Tab Switcher Strip (Like forget-pw-4 & forget-pw-2) */
+#screen-salary .tab-strip{
+      height: 44px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #EDF1F7;
+      flex-shrink: 0;
+    }
+#screen-salary .tab-item{
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #8F9CAE;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+    }
+#screen-salary .tab-item.active{
+      color: #3E79F7;
+      font-weight: 600;
+      border-bottom: 2px solid #3E79F7;
+    }
+#screen-salary .tab-right-dropdown{
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 500;
+      color: #3E79F7;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Screen Content Scroll Area */
+#screen-salary .content-area{
+      flex: 1;
+      padding: 16px;
+      overflow-y: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* TaskSync Standard Cards with Bottom Border */
+#screen-salary .task-card{
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid #F1F3F9;
+    }
+#screen-salary .task-card.border-blue{ border-bottom: 2.5px solid #4E6AF3; }
+#screen-salary .task-card.border-orange{ border-bottom: 2.5px solid #FF8A00; }
+#screen-salary .task-card.border-green{ border-bottom: 2.5px solid #00BA88; }
+#screen-salary .task-card.border-purple{ border-bottom: 2.5px solid #7B2CBF; }
+
+#screen-salary .card-title{
+      font-size: 15px;
+      font-weight: 600;
+      color: #222B45;
+      line-height: 1.3;
+    }
+#screen-salary .card-desc{
+      font-size: 12px;
+      color: #8F9CAE;
+      line-height: 1.4;
+    }
+#screen-salary .card-footer{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #F7F9FC;
+    }
+#screen-salary .card-time{
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #8F9CAE;
+    }
+
+    /* Badges matching forget-pw-4 */
+#screen-salary .badge-progress{
+      background: #4E6AF3;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-salary .badge-todo{
+      background: #FF8A00;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-salary .badge-done{
+      background: #00BA88;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-salary .badge-system{
+      background: #EDF3FF;
+      color: #3E79F7;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+#screen-salary /* Floating Navigation Bar (Identical to forget-pw-1,#screen-salary 2, 6) */
+#screen-salary .floating-bottom-nav{
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      height: 62px;
+      background: #FFFFFF;
+      border-radius: 36px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 50;
+      border: 1px solid #EDF1F7;
+    }
+#screen-salary .nav-tab-btn{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: #8F9CAE;
+      font-size: 10.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+#screen-salary .nav-tab-btn.active{
+      color: #3E79F7;
+      font-weight: 600;
+    }
+
+    /* Floating Action Button (+) */
+#screen-salary .fab-btn{
+      position: absolute;
+      right: 20px;
+      bottom: 86px;
+      width: 48px;
+      height: 48px;
+      border-radius: 24px;
+      background: #4E6AF3;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(78, 106, 243, 0.4);
+      z-index: 45;
+      font-size: 26px;
+      cursor: pointer;
+    }
+  
+#screen-salary .salary-hero-card{
+  background: linear-gradient(135deg, #4D5BF9 0%, #3A8EF6 100%);
+  border-radius: 16px;
+  color: #FFFFFF;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 8px 24px rgba(62, 121, 247, 0.28);
+}
+#screen-salary .stat-3-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+#screen-salary .stat-box{
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+  border: 1px solid #EDF1F7;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+#screen-salary .salary-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #EDF1F7;
+  font-size: 13px;
+}
+/* --- Screen: report --- */
+#screen-report *{ box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+#screen-report{
+      width: 375px;
+      height: 812px;
+      background: #F8F9FD;
+      color: #222B45;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    
+    /* Standard iOS Top Status Bar */
+#screen-report .status-bar{
+      height: 44px;
+      padding: 12px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #222B45;
+      z-index: 50;
+      flex-shrink: 0;
+    }
+#screen-report .status-bar.white-text{ color: #FFFFFF !important; }
+#screen-report .status-bar.white-text svg path,
+#screen-report .status-bar.white-text svg rect{ fill: #FFFFFF !important; stroke: #FFFFFF !important; }
+#screen-report .status-icons{ display: flex; align-items: center; gap: 6px; }
+
+    /* iPhone Bottom Home Indicator */
+#screen-report .home-indicator{
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 4px;
+      background: #222B45;
+      border-radius: 2px;
+      z-index: 60;
+    }
+#screen-report .home-indicator.white-bar{ background: #FFFFFF !important; }
+
+    /* Top Navigation Header - Type A (Back Arrow + Left Aligned Title) */
+#screen-report .nav-header{
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      border-bottom: 1px solid #EDF1F7;
+    }
+#screen-report .nav-header-left{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+#screen-report .back-btn{
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+#screen-report .nav-title{
+      font-size: 20px;
+      font-weight: 700;
+      color: #222B45;
+      letter-spacing: -0.2px;
+    }
+#screen-report .nav-actions{
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #8F9CAE;
+    }
+
+    /* Tab Switcher Strip (Like forget-pw-4 & forget-pw-2) */
+#screen-report .tab-strip{
+      height: 44px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #EDF1F7;
+      flex-shrink: 0;
+    }
+#screen-report .tab-item{
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #8F9CAE;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+    }
+#screen-report .tab-item.active{
+      color: #3E79F7;
+      font-weight: 600;
+      border-bottom: 2px solid #3E79F7;
+    }
+#screen-report .tab-right-dropdown{
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 500;
+      color: #3E79F7;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Screen Content Scroll Area */
+#screen-report .content-area{
+      flex: 1;
+      padding: 16px;
+      overflow-y: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* TaskSync Standard Cards with Bottom Border */
+#screen-report .task-card{
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid #F1F3F9;
+    }
+#screen-report .task-card.border-blue{ border-bottom: 2.5px solid #4E6AF3; }
+#screen-report .task-card.border-orange{ border-bottom: 2.5px solid #FF8A00; }
+#screen-report .task-card.border-green{ border-bottom: 2.5px solid #00BA88; }
+#screen-report .task-card.border-purple{ border-bottom: 2.5px solid #7B2CBF; }
+
+#screen-report .card-title{
+      font-size: 15px;
+      font-weight: 600;
+      color: #222B45;
+      line-height: 1.3;
+    }
+#screen-report .card-desc{
+      font-size: 12px;
+      color: #8F9CAE;
+      line-height: 1.4;
+    }
+#screen-report .card-footer{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #F7F9FC;
+    }
+#screen-report .card-time{
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #8F9CAE;
+    }
+
+    /* Badges matching forget-pw-4 */
+#screen-report .badge-progress{
+      background: #4E6AF3;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-report .badge-todo{
+      background: #FF8A00;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-report .badge-done{
+      background: #00BA88;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-report .badge-system{
+      background: #EDF3FF;
+      color: #3E79F7;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+#screen-report /* Floating Navigation Bar (Identical to forget-pw-1,#screen-report 2, 6) */
+#screen-report .floating-bottom-nav{
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      height: 62px;
+      background: #FFFFFF;
+      border-radius: 36px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 50;
+      border: 1px solid #EDF1F7;
+    }
+#screen-report .nav-tab-btn{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: #8F9CAE;
+      font-size: 10.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+#screen-report .nav-tab-btn.active{
+      color: #3E79F7;
+      font-weight: 600;
+    }
+
+    /* Floating Action Button (+) */
+#screen-report .fab-btn{
+      position: absolute;
+      right: 20px;
+      bottom: 86px;
+      width: 48px;
+      height: 48px;
+      border-radius: 24px;
+      background: #4E6AF3;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(78, 106, 243, 0.4);
+      z-index: 45;
+      font-size: 26px;
+      cursor: pointer;
+    }
+  
+#screen-report .stat-3-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+#screen-report .stat-box{
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 12px 8px;
+  text-align: center;
+  border: 1px solid #EDF1F7;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+#screen-report .chart-wrap{
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  height: 90px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #EDF1F7;
+}
+#screen-report .bar-col{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+#screen-report .bar-fill{
+  width: 28px;
+  border-radius: 6px 6px 0 0;
+}
+/* --- Screen: goals --- */
+#screen-goals *{ box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+#screen-goals{
+      width: 375px;
+      height: 812px;
+      background: #F8F9FD;
+      color: #222B45;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    
+    /* Standard iOS Top Status Bar */
+#screen-goals .status-bar{
+      height: 44px;
+      padding: 12px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #222B45;
+      z-index: 50;
+      flex-shrink: 0;
+    }
+#screen-goals .status-bar.white-text{ color: #FFFFFF !important; }
+#screen-goals .status-bar.white-text svg path,
+#screen-goals .status-bar.white-text svg rect{ fill: #FFFFFF !important; stroke: #FFFFFF !important; }
+#screen-goals .status-icons{ display: flex; align-items: center; gap: 6px; }
+
+    /* iPhone Bottom Home Indicator */
+#screen-goals .home-indicator{
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 4px;
+      background: #222B45;
+      border-radius: 2px;
+      z-index: 60;
+    }
+#screen-goals .home-indicator.white-bar{ background: #FFFFFF !important; }
+
+    /* Top Navigation Header - Type A (Back Arrow + Left Aligned Title) */
+#screen-goals .nav-header{
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      border-bottom: 1px solid #EDF1F7;
+    }
+#screen-goals .nav-header-left{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+#screen-goals .back-btn{
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+#screen-goals .nav-title{
+      font-size: 20px;
+      font-weight: 700;
+      color: #222B45;
+      letter-spacing: -0.2px;
+    }
+#screen-goals .nav-actions{
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #8F9CAE;
+    }
+
+    /* Tab Switcher Strip (Like forget-pw-4 & forget-pw-2) */
+#screen-goals .tab-strip{
+      height: 44px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #EDF1F7;
+      flex-shrink: 0;
+    }
+#screen-goals .tab-item{
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #8F9CAE;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+    }
+#screen-goals .tab-item.active{
+      color: #3E79F7;
+      font-weight: 600;
+      border-bottom: 2px solid #3E79F7;
+    }
+#screen-goals .tab-right-dropdown{
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 500;
+      color: #3E79F7;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Screen Content Scroll Area */
+#screen-goals .content-area{
+      flex: 1;
+      padding: 16px;
+      overflow-y: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* TaskSync Standard Cards with Bottom Border */
+#screen-goals .task-card{
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid #F1F3F9;
+    }
+#screen-goals .task-card.border-blue{ border-bottom: 2.5px solid #4E6AF3; }
+#screen-goals .task-card.border-orange{ border-bottom: 2.5px solid #FF8A00; }
+#screen-goals .task-card.border-green{ border-bottom: 2.5px solid #00BA88; }
+#screen-goals .task-card.border-purple{ border-bottom: 2.5px solid #7B2CBF; }
+
+#screen-goals .card-title{
+      font-size: 15px;
+      font-weight: 600;
+      color: #222B45;
+      line-height: 1.3;
+    }
+#screen-goals .card-desc{
+      font-size: 12px;
+      color: #8F9CAE;
+      line-height: 1.4;
+    }
+#screen-goals .card-footer{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #F7F9FC;
+    }
+#screen-goals .card-time{
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #8F9CAE;
+    }
+
+    /* Badges matching forget-pw-4 */
+#screen-goals .badge-progress{
+      background: #4E6AF3;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-goals .badge-todo{
+      background: #FF8A00;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-goals .badge-done{
+      background: #00BA88;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-goals .badge-system{
+      background: #EDF3FF;
+      color: #3E79F7;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+#screen-goals /* Floating Navigation Bar (Identical to forget-pw-1,#screen-goals 2, 6) */
+#screen-goals .floating-bottom-nav{
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      height: 62px;
+      background: #FFFFFF;
+      border-radius: 36px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 50;
+      border: 1px solid #EDF1F7;
+    }
+#screen-goals .nav-tab-btn{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: #8F9CAE;
+      font-size: 10.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+#screen-goals .nav-tab-btn.active{
+      color: #3E79F7;
+      font-weight: 600;
+    }
+
+    /* Floating Action Button (+) */
+#screen-goals .fab-btn{
+      position: absolute;
+      right: 20px;
+      bottom: 86px;
+      width: 48px;
+      height: 48px;
+      border-radius: 24px;
+      background: #4E6AF3;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(78, 106, 243, 0.4);
+      z-index: 45;
+      font-size: 26px;
+      cursor: pointer;
+    }
+/* --- Screen: reminder --- */
+#screen-reminder *{ box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+#screen-reminder{
+      width: 375px;
+      height: 812px;
+      background: #F8F9FD;
+      color: #222B45;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    
+    /* Standard iOS Top Status Bar */
+#screen-reminder .status-bar{
+      height: 44px;
+      padding: 12px 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #222B45;
+      z-index: 50;
+      flex-shrink: 0;
+    }
+#screen-reminder .status-bar.white-text{ color: #FFFFFF !important; }
+#screen-reminder .status-bar.white-text svg path,
+#screen-reminder .status-bar.white-text svg rect{ fill: #FFFFFF !important; stroke: #FFFFFF !important; }
+#screen-reminder .status-icons{ display: flex; align-items: center; gap: 6px; }
+
+    /* iPhone Bottom Home Indicator */
+#screen-reminder .home-indicator{
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 134px;
+      height: 4px;
+      background: #222B45;
+      border-radius: 2px;
+      z-index: 60;
+    }
+#screen-reminder .home-indicator.white-bar{ background: #FFFFFF !important; }
+
+    /* Top Navigation Header - Type A (Back Arrow + Left Aligned Title) */
+#screen-reminder .nav-header{
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      flex-shrink: 0;
+      border-bottom: 1px solid #EDF1F7;
+    }
+#screen-reminder .nav-header-left{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+#screen-reminder .back-btn{
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+#screen-reminder .nav-title{
+      font-size: 20px;
+      font-weight: 700;
+      color: #222B45;
+      letter-spacing: -0.2px;
+    }
+#screen-reminder .nav-actions{
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #8F9CAE;
+    }
+
+    /* Tab Switcher Strip (Like forget-pw-4 & forget-pw-2) */
+#screen-reminder .tab-strip{
+      height: 44px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #EDF1F7;
+      flex-shrink: 0;
+    }
+#screen-reminder .tab-item{
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #8F9CAE;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+    }
+#screen-reminder .tab-item.active{
+      color: #3E79F7;
+      font-weight: 600;
+      border-bottom: 2px solid #3E79F7;
+    }
+#screen-reminder .tab-right-dropdown{
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 500;
+      color: #3E79F7;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Screen Content Scroll Area */
+#screen-reminder .content-area{
+      flex: 1;
+      padding: 16px;
+      overflow-y: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* TaskSync Standard Cards with Bottom Border */
+#screen-reminder .task-card{
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid #F1F3F9;
+    }
+#screen-reminder .task-card.border-blue{ border-bottom: 2.5px solid #4E6AF3; }
+#screen-reminder .task-card.border-orange{ border-bottom: 2.5px solid #FF8A00; }
+#screen-reminder .task-card.border-green{ border-bottom: 2.5px solid #00BA88; }
+#screen-reminder .task-card.border-purple{ border-bottom: 2.5px solid #7B2CBF; }
+
+#screen-reminder .card-title{
+      font-size: 15px;
+      font-weight: 600;
+      color: #222B45;
+      line-height: 1.3;
+    }
+#screen-reminder .card-desc{
+      font-size: 12px;
+      color: #8F9CAE;
+      line-height: 1.4;
+    }
+#screen-reminder .card-footer{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #F7F9FC;
+    }
+#screen-reminder .card-time{
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #8F9CAE;
+    }
+
+    /* Badges matching forget-pw-4 */
+#screen-reminder .badge-progress{
+      background: #4E6AF3;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-reminder .badge-todo{
+      background: #FF8A00;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-reminder .badge-done{
+      background: #00BA88;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+#screen-reminder .badge-system{
+      background: #EDF3FF;
+      color: #3E79F7;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+#screen-reminder /* Floating Navigation Bar (Identical to forget-pw-1,#screen-reminder 2, 6) */
+#screen-reminder .floating-bottom-nav{
+      position: absolute;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      height: 62px;
+      background: #FFFFFF;
+      border-radius: 36px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 50;
+      border: 1px solid #EDF1F7;
+    }
+#screen-reminder .nav-tab-btn{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: #8F9CAE;
+      font-size: 10.5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+#screen-reminder .nav-tab-btn.active{
+      color: #3E79F7;
+      font-weight: 600;
+    }
+
+    /* Floating Action Button (+) */
+#screen-reminder .fab-btn{
+      position: absolute;
+      right: 20px;
+      bottom: 86px;
+      width: 48px;
+      height: 48px;
+      border-radius: 24px;
+      background: #4E6AF3;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(78, 106, 243, 0.4);
+      z-index: 45;
+      font-size: 26px;
+      cursor: pointer;
+    }
+  
+#screen-reminder .toggle-switch{
+  width: 40px;
+  height: 22px;
+  border-radius: 11px;
+  background: #4E6AF3;
+  position: relative;
+  flex-shrink: 0;
+}
+#screen-reminder .toggle-switch.off{ background: #C5CEE0; }
+#screen-reminder .toggle-knob{
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
+#screen-reminder .toggle-switch.off .toggle-knob{
+  left: 2px;
+  right: auto;
+}
+/* --- Screen: admin --- */
+#screen-admin{ background: #FFFFFF; }
+#screen-admin .admin-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid #F1F3F9;
+}
+#screen-admin .row-left-content{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#screen-admin .row-icon-wrap{
+  width: 28px;
+  display: flex;
+  justify-content: center;
+  font-size: 20px;
+}
+/* --- Screen: settings --- */
+#screen-settings{ background: #FFFFFF; }
+#screen-settings .setting-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid #F1F3F9;
+}
+#screen-settings .row-left-content{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+#screen-settings .row-icon-wrap{
+  width: 28px;
+  display: flex;
+  justify-content: center;
+  font-size: 20px;
+}
