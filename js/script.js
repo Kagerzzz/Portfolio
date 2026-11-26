@@ -18,10 +18,10 @@ function getPerspectiveIcon(key) {
 }
 
 const HERO_PERSPECTIVES = [
-  { key: "who", label: '<svg class="pill-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg> WHO I AM', text: "Chỉ là một product designer với niềm đam mê lớn dành cho phát triển sản phẩm.", theme: "who", color: "var(--neo-green)" },
-  { key: "care", label: '<svg class="pill-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> WHAT I CARE ABOUT', text: "Tìm kiếm sự cân bằng giữa giá trị, thẩm mỹ, và tính hữu dụng.", theme: "care", color: "var(--neo-pink)" },
-  { key: "believe", label: '<svg class="pill-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> WHAT I BELIEVE IN', text: "Lắng nghe nỗi đau thực tế trước khi đưa ra giải pháp.", theme: "believe", color: "var(--neo-yellow)" },
-  { key: "cook", label: '<svg class="pill-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> WHAT I CAN COOK', text: "Thấu hiểu người dùng, định hình giải pháp, thiết kế giao diện và tối ưu hóa trải nghiệm.", theme: "cook", color: "var(--neo-orange)" },
+  { key: "who", label: '<svg class="pill-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg> WHO I AM', text: "Một \"product builder\" với niềm đam mê lớn dành cho những vấn đề và giải pháp.", theme: "who", color: "var(--neo-green)" },
+  { key: "care", label: '<svg class="pill-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg> WHAT I CARE ABOUT', text: "Tìm kiếm những điểm giao thoa giữa con người, công nghệ và những giá trị thực tiễn.", theme: "care", color: "var(--neo-pink)" },
+  { key: "believe", label: '<svg class="pill-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> WHAT I BELIEVE IN', text: "Lắng nghe những nỗi đau thực tế trước khi bắt đầu tìm kiếm lời giải.", theme: "believe", color: "var(--neo-yellow)" },
+  { key: "cook", label: '<svg class="pill-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> WHAT I CAN COOK', text: "Khai thác người dùng, định hình giải pháp, thiết kế sản phẩm, phát triển giao diện và tối ưu hóa trải nghiệm.", theme: "cook", color: "var(--neo-orange)" },
   { key: "upto", label: '<svg class="pill-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg> WHAT I\'M UP TO', text: "Lang thang giữa thiết kế, công nghệ, khách hàng và những ý tưởng tạo nên giá trị.", theme: "upto", color: "var(--neo-cyan)" }
 ];
 
@@ -827,7 +827,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   initMoodSwitcher();
   initLiveClocks();
+  initCoverPoster();
   initHeroTabs();
+  initCareerDossier();
   renderProjects();
   renderAllProjectsGrid();
   initModalEvents();
@@ -883,8 +885,9 @@ async function loadProjectsFromBlob() {
 function initScrollSpy() {
   const navLinks = document.querySelectorAll(".nav-links .nav-link");
   const sections = [
-    document.getElementById("hero"),
+    document.getElementById("cover"),
     document.getElementById("cv"),
+    document.getElementById("hero"),
     document.getElementById("work"),
     document.getElementById("story")
   ].filter(Boolean);
@@ -892,12 +895,10 @@ function initScrollSpy() {
   if (!navLinks.length || !sections.length) return;
 
   function updateActiveNav() {
-    const scrollPos = window.scrollY + 180;
-
     let currentId = "";
     for (let i = sections.length - 1; i >= 0; i--) {
       const section = sections[i];
-      if (section && section.offsetTop <= scrollPos) {
+      if (section && section.getBoundingClientRect().top <= 180) {
         currentId = section.getAttribute("id");
         break;
       }
@@ -907,9 +908,11 @@ function initScrollSpy() {
       currentId = sections[0].getAttribute("id");
     }
 
+    const mappedId = currentId === "hero" ? "cv" : currentId;
+
     navLinks.forEach(link => {
       const href = link.getAttribute("href");
-      if (href === `#${currentId}`) {
+      if (href === `#${mappedId}`) {
         link.classList.add("active");
       } else {
         link.classList.remove("active");
@@ -992,6 +995,47 @@ function initLiveClocks() {
 
   tick();
   setInterval(tick, 1000);
+}
+
+/* Page 1: Interactive Cover Poster (Live Clock, Figma Frame Readout & Interactive Letters) */
+function initCoverPoster() {
+  const timeEl = document.getElementById("cover-live-time");
+  if (timeEl) {
+    const tickHanoi = () => {
+      const now = new Date();
+      timeEl.textContent = now.toLocaleTimeString("vi-VN", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      });
+    };
+    tickHanoi();
+    setInterval(tickHanoi, 1000);
+  }
+
+  const chars = document.querySelectorAll("#cover .cover-char");
+  chars.forEach((ch) => {
+    ch.addEventListener("click", (e) => {
+      ch.classList.toggle("is-accented");
+      if (typeof fireConfetti === "function") {
+        fireConfetti(e);
+      }
+    });
+  });
+
+  // Interactive Neo-Brutalist UI Switch inside "O" (Wireframe Blueprint Star -> Ignited Neon Star)
+  const oSwitch = document.getElementById("cover-o-switch");
+  if (oSwitch) {
+    oSwitch.addEventListener("click", (e) => {
+      const nextOn = oSwitch.classList.toggle("is-on");
+      oSwitch.setAttribute("aria-pressed", String(nextOn));
+      if (typeof fireConfetti === "function") {
+        fireConfetti(e);
+      }
+    });
+  }
 }
 
 /* Bento Hero Showcase Card & Auto-Rotation Engine */
@@ -1100,6 +1144,236 @@ function initHeroTabs() {
       setTimeout(() => { isPaused = false; }, 2500);
     }, { passive: true });
   }
+}
+
+/* Interactive Career Dossier (Experience Profile - Process Stepper: Newest -> Oldest) */
+const CAREER_CHAPTERS = [
+  {
+    num: "04",
+    company: "SandboxVN Company",
+    role: "Product Designer & BA",
+    period: "03/2025 — NOW",
+    level: "MIDDLE",
+    domain: "CRM / ERP",
+    theme: "sandbox",
+    skills: ["figma", "uiux", "ba", "ai"],
+    bullets: [
+      "Phân tích yêu cầu và nhu cầu người dùng, làm rõ nghiệp vụ cùng khách hàng/sales để xác định bài toán và phạm vi tính năng. Chuyển hóa yêu cầu thành giải pháp sản phẩm, user flow và thiết kế UI/UX trên Figma.",
+      "Phối hợp với Developer trong quá trình handoff, giải thích yêu cầu và đảm bảo tính năng được triển khai đúng nghiệp vụ.",
+      "Kiểm tra, nghiệm thu sản phẩm sau triển khai và phối hợp xử lý các vấn đề phát sinh.",
+      "Ứng dụng AI tools như Claude để prototype và xây dựng nhanh frontend hỗ trợ kiểm chứng và hoàn thiện giải pháp."
+    ]
+  },
+  {
+    num: "03",
+    company: "VGS Software Company",
+    role: "UI/UX Designer",
+    period: "05/2024 — 02/2025",
+    level: "JUNIOR",
+    domain: "CRM",
+    theme: "vgs",
+    skills: ["figma", "uiux", "ba"],
+    bullets: [
+      "Trao đổi với khách hàng, lên wireframe, thiết kế UI/UX cho website & mobile app theo yêu cầu.",
+      "Khảo nghiệm và chọn lọc, tối ưu hóa giao diện."
+    ]
+  },
+  {
+    num: "02",
+    company: "NovaTech Solutions",
+    role: "UI/UX Designer",
+    period: "03/2023 — 05/2024",
+    level: "FRESHER",
+    domain: "E-COM",
+    theme: "novatech",
+    skills: ["figma", "uiux", "photoshop", "illustrator", "capcut"],
+    bullets: [
+      "Lên ý tưởng và thiết kế UI/UX web, app, landing page theo yêu cầu của khách hàng trong lĩnh vực e-commerce.",
+      "Phối hợp với team marketing thiết kế các ấn phẩm phục vụ hoạt động truyền thông."
+    ]
+  },
+  {
+    num: "01",
+    company: "Global Printing CO.,LTD",
+    role: "Graphic Designer",
+    period: "11/2021 — 02/2023",
+    level: "JUNIOR",
+    domain: "",
+    theme: "global",
+    skills: ["photoshop", "illustrator", "print", "capcut"],
+    bullets: [
+      "Lên ý tưởng và thiết kế ấn phẩm như box, label, bags, card, khuôn cắt, v.v... phê duyệt màu sắc thành phẩm và chất lượng.",
+      "Thiết kế trong lĩnh vực marketing như poster, banner, logo, brand identity, v.v..."
+    ]
+  }
+];
+
+function initCareerDossier() {
+  const root = document.getElementById("career-dossier");
+  if (!root) return;
+
+  const steps = Array.from(root.querySelectorAll(".career-step"));
+  const processFillEl = document.getElementById("career-process-fill");
+  const skillPills = Array.from(root.querySelectorAll(".career-skill-pill"));
+  const prevBtn = document.getElementById("career-prev-btn");
+  const nextBtn = document.getElementById("career-next-btn");
+
+  const bodyEl = document.getElementById("career-spotlight-body");
+  const chapterTagEl = document.getElementById("career-chapter-tag");
+  const levelTagEl = document.getElementById("career-level-tag");
+  const domainTagEl = document.getElementById("career-domain-tag");
+  const roleEl = document.getElementById("career-spotlight-role");
+  const companyEl = document.getElementById("career-spotlight-company");
+  const periodEl = document.getElementById("career-spotlight-period");
+  const pointsEl = document.getElementById("career-spotlight-points");
+  const skillsStatusEl = document.getElementById("career-skills-status");
+
+  let activeIndex = 0;
+  let selectedSkill = null;
+  let switchTimer = null;
+
+  const companyIconSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v8h20v-8a2 2 0 0 0-2-2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>';
+
+  function updateSkillStates() {
+    const chapter = CAREER_CHAPTERS[activeIndex];
+    const totalSkills = skillPills.length;
+
+    skillPills.forEach((pill) => {
+      const key = pill.dataset.skill;
+      const usedHere = chapter.skills.includes(key);
+      pill.classList.toggle("is-highlighted", usedHere);
+      pill.classList.toggle("is-dimmed", !usedHere);
+      pill.classList.toggle("is-selected", selectedSkill === key);
+    });
+
+    steps.forEach((step, idx) => {
+      const ch = CAREER_CHAPTERS[idx];
+      if (!selectedSkill) {
+        step.classList.remove("is-skill-match", "is-skill-dimmed");
+      } else {
+        const matches = ch.skills.includes(selectedSkill);
+        step.classList.toggle("is-skill-match", matches);
+        step.classList.toggle("is-skill-dimmed", !matches);
+      }
+    });
+
+    if (skillsStatusEl) {
+      if (selectedSkill) {
+        const activePill = skillPills.find((p) => p.dataset.skill === selectedSkill);
+        const skillName = activePill ? activePill.textContent.trim() : selectedSkill;
+        const matchCount = CAREER_CHAPTERS.filter((c) => c.skills.includes(selectedSkill)).length;
+        skillsStatusEl.innerHTML = `Lọc kỹ năng <strong>${skillName}</strong> · Dùng ở ${matchCount}/4 chặng (bấm lại để bỏ lọc)`;
+      } else {
+        skillsStatusEl.innerHTML = `Đang hiển thị cho <strong>${chapter.company}</strong> · ${chapter.skills.length}/${totalSkills} kỹ năng`;
+      }
+    }
+  }
+
+  function renderChapter(index, animate = true) {
+    activeIndex = (index + CAREER_CHAPTERS.length) % CAREER_CHAPTERS.length;
+    const chapter = CAREER_CHAPTERS[activeIndex];
+
+    root.setAttribute("data-active-theme", chapter.theme);
+
+    steps.forEach((step, i) => {
+      const isActive = i === activeIndex;
+      step.classList.toggle("active", isActive);
+      step.classList.toggle("is-completed", i > activeIndex);
+      step.setAttribute("aria-selected", isActive ? "true" : "false");
+    });
+
+    if (processFillEl) {
+      const progressPct = ((CAREER_CHAPTERS.length - 1 - activeIndex) / (CAREER_CHAPTERS.length - 1)) * 100;
+      processFillEl.style.height = `${progressPct}%`;
+    }
+
+    const applyContent = () => {
+      if (chapterTagEl) chapterTagEl.textContent = `KINH NGHIỆM ${chapter.num} / 0${CAREER_CHAPTERS.length}`;
+      if (levelTagEl) levelTagEl.textContent = chapter.level;
+      if (domainTagEl) {
+        if (chapter.domain) {
+          domainTagEl.textContent = chapter.domain;
+          domainTagEl.style.display = "";
+        } else {
+          domainTagEl.textContent = "";
+          domainTagEl.style.display = "none";
+        }
+      }
+      if (roleEl) roleEl.textContent = chapter.role;
+      if (companyEl) companyEl.innerHTML = `${companyIconSvg}<span>${chapter.company}</span>`;
+      if (periodEl) periodEl.textContent = chapter.period;
+      if (pointsEl) {
+        pointsEl.innerHTML = chapter.bullets.map((text, idx) => `
+          <li class="career-point-item">
+            <span class="career-point-idx">0${idx + 1}</span>
+            <p>${text}</p>
+          </li>
+        `).join("");
+      }
+    };
+
+    if (animate && bodyEl) {
+      if (switchTimer) clearTimeout(switchTimer);
+      bodyEl.classList.add("is-switching");
+      switchTimer = setTimeout(() => {
+        applyContent();
+        bodyEl.classList.remove("is-switching");
+      }, 130);
+    } else {
+      applyContent();
+    }
+
+    updateSkillStates();
+  }
+
+  steps.forEach((step, idx) => {
+    step.addEventListener("click", () => {
+      renderChapter(idx, true);
+    });
+    step.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+        e.preventDefault();
+        const next = (idx + 1) % steps.length;
+        steps[next].focus();
+        renderChapter(next, true);
+      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const prev = (idx - 1 + steps.length) % steps.length;
+        steps[prev].focus();
+        renderChapter(prev, true);
+      }
+    });
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => renderChapter(activeIndex - 1, true));
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => renderChapter(activeIndex + 1, true));
+  }
+
+  skillPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const key = pill.dataset.skill;
+      if (selectedSkill === key) {
+        selectedSkill = null;
+        updateSkillStates();
+        return;
+      }
+      selectedSkill = key;
+      const currentChapter = CAREER_CHAPTERS[activeIndex];
+      if (!currentChapter.skills.includes(key)) {
+        const firstMatch = CAREER_CHAPTERS.findIndex((c) => c.skills.includes(key));
+        if (firstMatch !== -1) {
+          renderChapter(firstMatch, true);
+          return;
+        }
+      }
+      updateSkillStates();
+    });
+  });
+
+  renderChapter(0, false);
 }
 
 /* Interactive Screen Peek Switcher (Idea 2) */
