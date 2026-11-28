@@ -7941,12 +7941,6 @@ body.in-all-projects-mode .header {
   60%      { transform: translateY(5px); opacity: 0.25; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cover-section * {
-    animation: none !important;
-  }
-}
-
 @media (max-width: 1200px) {
   .cover-flow-node {
     font-size: 11px;
