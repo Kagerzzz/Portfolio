@@ -4,7 +4,7 @@
    playful motion, infinite marquee, rotating badges, and interactive micro-toys
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&family=Epilogue:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=JetBrains+Mono:wght@700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&family=Epilogue:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap');
 
 :root {
   /* Theme Palette - Light Mode Default (Electric 90s) */
@@ -7231,25 +7231,27 @@ body.in-all-projects-mode .header {
   position: relative;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  padding: 0;
+  padding: 84px 20px 24px;
 }
 
+/* Fixed-Proportion Centered Poster Stage (Never Stretches Apart on Tall/Ultrawide Monitors) */
 .cover-playground {
   position: relative;
   width: 100%;
-  max-width: 1420px;
+  max-width: 1360px;
+  height: 640px;
   margin: 0 auto;
-  min-height: calc(100svh - 135px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 18px;
-  padding: 88px 28px 136px;
+  padding: 0 24px 110px;
 }
 
-/* 5 Annotated Skill Callouts Hugging Tightly Around the Staggered P[O]RT / FOLIO Lockup */
+/* 5 Annotated Skill Callouts Locked Tightly Around the Staggered P[O]RT / FOLIO Lockup */
 .cover-tags-layer {
   position: absolute;
   inset: 0;
@@ -7261,10 +7263,10 @@ body.in-all-projects-mode .header {
 .cover-skill-callout {
   position: relative;
   pointer-events: auto;
-  max-width: 248px;
+  max-width: 264px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
   color: var(--text-main);
   transition: transform 0.2s ease;
 }
@@ -7273,19 +7275,19 @@ body.in-all-projects-mode .header {
   transform: translateY(-2px);
 }
 
-/* 1. Top-Left: Product Design (Hugging P[O]) */
+/* 1. Top-Left: Product Design */
 .callout-tl {
   position: absolute;
-  top: 170px;
-  left: 16px;
+  top: 56px;
+  left: 0;
   animation: coverOrbitLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.44s backwards;
 }
 
-/* 2. Top-Right: Business Analysis (Level with Product Design, Right of RT / Above FOLIO) */
+/* 2. Top-Right: Business Analysis */
 .cover-orbit-tr-group {
   position: absolute;
-  top: 170px;
-  right: 16px;
+  top: 56px;
+  right: 0;
   pointer-events: auto;
   display: flex;
   flex-direction: column;
@@ -7299,18 +7301,18 @@ body.in-all-projects-mode .header {
   animation: coverOrbitRight 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.52s backwards;
 }
 
-/* 3. Lower-Left: Graphic & Branding (Hugging Left of Product Designer & BA) */
+/* 3. Lower-Left: Graphic & Branding */
 .callout-ml {
   position: absolute;
-  bottom: 196px;
-  left: 34px;
+  bottom: 132px;
+  left: 16px;
   animation: coverOrbitLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.56s backwards;
 }
 
-/* 4. Bottom-Center: User Experience (Hugging Directly Below Product Designer & BA / FOLIO) */
+/* 4. Bottom-Center: User Experience */
 .callout-bl {
   position: absolute;
-  bottom: 66px;
+  bottom: 8px;
   left: 50%;
   transform: translateX(-66%);
   animation: coverOrbitBottomCenter 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.62s backwards;
@@ -7320,11 +7322,11 @@ body.in-all-projects-mode .header {
   transform: translateX(-66%) translateY(-2px);
 }
 
-/* 5. Lower-Right: User Interface & AI (Hugging Right & Below FOLIO) */
+/* 5. Lower-Right: User Interface & AI */
 .callout-br {
   position: absolute;
-  bottom: 158px;
-  right: 22px;
+  bottom: 102px;
+  right: 6px;
   text-align: right;
   align-items: flex-end;
   animation: coverOrbitRight 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.68s backwards;
@@ -7537,7 +7539,7 @@ body.in-all-projects-mode .header {
   row-gap: 0.04em;
   column-gap: 0;
   width: fit-content;
-  font-size: clamp(3rem, 10.1vw, 10.6rem);
+  font-size: 176px;
   font-weight: 900;
   line-height: 0.9;
   letter-spacing: -0.025em;
@@ -7791,9 +7793,10 @@ body.in-all-projects-mode .header {
 .cover-cursor-tag {
   margin-top: 16px;
   margin-left: -3px;
-  font-family: var(--font-sans);
+  font-family: 'JetBrains Mono', monospace;
   font-size: 13.5px;
-  font-weight: 900;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   padding: 5px 14px;
   border-radius: 0 999px 999px 999px;
   background: var(--neo-pink);
@@ -7815,7 +7818,7 @@ body.in-all-projects-mode .header {
 
 .cover-role-hand {
   position: relative;
-  font-size: clamp(1.65rem, 2.5vw, 2.45rem);
+  font-size: 40px;
   font-weight: 700;
   color: var(--text-main);
   line-height: 1.1;
@@ -7951,85 +7954,6 @@ body.in-all-projects-mode .header {
   }
 }
 
-/* Cover Responsive: Tablet (<= 1024px) */
-@media (max-width: 1024px) {
-  .cover-playground {
-    min-height: auto;
-    padding: 108px 24px 36px;
-    gap: 22px;
-  }
-
-  .cover-wm-role {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    justify-self: center;
-    padding: 10px 0 0;
-  }
-
-  .cover-tags-layer {
-    position: static;
-    pointer-events: auto;
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    margin-top: 8px;
-  }
-
-  .cover-skill-callout,
-  .cover-orbit-tr-group {
-    position: static !important;
-    transform: none !important;
-    max-width: 100%;
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .callout-tr .cover-skill-head,
-  .callout-br .cover-skill-head {
-    flex-direction: row;
-  }
-
-  .cover-arrow {
-    display: none;
-  }
-}
-
-/* Cover Responsive: Mobile (<= 640px) */
-@media (max-width: 640px) {
-  .cover-section {
-    padding: 0;
-    min-height: auto;
-  }
-
-  .cover-playground {
-    padding: 96px 18px 28px;
-    gap: 18px;
-  }
-
-  .cover-lockup-grid {
-    font-size: clamp(2.4rem, 11.5vw, 3.8rem);
-  }
-
-  .cover-char {
-    text-shadow: 3px 3px 0px var(--neo-yellow);
-  }
-
-  .cover-o-lens {
-    border-width: 2px;
-    box-shadow: 3px 3px 0px var(--neo-yellow);
-  }
-
-  .cover-figma-cursor {
-    display: none;
-  }
-
-  .cover-tags-layer {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-}
-
 /* ==========================================================================
    Native 110% Desktop Proportion System (Zero CSS zoom, 100% crisp rendering)
    ========================================================================== */
@@ -8085,57 +8009,28 @@ body.in-all-projects-mode .header {
     box-shadow: 3px 3px 0px var(--shadow-color);
   }
 
-  /* Page 1 Cover Callouts & Cursor (+10%) */
-  .cover-skill-callout {
-    max-width: 274px;
-    gap: 6px;
-  }
-
+  /* Page 1 Cover Typography & Cursor (+10% desktop defaults) */
   .cover-skill-dot {
     width: 12px;
     height: 12px;
   }
 
   .cover-skill-title {
-    font-size: clamp(17.5px, 1.5vw, 21px);
+    font-size: 20px;
   }
 
   .cover-skill-desc {
-    font-size: 13.8px;
+    font-size: 13.5px;
   }
 
   .cover-arrow {
-    transform: scale(1.08);
+    transform: scale(1.06);
     transform-origin: center;
   }
 
   .cover-cursor-tag {
-    font-size: 15px;
-    padding: 5.5px 15px;
-  }
-
-  .callout-tl {
-    top: 174px;
-    left: -24px;
-    max-width: 264px;
-  }
-
-  .cover-orbit-tr-group {
-    top: 174px;
-  }
-
-  .callout-ml {
-    bottom: 192px;
-    left: 28px;
-  }
-
-  .callout-bl {
-    bottom: 58px;
-  }
-
-  .callout-br {
-    bottom: 154px;
-    right: 20px;
+    font-size: 14.5px;
+    padding: 5px 14px;
   }
 
   /* Marquee Ribbons (+10%) */
@@ -8235,9 +8130,143 @@ body.in-all-projects-mode .header {
   }
 }
 
-@media (min-width: 1025px) and (max-width: 1460px) {
+/* ==========================================================================
+   Cover Responsive Poster Cascade (Fixed Stage on Desktop & Laptops)
+   ========================================================================== */
+
+/* Laptop Stage (1180px – 1439px: MacBook Air 1280px, Windows 1366px, MacBook Pro 1440px)
+   All 5 skill callouts remain 100% visible & balanced around P[O]RT / FOLIO */
+@media (max-width: 1439px) and (min-width: 1180px) {
+  .cover-playground {
+    max-width: 1220px;
+    height: 580px;
+    padding: 0 18px 92px;
+  }
+
+  .cover-lockup-grid {
+    font-size: clamp(114px, 10.2vw, 150px);
+  }
+
+  .cover-role-hand {
+    font-size: clamp(27px, 2.4vw, 35px);
+  }
+
+  .cover-wm-rt {
+    gap: clamp(14px, 1.8vw, 26px);
+  }
+
+  .cover-cursor-tag {
+    font-size: 13px;
+    padding: 4px 12px;
+  }
+
+  .cover-skill-callout {
+    max-width: 236px;
+    gap: 4px;
+  }
+
+  .cover-skill-dot {
+    width: 11px;
+    height: 11px;
+  }
+
+  .cover-skill-title {
+    font-size: 18px;
+  }
+
+  .cover-skill-desc {
+    font-size: 12.2px;
+  }
+
+  .cover-arrow {
+    transform: scale(0.92);
+  }
+
   .callout-tl {
-    left: 8px;
-    max-width: 248px;
+    top: 46px;
+    left: 0;
+  }
+
+  .cover-orbit-tr-group {
+    top: 46px;
+    right: 0;
+  }
+
+  .callout-ml {
+    bottom: 114px;
+    left: 10px;
+  }
+
+  .callout-bl {
+    bottom: 4px;
+  }
+
+  .callout-br {
+    bottom: 88px;
+    right: 4px;
+  }
+}
+
+/* Tablet & Compact Viewports (<= 1179px): Hide 5 callouts & scale P[O]RT / FOLIO smoothly */
+@media (max-width: 1179px) {
+  .cover-tags-layer {
+    display: none;
+  }
+
+  .cover-playground {
+    height: auto;
+    padding: 36px 20px 44px;
+  }
+
+  .cover-lockup-grid {
+    font-size: clamp(42px, 16.2vw, 168px);
+  }
+
+  .cover-role-hand {
+    font-size: clamp(16px, 3.8vw, 39px);
+  }
+
+  .cover-wm-rt {
+    gap: clamp(10px, 2vw, 32px);
+  }
+
+  .cover-cursor-tag {
+    font-size: clamp(10px, 1.3vw, 14px);
+    padding: clamp(3px, 0.45vw, 5px) clamp(8px, 1.2vw, 14px);
+    margin-top: clamp(10px, 1.3vw, 16px);
+  }
+}
+
+/* Mobile (<= 640px) */
+@media (max-width: 640px) {
+  .cover-section {
+    padding: 76px 14px 20px;
+    min-height: calc(100svh - 140px);
+  }
+
+  .cover-playground {
+    padding: 20px 8px 28px;
+    gap: 16px;
+  }
+
+  .cover-lockup-grid {
+    font-size: clamp(36px, 15.8vw, 104px);
+  }
+
+  .cover-role-hand {
+    font-size: clamp(14px, 3.7vw, 25px);
+  }
+
+  .cover-char {
+    text-shadow: 3px 3px 0px var(--neo-yellow);
+  }
+
+  .cover-o-lens {
+    border-width: 2px;
+    box-shadow: 3px 3px 0px var(--neo-yellow);
+  }
+
+  .cover-figma-cursor {
+    display: none;
   }
 }
