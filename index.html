@@ -219,7 +219,7 @@
                 <div class="lanyard-photo-stage">
                   <span class="lanyard-tape" aria-hidden="true"></span>
                   <div class="lanyard-photo-frame">
-                    <img src="assets/avt.jpg" alt="Thân Hiếu - Product Designer" class="lanyard-photo-img">
+                    <img src="assets/avt.jpg" alt="Thân Hiếu - Product Designer" class="lanyard-photo-img" fetchpriority="high" decoding="async">
                   </div>
                 </div>
 
@@ -410,7 +410,7 @@
           <!-- Topbar with mini avatar -->
           <div class="hero-card-topbar">
             <div class="hero-author-badge">
-              <img src="assets/avt.jpg" alt="Thân Hiếu" class="hero-mini-avatar">
+              <img src="assets/avt.jpg" alt="Thân Hiếu" class="hero-mini-avatar" loading="lazy" decoding="async">
               <div class="hero-author-meta">
                 <span class="hero-author-name">Thân Hiếu ✦</span>
                 <span class="hero-author-role">Product Designer</span>
@@ -666,9 +666,8 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast">Email copied!</div>
 
-  <!-- Scripts -->
-  <script src="js/icons.js"></script>
-  <script src="js/blob-config.js"></script>
-  <script src="js/script.js"></script>
+  <!-- Scripts (100% static, deferred for instant paint) -->
+  <script src="js/icons.js" defer></script>
+  <script src="js/script.js" defer></script>
 </body>
 </html>

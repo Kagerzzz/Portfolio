@@ -839,47 +839,7 @@ document.addEventListener("DOMContentLoaded", () => {
   init3DParallaxTilt();
   initConfettiEngine();
   initScrollSpy();
-  
-  // Asynchronously fetch dynamic data from Vercel Blob Store
-  loadProjectsFromBlob();
 });
-
-/* Fetch projects dynamically from Vercel Blob Store */
-async function loadProjectsFromBlob() {
-  if (typeof fetchProjectsFromVercelBlob !== 'function') return;
-
-  try {
-    const data = await fetchProjectsFromVercelBlob();
-    if (data && Array.isArray(data) && data.length > 0) {
-      const blobProjects = data.map(p => ({
-        id: p.id,
-        title: p.title || '',
-        client: p.client || '',
-        role: p.role || '',
-        year: p.year || '',
-        tags: Array.isArray(p.tags) ? p.tags : (p.tags ? p.tags.split(',').map(s=>s.trim()) : []),
-        summary: p.summary || p.title,
-        image: p.image_url || p.image || 'assets/saas.png',
-        metrics: p.metrics || [],
-        overview: p.overview || '',
-        challenge: p.challenge || '',
-        solution: p.solution || '',
-        content: p.content || ''
-      }));
-      
-      // Preserve local flagship projects (like tasksync) at the top if not present in remote blob
-      const localFlagships = PROJECTS_DATA.filter(lp => !blobProjects.some(bp => bp.id === lp.id));
-      activeProjects = [...localFlagships, ...blobProjects];
-      
-      renderProjects();
-      renderAllProjectsGrid();
-      init3DParallaxTilt();
-      console.log('✅ [Vercel Blob] Đã load thành công', activeProjects.length, 'dự án!');
-    }
-  } catch (err) {
-    console.warn("⚠️ Vercel Blob loading error (falling back to static local data):", err);
-  }
-}
 
 /* Navigation ScrollSpy & Smooth Active Tab Highlighting */
 function initScrollSpy() {
@@ -1600,7 +1560,7 @@ function renderStudioViewportHtml(p) {
       <!-- Interactive Screen Stage -->
       <div class="studio-screen-stage">
         <div class="studio-screen-container" onclick="handleCardClick('${p.id}', event)" title="Click để mở chi tiết Case Study">
-          <img id="studio-screen-img" src="${activeScreen.src}" alt="${activeScreen.label || p.title}" class="studio-screen-img" loading="lazy">
+          <img id="studio-screen-img" src="${activeScreen.src}" alt="${activeScreen.label || p.title}" class="studio-screen-img" loading="lazy" decoding="async">
         </div>
         ${screenTabsHtml}
       </div>
@@ -1929,6 +1889,13 @@ function initCursorTrailEngine() {
     c.stroke();
   }
 
+  let trailRafId = null;
+  function ensureTrailLoop() {
+    if (!trailRafId && particles.length > 0) {
+      trailRafId = requestAnimationFrame(loop);
+    }
+  }
+
   // Mouse move event
   document.addEventListener("mousemove", (e) => {
     const x = e.clientX;
@@ -1947,17 +1914,19 @@ function initCursorTrailEngine() {
       lastX = x;
       lastY = y;
       lastTime = now;
+      ensureTrailLoop();
     }
-  });
+  }, { passive: true });
 
   // Burst on click
   document.addEventListener("click", (e) => {
     for (let i = 0; i < 10; i++) {
       spawnParticle(e.clientX, e.clientY, true);
     }
-  });
+    ensureTrailLoop();
+  }, { passive: true });
 
-  // Render loop
+  // Render loop (auto-pauses when idle with 0 particles)
   function loop() {
     ctx.clearRect(0, 0, width, height);
 
@@ -1998,10 +1967,13 @@ function initCursorTrailEngine() {
       ctx.restore();
     }
 
-    requestAnimationFrame(loop);
+    if (particles.length > 0 && !document.hidden) {
+      trailRafId = requestAnimationFrame(loop);
+    } else {
+      trailRafId = null;
+      if (particles.length === 0) ctx.clearRect(0, 0, width, height);
+    }
   }
-
-  requestAnimationFrame(loop);
 }
 
 /* Dual-Layer Neubrutalist Dynamic Cursor & Context-Aware Floating Badge */
@@ -2035,15 +2007,24 @@ function initCustomCursorAndBadge() {
     badge.classList.remove("visible");
   }
 
+  let cursorAnimRafId = null;
+
+  function ensureCursorAnim() {
+    if (!cursorAnimRafId) {
+      cursorAnimRafId = requestAnimationFrame(animLoop);
+    }
+  }
+
   document.addEventListener("mousemove", (e) => {
     mouseX = e.clientX;
     mouseY = e.clientY;
 
     // Instant dot movement
-    dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+    dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
 
     // Ensure cursor is always visible when moving inside the window
     showCursor();
+    ensureCursorAnim();
 
     clearTimeout(idleTimer);
     idleTimer = setTimeout(() => {
@@ -2051,7 +2032,7 @@ function initCustomCursorAndBadge() {
         badge.classList.remove("visible");
       }
     }, 1800);
-  });
+  }, { passive: true });
 
   document.addEventListener("mouseenter", showCursor);
 
@@ -2078,19 +2059,27 @@ function initCustomCursorAndBadge() {
     ring.classList.remove("clicking");
   });
 
-  // Smooth spring lerp loop for outer ring and floating badge
+  // Smooth spring lerp loop for outer ring and floating badge (auto-stops when settled)
   function animLoop() {
-    ringX += (mouseX - ringX) * 0.22;
-    ringY += (mouseY - ringY) * 0.22;
-    ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+    const drx = mouseX - ringX;
+    const dry = mouseY - ringY;
+    const dbx = mouseX - badgeX;
+    const dby = mouseY - badgeY;
 
-    badgeX += (mouseX - badgeX) * 0.16;
-    badgeY += (mouseY - badgeY) * 0.16;
-    badge.style.transform = `translate(${badgeX + 18}px, ${badgeY + 18}px)`;
+    ringX += drx * 0.22;
+    ringY += dry * 0.22;
+    ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
 
-    requestAnimationFrame(animLoop);
+    badgeX += dbx * 0.16;
+    badgeY += dby * 0.16;
+    badge.style.transform = `translate3d(${badgeX + 18}px, ${badgeY + 18}px, 0)`;
+
+    if (Math.abs(drx) > 0.2 || Math.abs(dry) > 0.2 || Math.abs(dbx) > 0.2 || Math.abs(dby) > 0.2) {
+      cursorAnimRafId = requestAnimationFrame(animLoop);
+    } else {
+      cursorAnimRafId = null;
+    }
   }
-  requestAnimationFrame(animLoop);
 
   // Context-aware hover detector
   document.addEventListener("mouseover", (e) => {
@@ -2240,7 +2229,7 @@ function renderAllProjectsGrid() {
         </div>
 
         <div class="rect-card-media-box">
-          <img src="${imgSrc}" alt="${p.title}" loading="lazy">
+          <img src="${imgSrc}" alt="${p.title}" loading="lazy" decoding="async">
           <div class="rect-media-overlay">
             <span class="rect-client-badge">${p.client || 'Featured Work'}</span>
             <span class="rect-hover-hint">Xem chi tiết ↗</span>

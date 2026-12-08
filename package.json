@@ -2,11 +2,8 @@
   "name": "portfolio-sanvithi",
   "version": "1.0.0",
   "type": "module",
-  "description": "Creative Portfolio with Vercel Blob Storage",
+  "description": "High-Speed Static Personal Portfolio",
   "scripts": {
-    "start": "node api/server-local.js"
-  },
-  "dependencies": {
-    "@vercel/blob": "^2.8.0"
+    "start": "node server-local.js"
   }
 }
