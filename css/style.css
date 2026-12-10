@@ -7876,8 +7876,20 @@ body.in-all-projects-mode .header {
 /* Curved Hand-Drawn Connector Arrows */
 .cover-arrow {
   color: var(--text-dim);
-  opacity: 0.72;
+  opacity: 0.78;
+  overflow: visible;
   transition: color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cover-arrow-path {
+  animation: coverArrowFlow 1.15s linear infinite;
+  animation-delay: var(--arrow-delay, 0s);
+}
+
+.cover-arrow path:not(.cover-arrow-path) {
+  animation: coverArrowHeadNudge 2.2s ease-in-out infinite;
+  animation-delay: var(--arrow-delay, 0s);
+  will-change: transform;
 }
 
 .cover-skill-callout:hover .cover-arrow {
@@ -7885,11 +7897,81 @@ body.in-all-projects-mode .header {
   opacity: 1;
 }
 
-.arrow-tl { margin-top: 2px; margin-left: 44px; }
-.arrow-ml { margin-bottom: 2px; margin-left: 64px; }
-.arrow-tr { margin-top: 2px; margin-right: 36px; }
-.arrow-bl { margin-bottom: 2px; margin-left: 72px; }
-.arrow-br { margin-bottom: 2px; margin-right: 40px; }
+.cover-skill-callout:hover .cover-arrow-path {
+  animation-duration: 0.52s;
+}
+
+.cover-skill-callout:hover .cover-arrow path:not(.cover-arrow-path) {
+  animation-duration: 1.15s;
+}
+
+.arrow-tl {
+  margin-top: 2px;
+  margin-left: 44px;
+  --arrow-dx: 3.2px;
+  --arrow-dy: -1px;
+  --arrow-delay: 0s;
+}
+
+.arrow-tr {
+  margin-top: 2px;
+  margin-right: 36px;
+  --arrow-dx: -3.2px;
+  --arrow-dy: 0px;
+  --arrow-delay: -0.45s;
+}
+
+.arrow-ml {
+  margin-bottom: 2px;
+  margin-left: 64px;
+  --arrow-dx: 3.2px;
+  --arrow-dy: -0.4px;
+  --arrow-delay: -0.9s;
+}
+
+.arrow-bl {
+  margin-bottom: 2px;
+  margin-left: 72px;
+  --arrow-dx: 3px;
+  --arrow-dy: -1px;
+  --arrow-delay: -1.35s;
+}
+
+.arrow-br {
+  margin-bottom: 2px;
+  margin-right: 40px;
+  --arrow-dx: -3px;
+  --arrow-dy: -0.5px;
+  --arrow-delay: -1.8s;
+}
+
+@keyframes coverArrowFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@keyframes coverArrowHeadNudge {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  45% {
+    transform: translate3d(var(--arrow-dx, 3px), var(--arrow-dy, 0px), 0);
+  }
+  65% {
+    transform: translate3d(calc(var(--arrow-dx, 3px) * 0.35), calc(var(--arrow-dy, 0px) * 0.35), 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-arrow-path,
+  .cover-arrow path:not(.cover-arrow-path) {
+    animation: none !important;
+  }
+}
 
 /* Sleek Figma Auto-Layout Workflow Pipeline (Center Top) */
 .cover-flow-frame {
