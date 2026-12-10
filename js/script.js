@@ -1480,7 +1480,7 @@ function getStudioFileMeta(p, index) {
       fileName: `${num}_AIResearch.app`,
       badge: "AI SPECIMEN",
       badgeBg: "var(--neo-purple)",
-      badgeColor: "#000000",
+      badgeColor: "#FFFFFF",
       sub: "Expert Data Collection Platform"
     };
   } else {
@@ -1601,51 +1601,143 @@ function renderProjects() {
     }
   }
 
-  if (currentStudioProjectIndex >= activeProjects.length) {
-    currentStudioProjectIndex = 0;
-  }
+  if (!activeProjects || activeProjects.length === 0) return;
 
-  const p = activeProjects[currentStudioProjectIndex];
-  if (!p) return;
+  const cardsHtml = activeProjects.map((p, idx) => {
+    const meta = getStudioFileMeta(p, idx);
+    const numStr = String(idx + 1).padStart(2, "0");
+    const isFlagship = (p.id || "").toLowerCase().includes("tasksync");
+    const isReversed = idx % 2 === 1;
 
-  container.innerHTML = `
-    <div class="studio-window" id="studio-window">
-      <!-- Retro Window Top Bar -->
-      <div class="studio-os-bar">
-        <div class="studio-window-dots">
-          <span class="studio-dot dot-red"></span>
-          <span class="studio-dot dot-yellow"></span>
-          <span class="studio-dot dot-green"></span>
-        </div>
-        <div class="studio-os-slug">studio.exe // projects_explorer [workspace active]</div>
-        <div class="studio-os-status">
-          <span class="studio-status-pill" id="studio-status-pill">${String(activeProjects.length).padStart(2, "0")} CASES LOADED</span>
-        </div>
+    const screens = (p.peekScreens && p.peekScreens.length > 0)
+      ? p.peekScreens
+      : [{ label: "Overview", src: p.image_url || p.image, tag: "MAIN VIEW", desc: p.title }];
+    const activeScreen = screens[0];
+
+    const screenTabsHtml = screens.length > 1 ? `
+      <div class="pcard-screen-tabs" onclick="event.stopPropagation()">
+        ${screens.map((s, si) => `
+          <button type="button" class="pcard-tab-btn ${si === 0 ? "active" : ""}" onclick="switchProjectCardScreen('${p.id}', ${si}, this, event)">
+            <span>${formatScreenLabel(s.label)}</span>
+          </button>
+        `).join("")}
       </div>
+    ` : "";
 
-      <!-- Studio Dual-Pane Body -->
-      <div class="studio-body">
-        <!-- Left: Project Directory Explorer -->
-        <aside class="studio-sidebar" aria-label="Project Directory">
-          <div class="studio-sidebar-header">
-            <span>PROJECT DIRECTORY</span>
-            <span>TYPE</span>
+    const metricsHtml = (p.metrics && p.metrics.length > 0) ? `
+      <div class="pcard-metrics-row">
+        ${p.metrics.map(m => `
+          <div class="pcard-metric-box">
+            <div class="pcard-metric-val">${m.val}</div>
+            <div class="pcard-metric-lbl">${m.label}</div>
           </div>
-          <div class="studio-file-list" id="studio-file-list">
-            ${renderStudioSidebarItems()}
-          </div>
-        </aside>
-
-        <!-- Right: Studio Live Viewport Stage -->
-        <main class="studio-viewport" id="studio-viewport" aria-live="polite">
-          ${renderStudioViewportHtml(p)}
-        </main>
+        `).join("")}
       </div>
-    </div>
-  `;
+    ` : "";
 
+    const tagsHtml = (p.tags && p.tags.length > 0) ? `
+      <div class="pcard-tags-row">
+        ${p.tags.map(t => `<span class="pcard-tag-pill">${t}</span>`).join("")}
+      </div>
+    ` : "";
+
+    const protoBtnHtml = isFlagship ? `
+      <a href="tasksync-prototype.html" target="_blank" class="pcard-cta-btn pcard-proto-btn" onclick="event.stopPropagation();" title="Mở bản mẫu tương tác 20 màn hình bấm thử được">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+        <span>MỞ PROTOTYPE</span>
+        <svg class="btn-arrow-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17l10-10M7 7h10v10"/></svg>
+      </a>
+    ` : "";
+
+    return `
+      <article class="project-case-card ${isFlagship ? "is-flagship" : ""} ${isReversed ? "is-reversed" : ""}" id="project-card-${p.id}" style="--pcard-accent: ${meta.badgeBg};">
+        <!-- Standalone Project Window Top Bar -->
+        <div class="pcard-topbar">
+          <div class="pcard-topbar-left">
+            <span class="pcard-index-pill" style="background:${meta.badgeBg}; color:${meta.badgeColor};">${numStr}</span>
+            <span class="pcard-slug">${meta.fileName}</span>
+            ${isFlagship ? '<span class="pcard-flagship-pill">✦ FLAGSHIP</span>' : ""}
+          </div>
+          <div class="pcard-topbar-right">
+            <span class="pcard-type-pill" style="background:${meta.badgeBg}; color:${meta.badgeColor};">${meta.badge}</span>
+            <span class="pcard-year-pill">${p.year || "Shipped"}</span>
+          </div>
+        </div>
+
+        <!-- 2-Column Showcase Body -->
+        <div class="pcard-body">
+          <!-- Visual Mockup Column -->
+          <div class="pcard-visual-col">
+            <div class="pcard-screen-frame" onclick="handleCardClick('${p.id}', event)" title="Click để mở chi tiết Case Study">
+              <img id="pcard-img-${p.id}" src="${activeScreen.src}" alt="${activeScreen.label || p.title}" class="pcard-screen-img" loading="lazy" decoding="async">
+              <span class="pcard-hover-hint" aria-hidden="true">
+                <span>View Case Study</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l10-10M7 7h10v10"/></svg>
+              </span>
+            </div>
+            ${screenTabsHtml}
+          </div>
+
+          <!-- Project Story, Impact & CTAs Column -->
+          <div class="pcard-info-col">
+            <div class="pcard-meta-strip">
+              <span class="pcard-meta-chip"><strong>CLIENT:</strong> ${p.client || "Client"}</span>
+              <span class="pcard-meta-chip"><strong>ROLE:</strong> ${p.role || "Product Designer"}</span>
+            </div>
+
+            <h3 class="pcard-title" onclick="handleCardClick('${p.id}', event)">${p.title}</h3>
+            <p class="pcard-summary">${p.summary}</p>
+
+            ${metricsHtml}
+            ${tagsHtml}
+
+            <div class="pcard-actions">
+              <button type="button" class="pcard-cta-btn pcard-primary-btn" onclick="handleCardClick('${p.id}', event)">
+                <span>EXPLORE CASE STUDY</span>
+                <svg class="btn-arrow-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17l10-10M7 7h10v10"/></svg>
+              </button>
+              ${protoBtnHtml}
+            </div>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  container.innerHTML = `<div class="project-showcase-list">${cardsHtml}</div>`;
   init3DParallaxTilt();
 }
+
+window.switchProjectCardScreen = function(projectId, screenIndex, btn, event) {
+  if (event) {
+    event.stopPropagation();
+    event.preventDefault();
+  }
+  const p = activeProjects.find(item => item.id === projectId) || PROJECTS_DATA.find(item => item.id === projectId);
+  if (!p) return;
+
+  const screens = (p.peekScreens && p.peekScreens.length > 0)
+    ? p.peekScreens
+    : [{ src: p.image_url || p.image }];
+  const s = screens[screenIndex];
+  if (!s) return;
+
+  const card = document.getElementById(`project-card-${projectId}`);
+  if (card) {
+    card.querySelectorAll(".pcard-tab-btn").forEach(b => b.classList.remove("active"));
+  }
+  if (btn) btn.classList.add("active");
+
+  const img = document.getElementById(`pcard-img-${projectId}`);
+  if (img) {
+    img.style.opacity = "0";
+    setTimeout(() => {
+      img.src = s.src;
+      img.alt = s.label || p.title;
+      img.style.opacity = "1";
+    }, 90);
+  }
+};
 
 window.selectStudioProject = function(idx) {
   if (idx < 0 || idx >= activeProjects.length) return;

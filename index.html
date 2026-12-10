@@ -15,7 +15,7 @@
   <link rel="shortcut icon" href="favicon.ico">
   
   <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
 
@@ -75,14 +75,15 @@
               <span class="cover-wm-folio"><span class="cover-char-mask"><span class="cover-char" style="--i:4">F</span></span><span class="cover-char-mask"><span class="cover-char" style="--i:5">O</span></span><span class="cover-char-mask"><span class="cover-char" style="--i:6">L</span></span><span class="cover-char-mask"><span class="cover-char" style="--i:7">I</span></span><span class="cover-char-mask"><span class="cover-char" style="--i:8">O</span></span></span>
             </h1>
 
-            <!-- Handwritten Role Signature Nested in Lower-Left Pocket Under P[O] & Left of FOLIO -->
+            <!-- Figma Selection Frame Role Tag Nested in Lower-Left Pocket Under P[O] & Left of FOLIO -->
             <div class="cover-center-cue cover-wm-role">
-              <div class="cover-role-hand font-hand">
-                Product Designer
-                <svg class="cover-role-underline" viewBox="0 0 220 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M3 9 C 55 3, 155 2, 217 8" stroke="var(--neo-pink)" stroke-width="3.2" stroke-linecap="round"/>
-                  <path d="M18 12 C 78 8, 148 8, 204 11" stroke="var(--neo-yellow)" stroke-width="2.4" stroke-linecap="round"/>
-                </svg>
+              <div class="cover-role-hand">
+                <span class="figma-handle fh-tl" aria-hidden="true"></span>
+                <span class="figma-handle fh-tr" aria-hidden="true"></span>
+                <span class="figma-handle fh-bl" aria-hidden="true"></span>
+                <span class="figma-handle fh-br" aria-hidden="true"></span>
+                <span class="cover-role-text">Product Designer</span>
+                <span class="figma-dim-badge" aria-hidden="true">Hug × Hug</span>
               </div>
             </div>
           </div>
@@ -219,7 +220,7 @@
                 <div class="lanyard-photo-stage">
                   <span class="lanyard-tape" aria-hidden="true"></span>
                   <div class="lanyard-photo-frame">
-                    <img src="assets/avt.jpg" alt="Thân Hiếu - Product Designer" class="lanyard-photo-img" fetchpriority="high" decoding="async">
+                    <img src="assets/avt.jpg?v=20261210b" alt="Thân Hiếu - Product Designer" class="lanyard-photo-img" fetchpriority="high" decoding="async">
                   </div>
                 </div>
 
@@ -314,66 +315,113 @@
             </div>
           </div>
 
-          <!-- Bottom Showstopper: Pantone / Swiss Index Deck (4 Seamless Expanding Columns) -->
+          <!-- Bottom Showstopper: Neo-Brutalist Career Journey Timeline (Synced with CV) -->
           <div class="career-journey-stage">
             <div class="career-stage-header">
-              <span class="career-stage-hand font-hand">A Look Into My Professional Journey</span>
-              <div class="career-swatch-dots" aria-hidden="true">
-                <span style="background: var(--neo-cyan);"></span>
-                <span style="background: var(--neo-pink);"></span>
-                <span style="background: var(--neo-yellow);"></span>
-                <span style="background: var(--neo-green);"></span>
+              <div class="career-header-left">
+                <span class="career-header-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                </span>
+                <div class="career-header-titles">
+                  <span class="career-stage-title">Công việc của tôi</span>
+                </div>
               </div>
+              <span class="career-span-pill">11/2021 → HIỆN TẠI</span>
             </div>
 
-            <div class="career-swiss-deck">
-              <!-- 01: Graphic Designer -->
-              <article class="swiss-col col-1">
-                <div class="swiss-col-top">
-                  <span class="swiss-num font-serif" aria-hidden="true">01</span>
-                  <span class="swiss-bar-tag" aria-hidden="true"></span>
-                </div>
-                <div class="swiss-col-body">
-                  <h4 class="swiss-role-title">Graphic Designer</h4>
-                  <p class="swiss-company-name">Global Printing CO.,LTD</p>
-                </div>
-              </article>
+            <div class="career-timeline-wrap">
+              <div class="career-timeline-grid">
 
-              <!-- 02: UI/UX Designer @ NovaTech -->
-              <article class="swiss-col col-2">
-                <div class="swiss-col-top">
-                  <span class="swiss-num font-serif" aria-hidden="true">02</span>
-                  <span class="swiss-bar-tag" aria-hidden="true"></span>
-                </div>
-                <div class="swiss-col-body">
-                  <h4 class="swiss-role-title">UI/UX Designer</h4>
-                  <p class="swiss-company-name">NovaTech Solutions</p>
-                </div>
-              </article>
+                <!-- 01: Graphic Designer (11/2021 – 02/2023) -->
+                <article class="career-step step-1">
+                  <div class="career-step-axis">
+                    <span class="career-node" aria-hidden="true"></span>
+                    <span class="career-date-pill">11/2021 — 02/2023</span>
+                    <span class="career-connector" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </span>
+                  </div>
+                  <div class="career-step-card">
+                    <div class="career-card-meta">
+                      <span class="career-level-tag">JUNIOR</span>
+                      <span class="career-domain-tag">Print &amp; Brand</span>
+                    </div>
+                    <h4 class="career-role-title">Graphic Designer</h4>
+                    <p class="career-company-name">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v8h20v-8a2 2 0 0 0-2-2h-2"/></svg>
+                      <span>Global Printing CO.,LTD</span>
+                    </p>
+                    <p class="career-step-summary">Thiết kế package, nhận diện thương hiệu và ấn phẩm.</p>
+                  </div>
+                </article>
 
-              <!-- 03: UI/UX Designer @ VGS -->
-              <article class="swiss-col col-3">
-                <div class="swiss-col-top">
-                  <span class="swiss-num font-serif" aria-hidden="true">03</span>
-                  <span class="swiss-bar-tag" aria-hidden="true"></span>
-                </div>
-                <div class="swiss-col-body">
-                  <h4 class="swiss-role-title">UI/UX Designer</h4>
-                  <p class="swiss-company-name">VGS Software Company</p>
-                </div>
-              </article>
+                <!-- 02: UI/UX Designer @ NovaTech (03/2023 – 05/2024) -->
+                <article class="career-step step-2">
+                  <div class="career-step-axis">
+                    <span class="career-node" aria-hidden="true"></span>
+                    <span class="career-date-pill">03/2023 — 05/2024</span>
+                    <span class="career-connector" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </span>
+                  </div>
+                  <div class="career-step-card">
+                    <div class="career-card-meta">
+                      <span class="career-level-tag">FRESHER</span>
+                      <span class="career-domain-tag">E-COM</span>
+                    </div>
+                    <h4 class="career-role-title">UI/UX Designer</h4>
+                    <p class="career-company-name">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v8h20v-8a2 2 0 0 0-2-2h-2"/></svg>
+                      <span>NovaTech Solutions</span>
+                    </p>
+                    <p class="career-step-summary">Thiết kế giao diện web, app &amp; landing page thương mại điện tử.</p>
+                  </div>
+                </article>
 
-              <!-- 04: Product Designer & BA @ SandboxVN (Current) -->
-              <article class="swiss-col col-4 is-current">
-                <div class="swiss-col-top">
-                  <span class="swiss-num font-serif" aria-hidden="true">04</span>
-                  <span class="swiss-now-pill"><span class="career-now-dot" aria-hidden="true"></span>NOW</span>
-                </div>
-                <div class="swiss-col-body">
-                  <h4 class="swiss-role-title">Product Designer &amp; BA</h4>
-                  <p class="swiss-company-name">SandboxVN Company</p>
-                </div>
-              </article>
+                <!-- 03: UI/UX Designer @ VGS (05/2024 – 02/2025) -->
+                <article class="career-step step-3">
+                  <div class="career-step-axis">
+                    <span class="career-node" aria-hidden="true"></span>
+                    <span class="career-date-pill">05/2024 — 02/2025</span>
+                    <span class="career-connector" aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </span>
+                  </div>
+                  <div class="career-step-card">
+                    <div class="career-card-meta">
+                      <span class="career-level-tag">JUNIOR</span>
+                      <span class="career-domain-tag">CRM</span>
+                    </div>
+                    <h4 class="career-role-title">UI/UX Designer</h4>
+                    <p class="career-company-name">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v8h20v-8a2 2 0 0 0-2-2h-2"/></svg>
+                      <span>VGS Software Company</span>
+                    </p>
+                    <p class="career-step-summary">Lên ý tưởng, phân tích, thiết kế &amp; tối ưu UI/UX cho website và mobile app.</p>
+                  </div>
+                </article>
+
+                <!-- 04: Product Designer & BA @ SandboxVN (03/2025 – NOW) -->
+                <article class="career-step step-4 is-current">
+                  <div class="career-step-axis">
+                    <span class="career-node" aria-hidden="true"></span>
+                    <span class="career-date-pill is-now"><span class="career-now-dot" aria-hidden="true"></span>03/2025 — NOW</span>
+                  </div>
+                  <div class="career-step-card">
+                    <div class="career-card-meta">
+                      <span class="career-level-tag is-now-level">MIDDLE</span>
+                      <span class="career-domain-tag">CRM / ERP</span>
+                    </div>
+                    <h4 class="career-role-title">Product Designer &amp; BA</h4>
+                    <p class="career-company-name">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v8h20v-8a2 2 0 0 0-2-2h-2"/></svg>
+                      <span>SandboxVN Company</span>
+                    </p>
+                    <p class="career-step-summary">Phân tích nghiệp vụ, thiết kế luồng và giao diện, dựng prototype, vibe-coding.</p>
+                  </div>
+                </article>
+
+              </div>
             </div>
           </div>
         </div>
@@ -386,8 +434,8 @@
         <!-- Section Header Bar (Consistent with Profile & Featured Projects) -->
         <div class="cv-header-bar hero-header-bar">
           <div class="cv-title-wrap">
-            <span class="badge-tag" style="background: var(--neo-cyan); color: #000; font-weight: 800; font-size: 11px;">✦ DESIGN PERSPECTIVES</span>
-            <h2 class="cv-section-title">Mindset</h2>
+            <span class="badge-tag" style="background: var(--neo-cyan); color: #000; font-weight: 800; font-size: 11px;">✦ QUICK INTRO</span>
+            <h2 class="cv-section-title">Get to Know Me</h2>
           </div>
         </div>
 
@@ -410,7 +458,7 @@
           <!-- Topbar with mini avatar -->
           <div class="hero-card-topbar">
             <div class="hero-author-badge">
-              <img src="assets/avt.jpg" alt="Thân Hiếu" class="hero-mini-avatar" loading="lazy" decoding="async">
+              <img src="assets/avt.jpg?v=20261210b" alt="Thân Hiếu" class="hero-mini-avatar" loading="lazy" decoding="async">
               <div class="hero-author-meta">
                 <span class="hero-author-name">Thân Hiếu ✦</span>
                 <span class="hero-author-role">Product Designer</span>
@@ -470,11 +518,6 @@
           </div>
         </div>
         </div>
-
-        <div class="scroll-indicator">
-          scroll to explore work ↓
-        </div>
-
       </div>
     </section>
 
@@ -668,6 +711,6 @@
 
   <!-- Scripts (100% static, deferred for instant paint) -->
   <script src="js/icons.js" defer></script>
-  <script src="js/script.js" defer></script>
+  <script src="js/script.js?v=2" defer></script>
 </body>
 </html>

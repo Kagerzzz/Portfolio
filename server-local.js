@@ -43,7 +43,7 @@ const server = http.createServer((req, res) => {
     }
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME[ext] || 'application/octet-stream';
-    const cacheHeader = ext === '.html' ? 'no-cache' : 'public, max-age=31536000, immutable';
+    const cacheHeader = ['.html', '.css', '.js'].includes(ext) ? 'no-cache' : 'public, max-age=31536000, immutable';
     const acceptsGzip = String(req.headers['accept-encoding'] || '').includes('gzip');
 
     if (acceptsGzip && COMPRESSIBLE.has(ext) && content.length > 1024) {
