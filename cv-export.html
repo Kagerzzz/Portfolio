@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CV Thân Hiếu — Product Designer &amp; BA</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     @page {
       size: A4 portrait;
@@ -14,380 +15,395 @@
     }
 
     :root {
-      --sidebar-bg: #FAF8F4;
-      --sidebar-border: #E8E3DA;
-
-      --ink: #18181B;
-      --ink-body: #3F3F46;
-      --ink-muted: #686873;
-      --ink-subtle: #90909A;
-      --surface: #FFFFFF;
-      --surface-warm: #FAF8F4;
-      --line: #EAE5DC;
-
-      --accent-rose: #BE185D;
-      --accent-rose-soft: #FDF2F8;
-      --accent-yellow-soft: #FFF8DC;
-      --accent-yellow-border: #EAB308;
-      --accent-green: #16A34A;
-
-      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Be Vietnam Pro', -apple-system, sans-serif;
+      --font-body: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      /* Modern 2026 Light Bento Palette — Portfolio-Harmonized & 100% B&W Print-Safe */
+      --screen-bg: #E7E5DF;
+      --canvas: #F3F2EE;
+      --card: #FFFFFF;
+      --card-sub: #FAF9F6;
+      --pill-bg: #F3F2EE;
+
+      --ink: #141417;
+      --ink-body: #323238;
+      --ink-muted: #5F5F69;
+      --ink-subtle: #8C8C96;
+
+      --border: #E4E2DB;
+      --border-soft: #EFECE6;
+
+      /* Warm Portfolio Accents (subtle, high-contrast in color & B&W) */
+      --rose: #BE185D;
+      --rose-soft: #FDF2F8;
+      --butter: #FFF6D6;
+      --butter-card: #FFFDF4;
+      --butter-border: #ECE0B6;
+      --green: #16A34A;
     }
 
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
     html, body {
-      font-family: var(--font-sans);
+      font-family: var(--font-body);
+      background: var(--screen-bg);
       color: var(--ink);
-      background: #EFECE5;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
     }
 
     body {
-      min-height: 100vh;
-      padding: 28px 16px 88px;
       display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+      min-height: 100vh;
     }
 
-    /* A4 Clean Print-Safe Editorial Sheet */
-    .cv-sheet {
-      width: 210mm;
-      min-height: 297mm;
-      background: var(--surface);
-      border-radius: 14px;
-      box-shadow: 0 24px 64px -16px rgba(24, 24, 27, 0.14), 0 4px 16px -4px rgba(24, 24, 27, 0.06);
-      display: grid;
-      grid-template-columns: 68mm 1fr;
-      overflow: hidden;
+    /* Floating Screen Action Bar (hidden when printing) */
+    .screen-actions {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      z-index: 100;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8.5px 15px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid #D5D3CB;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .btn-action-primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+      box-shadow: 0 4px 14px rgba(20, 20, 23, 0.18);
+    }
+
+    .btn-action-primary:hover {
+      background: #27272A;
+      transform: translateY(-1px);
+    }
+
+    .btn-action-secondary {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(20, 20, 23, 0.06);
+    }
+
+    .btn-action-secondary:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
     }
 
     .ui-icon {
-      display: inline-block;
-      vertical-align: middle;
       flex-shrink: 0;
+      display: inline-block;
+    }
+
+    /* ======================================================================
+       A4 SHEET — MODERN 2026 APPLE / BENTO.ME LIGHT BENTO CV
+       ====================================================================== */
+    .cv-sheet {
+      width: 210mm;
+      height: 297mm;
+      max-height: 297mm;
+      background: var(--canvas);
+      border-radius: 18px;
+      box-shadow: 0 26px 68px rgba(20, 20, 23, 0.13), 0 2px 10px rgba(20, 20, 23, 0.05);
+      padding: 4mm;
+      display: flex;
+      flex-direction: column;
+      gap: 4mm;
+      overflow: hidden;
+    }
+
+    /* Base Bento Card */
+    .bento {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+
+    .bento-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .bento-title {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .bento-badge {
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--pill-bg);
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     /* ----------------------------------------------------------------------
-       LEFT SIDEBAR: CALM, STRUCTURED, ZERO VISUAL CLUTTER
+       ROW 1: FULL-WIDTH HERO IDENTITY BENTO CARD
        ---------------------------------------------------------------------- */
-    .cv-left {
-      background: var(--sidebar-bg);
-      color: var(--ink);
-      border-right: 1px solid var(--sidebar-border);
-      padding: 13mm 9mm 12mm;
+    .bento-hero {
+      padding: 13px 16px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 9px;
     }
 
-    .left-identity {
+    .hero-top {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--sidebar-border);
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
 
-    .left-avatar-wrap {
-      width: 84px;
-      height: 84px;
-      border-radius: 18px;
+    .hero-top-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .hero-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
       overflow: hidden;
-      border: 1.5px solid #DDD7CC;
-      background: #FFFFFF;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--canvas);
     }
 
-    .left-avatar-img {
+    .hero-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 20%;
+      object-position: center 15%;
       display: block;
     }
 
-    .left-title-group {
+    .hero-meta {
       display: flex;
       flex-direction: column;
       gap: 3px;
+      min-width: 0;
     }
 
-    .left-name {
-      font-size: 22px;
+    .hero-name-line {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: 27px;
       font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
+      letter-spacing: -0.035em;
+      line-height: 1.05;
       color: var(--ink);
     }
 
-    .left-role {
-      font-size: 12.2px;
-      font-weight: 700;
-      color: var(--accent-rose);
-      line-height: 1.3;
-    }
-
-    .left-exp-meta {
+    .exp-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      margin-top: 3px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      font-size: 10.4px;
+      font-weight: 700;
       color: var(--ink-body);
     }
 
-    .left-exp-dot {
+    .exp-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--accent-green);
-      flex-shrink: 0;
+      background: var(--green);
     }
 
-    .left-quote {
-      font-size: 10.6px;
+    .hero-role {
+      font-family: var(--font-display);
+      font-size: 13.6px;
+      font-weight: 700;
+      color: var(--rose);
+      letter-spacing: -0.01em;
+    }
+
+    .hero-quote {
+      font-size: 11px;
       font-style: italic;
-      line-height: 1.5;
       color: var(--ink-muted);
-    }
-
-    /* Sidebar Sections */
-    .left-block {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .left-heading {
-      font-size: 10.2px;
-      font-weight: 800;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--ink);
-      padding-bottom: 5px;
-      border-bottom: 1.5px solid var(--ink);
-    }
-
-    /* Contact */
-    .left-contact-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7.5px;
-    }
-
-    .left-contact-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 10.8px;
-      font-weight: 500;
-      color: var(--ink-body);
-      text-decoration: none;
-      line-height: 1.35;
-      word-break: break-word;
-    }
-
-    a.left-contact-item:hover {
-      color: var(--accent-rose);
-    }
-
-    .left-contact-item svg {
-      color: var(--ink-muted);
-    }
-
-    /* Education */
-    .left-edu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .left-edu-item {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .left-edu-year {
-      font-family: var(--font-mono);
-      font-size: 9.8px;
-      font-weight: 700;
-      color: var(--accent-rose);
-    }
-
-    .left-edu-school {
-      font-size: 11.8px;
-      font-weight: 700;
-      color: var(--ink);
       line-height: 1.3;
     }
 
-    .left-edu-major {
-      font-size: 10.6px;
-      color: var(--ink-muted);
-      line-height: 1.4;
+    .hero-summary {
+      padding-top: 8.5px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 11.8px;
+      line-height: 1.5;
+      color: var(--ink-body);
     }
 
-    /* Structured Scannable Skills (Clean lists instead of noisy boxed pills) */
-    .skill-cat-list {
+    .hero-summary strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Contact Card (Top of Left Column) */
+    .bento-contact {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
     }
 
-    .skill-cat {
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 7.5px;
+      font-size: 11.1px;
+      font-weight: 500;
+      color: var(--ink-body);
+      text-decoration: none;
+      line-height: 1.32;
+    }
+
+    .contact-row .ui-icon {
+      width: 12.5px;
+      height: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .portfolio-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6.5px 10.5px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 10.6px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-top: 1px;
+    }
+
+    .portfolio-cta-sub {
+      font-family: var(--font-mono);
+      font-size: 10.2px;
+      font-weight: 600;
+    }
+
+    /* ----------------------------------------------------------------------
+       ROW 2: MAIN BENTO WORKSPACE (LEFT STACKED CARDS + RIGHT EXPERIENCE CARD)
+       ---------------------------------------------------------------------- */
+    .bento-main-row {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 68mm 1fr;
+      gap: 4mm;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    /* Right Experience Bento Card */
+    .bento-exp {
+      padding: 15px 17px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .exp-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 13px;
+    }
+
+    /* Current Role Nested Highlight Bento */
+    .exp-item.is-current {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5px;
+    }
+
+    /* Past Roles Cleanly Separated */
+    .exp-item.is-past {
+      padding: 0 2px 12px;
+      border-bottom: 1px solid var(--border-soft);
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
-    .skill-cat-title {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .skill-cat-items {
-      font-size: 10.6px;
-      line-height: 1.58;
-      color: var(--ink-body);
-    }
-
-    .skill-sep {
-      color: var(--ink-subtle);
-      margin: 0 3px;
-    }
-
-    /* Strengths in Sidebar? No, clean scannable list at bottom of left sidebar OR right!
-       Putting 3 concise strength bullets cleanly on the left keeps the right canvas 100% dedicated to Summary + Experience with generous breathing room! */
-    .left-strength-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .left-strength-list li {
-      position: relative;
-      padding-left: 12px;
-      font-size: 10.5px;
-      line-height: 1.5;
-      color: var(--ink-body);
-    }
-
-    .left-strength-list li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 6px;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--accent-rose);
-    }
-
-    .left-strength-list strong {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    /* ----------------------------------------------------------------------
-       RIGHT MAIN CANVAS: ULTRA-SCANNABLE SUMMARY + WORK EXPERIENCE
-       ---------------------------------------------------------------------- */
-    .cv-right {
-      padding: 13mm 12.5mm 12mm;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      background: var(--surface);
-    }
-
-    .right-section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 11px;
-      padding-bottom: 6px;
-      border-bottom: 1.5px solid var(--ink);
-    }
-
-    .right-section-title {
-      font-size: 11.2px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .right-section-meta {
-      font-family: var(--font-mono);
-      font-size: 9.8px;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-
-    /* Summary Paragraph (Clean, direct, airy) */
-    .right-summary {
-      font-size: 11.4px;
-      line-height: 1.66;
-      color: var(--ink-body);
-      padding: 11px 14px;
-      background: var(--surface-warm);
-      border-left: 3px solid var(--ink);
-      border-radius: 0 8px 8px 0;
-    }
-
-    .right-summary strong {
-      color: var(--ink);
-      font-weight: 700;
-    }
-
-    /* Work Experience Stack — High-Clarity Hierarchy */
-    .exp-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 17px;
-    }
-
-    .exp-block {
-      padding-bottom: 15px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .exp-block:last-child {
+    .exp-item.is-past:last-child {
       padding-bottom: 0;
       border-bottom: none;
     }
 
-    /* Crisp 2-Line Job Header (Zero competing micro-boxes) */
-    .exp-head-line1 {
+    .exp-line-1 {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
+      gap: 8px;
     }
 
     .exp-role {
-      font-size: 14px;
+      font-family: var(--font-display);
+      font-size: 14.8px;
       font-weight: 800;
       letter-spacing: -0.015em;
       color: var(--ink);
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
     .exp-date {
@@ -399,190 +415,296 @@
       flex-shrink: 0;
     }
 
-    .exp-block.is-current .exp-date {
-      color: var(--ink);
-      background: var(--accent-yellow-soft);
-      border: 1.2px solid var(--ink);
+    .exp-item.is-current .exp-date {
+      padding: 2px 8.5px;
       border-radius: 999px;
-      padding: 2px 9px;
+      background: var(--butter);
+      border: 1px solid var(--butter-border);
+      color: var(--ink);
       font-weight: 700;
     }
 
-    .exp-head-line2 {
+    .exp-line-2 {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5.5px;
       font-size: 11.4px;
-      color: var(--ink-muted);
       line-height: 1.3;
     }
 
-    .exp-company-name {
+    .exp-company {
       font-weight: 700;
       color: var(--ink-body);
     }
 
-    .exp-dot-sep {
-      color: var(--ink-subtle);
+    .exp-sep {
+      color: #C8C5BC;
+      font-weight: 700;
     }
 
-    .exp-domain-text {
+    .exp-domain {
       font-weight: 600;
-      color: var(--accent-rose);
+      color: var(--rose);
     }
 
-    .exp-level-text {
+    .exp-level {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 9.6px;
       font-weight: 600;
       text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--ink-muted);
     }
 
-    /* Action-Oriented Bullets with Bold Lead-ins for 3-Second Scanning */
-    .exp-list {
+    .exp-bullets {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      margin-top: 3px;
+      gap: 4.5px;
+      margin-top: 2px;
     }
 
-    .exp-list li {
+    .exp-bullets li {
       position: relative;
       padding-left: 12px;
-      font-size: 11.2px;
-      line-height: 1.6;
+      font-size: 12px;
+      line-height: 1.48;
       color: var(--ink-body);
     }
 
-    .exp-list li::before {
-      content: '•';
+    .exp-bullets li::before {
+      content: '';
       position: absolute;
       left: 0;
-      top: 0;
-      color: var(--ink-subtle);
-      font-weight: 700;
+      top: 7px;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: var(--ink-subtle);
     }
 
-    .exp-block.is-current .exp-list li::before {
-      color: var(--accent-rose);
+    .exp-item.is-current .exp-bullets li::before {
+      background: var(--rose);
     }
 
-    .exp-list li strong {
+    .exp-bullets strong {
       color: var(--ink);
       font-weight: 700;
     }
 
-    /* ----------------------------------------------------------------------
-       FLOATING SCREEN ACTION BAR (HIDDEN ON PRINT)
-       ---------------------------------------------------------------------- */
-    .screen-actions {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
+    /* Side Column: Stacked Bento Cards (Left — 5 balanced cards) */
+    .bento-side-col {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      z-index: 9999;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 6px;
-      box-shadow: 0 12px 32px -8px rgba(24, 24, 27, 0.16);
+      flex-direction: column;
+      gap: 4mm;
+      height: 100%;
     }
 
-    .btn-action {
-      font-family: var(--font-sans);
-      font-size: 12.2px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      text-decoration: none;
+    .bento-side-card {
+      padding: 11.5px 13px;
+    }
+
+    .bento-side-card .bento-title-row {
+      margin-bottom: 8px;
+    }
+
+    /* R1: 5 Official App Logos */
+    .tool-dock-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .tool-dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tool-logo-tile {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
     }
 
-    .btn-action-primary {
-      background: #18181B;
-      color: #FFFFFF;
+    .tool-logo-tile.is-framed {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
     }
 
-    .btn-action-primary:hover {
-      background: #FFDE59;
-      color: #18181B;
-      transform: translateY(-1px);
+    .tool-logo-tile.is-claude {
+      background: #FFF4EE;
+      border: 1px solid #F0D3C2;
     }
 
-    .btn-action-secondary {
-      background: var(--surface-warm);
+    .tool-logo-tile.is-fullbleed {
+      border: none;
+    }
+
+    .tool-logo-tile svg {
+      display: block;
+    }
+
+    .tool-logo-label {
+      font-size: 8.8px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    /* Borderless Soft Bento Skill Pills */
+    .skill-pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .skill-pill {
+      padding: 4px 8.5px;
+      border-radius: 7px;
+      background: var(--pill-bg);
+      font-size: 10.6px;
+      font-weight: 600;
       color: var(--ink);
-      border-color: var(--line);
+      line-height: 1.22;
     }
 
-    .btn-action-secondary:hover {
-      background: #EAE5DA;
-      transform: translateY(-1px);
+    .skill-pill.is-accent {
+      background: var(--rose-soft);
+      color: var(--rose);
     }
 
-    /* Responsive Mobile Screen Preview */
-    @media screen and (max-width: 820px) {
+    /* Education */
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .edu-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .edu-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .edu-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .edu-school {
+      font-family: var(--font-display);
+      font-size: 11.8px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .edu-year {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--rose);
+      white-space: nowrap;
+    }
+
+    .edu-major {
+      font-size: 10.8px;
+      color: var(--ink-muted);
+      line-height: 1.32;
+    }
+
+    /* Warm Highlight Bento Card for Strengths (fills exact remaining column height!) */
+    .bento-strengths {
+      flex: 1;
+      background: var(--butter-card);
+      border-color: var(--butter-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .strength-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8.5px;
+    }
+
+    .strength-list li {
+      position: relative;
+      padding-left: 12px;
+      font-size: 11.2px;
+      line-height: 1.48;
+      color: var(--ink-body);
+    }
+
+    .strength-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: var(--rose);
+    }
+
+    .strength-list strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Mobile Screen Preview ONLY (never affects 210mm A4 print) */
+    @media screen and (max-width: 860px) {
       body {
-        padding: 12px 10px 96px;
+        padding: 68px 10px 28px;
       }
 
       .cv-sheet {
         width: 100%;
-        min-height: auto;
+        height: auto;
+        max-height: none;
+        padding: 12px;
+      }
+
+      .bento-top-row,
+      .bento-main-row {
         grid-template-columns: 1fr;
-        border-radius: 12px;
-      }
-
-      .cv-left {
-        border-right: none;
-        border-bottom: 1px solid var(--sidebar-border);
-      }
-
-      .cv-left,
-      .cv-right {
-        padding: 20px 18px;
-      }
-
-      .exp-head-line1 {
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .screen-actions {
-        left: 10px;
-        right: 10px;
-        bottom: 10px;
-        justify-content: center;
-        flex-wrap: wrap;
       }
     }
 
-    /* Exact Single-Page A4 Print Rules (100% B&W Laser Friendly) */
+    /* Print / PDF Export — Exact Single-Page A4 */
     @media print {
       html, body {
-        width: 210mm;
-        height: 297mm;
+        background: var(--canvas) !important;
         padding: 0 !important;
         margin: 0 !important;
-        background: #FFFFFF !important;
+        width: 210mm;
+        height: 297mm;
       }
 
       .cv-sheet {
         width: 210mm !important;
         height: 297mm !important;
-        min-height: 297mm !important;
+        max-height: 297mm !important;
         border-radius: 0 !important;
         box-shadow: none !important;
         margin: 0 !important;
@@ -598,13 +720,13 @@
 </head>
 <body>
 
-  <!-- Floating Clean Action Bar (hidden when printing) -->
+  <!-- Floating Screen Action Bar (hidden when printing) -->
   <div class="screen-actions">
     <button type="button" class="btn-action btn-action-secondary" onclick="window.print()">
       <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
       <span>In / Lưu PDF</span>
     </button>
-    <a href="assets/CV_ThanHieu_ProductDesigner.pdf?v=20261210h" download="CV_ThanHieu_ProductDesigner.pdf" class="btn-action btn-action-primary">
+    <a href="assets/CV_ThanHieu_ProductDesigner.pdf?v=20261210v" download="CV_ThanHieu_ProductDesigner.pdf" class="btn-action btn-action-primary">
       <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       <span>Tải File PDF</span>
     </a>
@@ -614,215 +736,269 @@
     </a>
   </div>
 
-  <!-- A4 High-Clarity Print-Safe Editorial CV -->
+  <!-- A4 Modern 2026 Light Bento CV -->
   <main class="cv-sheet">
 
-    <!-- LEFT COLUMN: IDENTITY, CONTACT, EDUCATION, SKILLS, STRENGTHS -->
-    <aside class="cv-left">
-      <header class="left-identity">
-        <div class="left-avatar-wrap">
-          <img src="assets/avt.jpg?v=20261210b" alt="Thân Hiếu - Product Designer" class="left-avatar-img">
-        </div>
-        <div class="left-title-group">
-          <h1 class="left-name">Thân Hiếu</h1>
-          <div class="left-role">Product Designer &amp; BA</div>
-          <div class="left-exp-meta">
-            <span class="left-exp-dot" aria-hidden="true"></span>
-            <span>3+ năm kinh nghiệm</span>
+    <!-- ROW 1: FULL-WIDTH HERO BENTO -->
+    <header class="bento bento-hero">
+      <div class="hero-top">
+        <div class="hero-top-left">
+          <div class="hero-avatar">
+            <img src="assets/avt.jpg?v=20261210b" alt="Thân Hiếu - Product Designer">
+          </div>
+          <div class="hero-meta">
+            <div class="hero-name-line">
+              <h1 class="hero-name">Thân Hiếu</h1>
+              <span class="exp-pill">
+                <span class="exp-dot" aria-hidden="true"></span>
+                <span>3+ năm kinh nghiệm</span>
+              </span>
+            </div>
+            <div class="hero-role">Product Designer &amp; Business Analyst</div>
+            <p class="hero-quote">“Fall in love with the problem, not the solution.”</p>
           </div>
         </div>
-        <p class="left-quote">“Fall in love with the problem, not the solution.”</p>
-      </header>
+      </div>
+      <p class="hero-summary">
+        Xuất thân từ <strong>Khoa học Máy tính</strong>, hơn 3 năm kinh nghiệm từ Graphic, UI/UX đến hệ thống <strong>CRM / ERP</strong>. Mạnh về phân tích nghiệp vụ (BA), thiết kế luồng UI/UX trên Figma và ứng dụng <strong>AI &amp; Vibe-coding</strong> dựng nhanh prototype kiểm chứng sản phẩm.
+      </p>
+    </header>
 
-      <!-- Contact -->
-      <section class="left-block" aria-label="Thông tin liên hệ">
-        <h2 class="left-heading">Liên hệ</h2>
-        <div class="left-contact-list">
-          <a href="tel:+84869183692" class="left-contact-item">
-            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
-            <span>+84 869 183 692</span>
+    <!-- ROW 2: STACKED BENTO CARDS (LEFT) + EXPERIENCE BENTO (RIGHT) -->
+    <div class="bento-main-row">
+
+      <!-- Left Column: 5 Crisp Stacked Bento Cards -->
+      <aside class="bento-side-col" aria-label="Liên hệ, công cụ, kỹ năng, học vấn và điểm mạnh">
+
+        <!-- L0: Contact + Portfolio CTA -->
+        <section class="bento bento-side-card bento-contact" aria-label="Thông tin liên hệ">
+          <div>
+            <div class="bento-title-row">
+              <h2 class="bento-title">Liên hệ</h2>
+            </div>
+            <div class="contact-list">
+              <a href="tel:+84869183692" class="contact-row">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                <span>+84 869 183 692</span>
+              </a>
+              <a href="mailto:thanhieu.work@gmail.com" class="contact-row">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                <span>thanhieu.work@gmail.com</span>
+              </a>
+              <div class="contact-row">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Hoàng Mai, Hà Nội</span>
+              </div>
+              <div class="contact-row">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                <span>13/03/2001</span>
+              </div>
+            </div>
+          </div>
+          <a href="https://bit.ly/hieuthanz" target="_blank" rel="noopener noreferrer" class="portfolio-cta">
+            <span class="portfolio-cta-sub">bit.ly/hieuthanz</span>
+            <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
-          <a href="mailto:thanhieu.work@gmail.com" class="left-contact-item">
-            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            <span>thanhieu.work@gmail.com</span>
-          </a>
-          <a href="https://bit.ly/hieuthanz" target="_blank" rel="noopener noreferrer" class="left-contact-item">
-            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <span>bit.ly/hieuthanz</span>
-          </a>
-          <div class="left-contact-item">
-            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>Hoàng Mai, Hà Nội</span>
+        </section>
+
+        <!-- L1: 5 Official App Logos -->
+        <section class="bento bento-side-card" aria-label="Công cụ và AI">
+          <div class="bento-title-row">
+            <h2 class="bento-title">Công cụ &amp; AI</h2>
           </div>
-          <div class="left-contact-item">
-            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-            <span>13/03/2001</span>
+          <div class="tool-dock-grid" role="list" aria-label="Figma, Photoshop, Illustrator, CapCut, Claude Code">
+            <div class="tool-dock-item" role="listitem">
+              <span class="tool-logo-tile is-framed" title="Figma">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M4 20a4 4 0 014-4h4v4a4 4 0 01-8 0z" fill="#24CB71"/>
+                  <path d="M12 0v8h4a4 4 0 000-8h-4z" fill="#FF7237"/>
+                  <path d="M15.967 16a4 4 0 100-8 4 4 0 000 8z" fill="#00B6FF"/>
+                  <path d="M4 4a4 4 0 004 4h4V0H8a4 4 0 00-4 4z" fill="#FF3737"/>
+                  <path d="M4 12a4 4 0 004 4h4V8H8a4 4 0 00-4 4z" fill="#874FFF"/>
+                </svg>
+              </span>
+              <span class="tool-logo-label">Figma</span>
+            </div>
+            <div class="tool-dock-item" role="listitem">
+              <span class="tool-logo-tile is-fullbleed" title="Adobe Photoshop">
+                <svg width="32" height="32" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path fill="#001e36" d="M22.667 1.6h82.666C117.867 1.6 128 11.733 128 24.267v79.466c0 12.534-10.133 22.667-22.667 22.667H22.667C10.133 126.4 0 116.267 0 103.733V24.267C0 11.733 10.133 1.6 22.667 1.6Z"/>
+                  <path fill="#31a8ff" d="M45.867 33.333c-1.6 0-3.2 0-4.853.054-1.654.053-3.201.053-4.641.107-1.44.053-2.773.053-4.053.106-1.227.053-2.08.053-2.987.053-.373 0-.533.213-.533.587v54.88c0 .48.213.694.64.694h10.347c.373-.054.64-.374.586-.747v-17.12c1.013 0 1.76 0 2.294.053.533.053 1.386.053 2.666.053 4.374 0 8.374-.48 12-1.813 3.467-1.28 6.454-3.52 8.587-6.507 2.133-2.986 3.2-6.773 3.2-11.36 0-2.4-.426-4.693-1.226-6.933A16.98 16.98 0 0 0 64 39.36a19.049 19.049 0 0 0-7.147-4.374c-2.987-1.12-6.613-1.653-10.986-1.653Zm1.19 10.505c1.9.036 3.75.368 5.476 1.068 1.547.587 2.827 1.654 3.734 3.04a8.779 8.779 0 0 1 1.227 4.748c0 2.346-.534 4.16-1.654 5.493-1.174 1.333-2.667 2.347-4.373 2.827-1.974.64-4.054.959-6.134.959h-2.827c-.64 0-1.332-.053-2.079-.106v-17.92c.373-.054 1.12-.107 2.187-.053 1.013-.054 2.239-.054 3.626-.054.273-.007.546-.008.817-.002zm44.73 2.723c-3.787 0-6.934.586-9.44 1.866-2.293 1.067-4.267 2.773-5.6 4.906-1.173 1.974-1.814 4.16-1.814 6.454a11.447 11.447 0 0 0 1.227 5.44 13.809 13.809 0 0 0 4.054 4.533 32.629 32.629 0 0 0 7.573 3.84c2.613 1.013 4.373 1.813 5.227 2.506.853.694 1.28 1.387 1.28 2.134 0 .96-.587 1.867-1.44 2.24-.96.48-2.4.747-4.427.747-2.133 0-4.267-.267-6.294-.8a22.834 22.834 0 0 1-6.613-2.613c-.16-.107-.32-.16-.48-.053-.16.106-.213.319-.213.479v9.28c-.053.427.213.8.587 1.013a21.49 21.49 0 0 0 5.44 1.707c2.4.48 4.799.693 7.252.693 3.84 0 7.041-.586 9.654-1.706 2.4-.96 4.48-2.613 5.973-4.747a12.41 12.41 0 0 0 2.08-7.093 11.512 11.512 0 0 0-1.226-5.493c-1.014-1.814-2.454-3.307-4.214-4.427a38.625 38.625 0 0 0-8.213-3.894 48.784 48.784 0 0 1-3.787-1.76c-.693-.373-1.333-.853-1.813-1.44-.32-.427-.533-.906-.533-1.386 0-.48.16-1.013.426-1.44.374-.533.96-.907 1.653-1.067 1.014-.266 2.134-.427 3.2-.374 2.027 0 4 .267 5.974.694 1.814.373 3.52.96 5.12 1.814.213.106.48.106.96 0a.656.656 0 0 0 .267-.534v-8.693c0-.214-.054-.427-.107-.64-.107-.213-.32-.427-.533-.48A18.762 18.762 0 0 0 98.4 47.04a45.98 45.98 0 0 0-6.613-.48z"/>
+                </svg>
+              </span>
+              <span class="tool-logo-label">Ps</span>
+            </div>
+            <div class="tool-dock-item" role="listitem">
+              <span class="tool-logo-tile is-fullbleed" title="Adobe Illustrator">
+                <svg width="32" height="32" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect x="6" y="6" width="116" height="116" rx="20" fill="#FF9A00"/>
+                  <path fill="#330000" d="M105.33 1.6H22.67A22.64 22.64 0 0 0 0 24.27v79.46a22.64 22.64 0 0 0 22.67 22.67h82.66A22.64 22.64 0 0 0 128 103.73V24.27A22.64 22.64 0 0 0 105.33 1.6Zm-27.09 88H67.09a.82.82 0 0 1-.85-.59l-4.37-12.74H42L38 88.8a.93.93 0 0 1-1 .75H27c-.58 0-.74-.32-.58-1l17.1-49.4c.16-.54.32-1.12.53-1.76a18.14 18.14 0 0 0 .32-3.47.54.54 0 0 1 .43-.59h13.81c.43 0 .64.16.7.43l19.46 54.93c.16.59 0 .86-.53.86Zm18.4-.6c0 .59-.21.85-.69.85H85.49a.75.75 0 0 1-.8-.85V47.89c0-.53.22-.74.7-.74H96c.48 0 .69.26.69.74Zm-1.12-48.2a6.3 6.3 0 0 1-4.85 1.87 6.61 6.61 0 0 1-4.75-1.87 6.87 6.87 0 0 1-1.81-4.91A6.23 6.23 0 0 1 86 31.15a6.8 6.8 0 0 1 4.74-1.87 6.4 6.4 0 0 1 4.86 1.87 6.75 6.75 0 0 1 1.76 4.74 6.76 6.76 0 0 1-1.84 4.91ZM58.67 65.44H45.12c.8-2.24 1.6-4.75 2.35-7.47s1.65-5.33 2.45-7.89a64.65 64.65 0 0 0 1.81-6.88h.11c.37 1.28.75 2.67 1.17 4.16s.91 3.09 1.44 4.75 1 3.25 1.55 4.9 1 3.15 1.44 4.59.91 2.72 1.23 3.84Z"/>
+                </svg>
+              </span>
+              <span class="tool-logo-label">Ai</span>
+            </div>
+            <div class="tool-dock-item" role="listitem">
+              <span class="tool-logo-tile is-framed" title="CapCut">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="#111111" fill-rule="evenodd" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M24.189 6.442V2.671l-4.535 2.383V4.91c.002-1.505-1.078-2.411-2.638-2.411H2.64C.993 2.5 0 3.407 0 4.91V8.72L6.354 12 0 15.316v3.8C0 20.595 1 21.5 2.64 21.5h14.373c1.56 0 2.639-.907 2.639-2.382v-.197l4.536 2.409v-3.828L13.64 12 24.19 6.443zM9.982 13.873l7.797 4.083H2.157l7.825-4.083zm7.741-7.828l-7.742 4.057-7.825-4.057h15.567z"/>
+                </svg>
+              </span>
+              <span class="tool-logo-label">CapCut</span>
+            </div>
+            <div class="tool-dock-item" role="listitem">
+              <span class="tool-logo-tile is-claude" title="Claude Code">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path clip-rule="evenodd" d="M20.998 10.949H24v3.102h-3v3.028h-1.487V20H18v-2.921h-1.487V20H15v-2.921H9V20H7.488v-2.921H6V20H4.487v-2.921H3V14.05H0V10.95h3V5h17.998v5.949zM6 10.949h1.488V8.102H6v2.847zm10.51 0H18V8.102h-1.49v2.847z" fill="#D97757" fill-rule="evenodd"/>
+                </svg>
+              </span>
+              <span class="tool-logo-label">Claude</span>
+            </div>
           </div>
+        </section>
+
+        <!-- L2: Core Skills -->
+        <section class="bento bento-side-card" aria-label="Kỹ năng cốt lõi">
+          <div class="bento-title-row">
+            <h2 class="bento-title">Kỹ năng</h2>
+          </div>
+          <div class="skill-pill-grid">
+            <span class="skill-pill is-accent">UI/UX Design</span>
+            <span class="skill-pill">Business Analysis</span>
+            <span class="skill-pill">Product Thinking</span>
+            <span class="skill-pill is-accent">Vibe-coding</span>
+            <span class="skill-pill">Design System</span>
+            <span class="skill-pill">Prototyping</span>
+            <span class="skill-pill">User Flow</span>
+            <span class="skill-pill">Brand &amp; Print</span>
+          </div>
+        </section>
+
+        <!-- L3: Education -->
+        <section class="bento bento-side-card" aria-label="Học vấn">
+          <div class="bento-title-row">
+            <h2 class="bento-title">Học vấn</h2>
+          </div>
+          <div class="edu-list">
+            <div class="edu-item">
+              <div class="edu-top">
+                <span class="edu-school">Thang Long University</span>
+                <span class="edu-year">2019–2024</span>
+              </div>
+              <span class="edu-major">Khoa học Máy tính (CS)</span>
+            </div>
+            <div class="edu-item">
+              <div class="edu-top">
+                <span class="edu-school">Mirr Studio</span>
+                <span class="edu-year">2023</span>
+              </div>
+              <span class="edu-major">Comprehensive UI Design</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- L4: Strengths (Warm Highlight Bento Card) -->
+        <section class="bento bento-side-card bento-strengths" aria-label="Điểm mạnh">
+          <div class="bento-title-row">
+            <h2 class="bento-title">Điểm mạnh</h2>
+          </div>
+          <ul class="strength-list">
+            <li><strong>Tư duy tổng thể:</strong> Kết hợp nghiệp vụ (BA), trải nghiệm (UX) và nền tảng kỹ thuật CS.</li>
+            <li><strong>Handoff rõ ràng:</strong> Giao tiếp mạch lạc giữa khách hàng, sales và đội ngũ developer.</li>
+            <li><strong>Kiểm chứng nhanh:</strong> Dựng prototype tương tác bằng AI &amp; vibe-coding trước khi dev.</li>
+          </ul>
+        </section>
+
+      </aside>
+
+      <!-- Right Large Bento: Work Experience -->
+      <section class="bento bento-exp" aria-label="Kinh nghiệm làm việc">
+        <div class="bento-title-row">
+          <h2 class="bento-title">Kinh nghiệm làm việc</h2>
+          <span class="bento-badge">11/2021 – Hiện tại</span>
         </div>
-      </section>
 
-      <!-- Education -->
-      <section class="left-block" aria-label="Học vấn và đào tạo">
-        <h2 class="left-heading">Học vấn</h2>
-        <div class="left-edu-list">
-          <div class="left-edu-item">
-            <span class="left-edu-year">2019 — 2024</span>
-            <span class="left-edu-school">Thang Long University</span>
-            <span class="left-edu-major">Khoa học Máy tính (CS)</span>
-          </div>
-          <div class="left-edu-item">
-            <span class="left-edu-year">2023</span>
-            <span class="left-edu-school">Mirr Studio</span>
-            <span class="left-edu-major">Comprehensive UI Design</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Skills (Clean structured typographic groups) -->
-      <section class="left-block" aria-label="Kỹ năng và công cụ">
-        <h2 class="left-heading">Kỹ năng &amp; Công cụ</h2>
-        <div class="skill-cat-list">
-          <div class="skill-cat">
-            <span class="skill-cat-title">Product &amp; UX/UI</span>
-            <p class="skill-cat-items">
-              UI/UX Design<span class="skill-sep">·</span>Design System<br>
-              User Flow &amp; Wireframe<br>
-              Business Analysis<span class="skill-sep">·</span>Prototyping
-            </p>
-          </div>
-          <div class="skill-cat">
-            <span class="skill-cat-title">Công cụ &amp; AI</span>
-            <p class="skill-cat-items">
-              Figma<span class="skill-sep">·</span>Claude / AI Tools<br>
-              Vibe-coding<span class="skill-sep">·</span>Photoshop<br>
-              Illustrator<span class="skill-sep">·</span>CapCut
-            </p>
-          </div>
-          <div class="skill-cat">
-            <span class="skill-cat-title">Khác</span>
-            <p class="skill-cat-items">
-              Packaging, Print &amp; POD<br>
-              Brand Identity
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Strengths -->
-      <section class="left-block" aria-label="Điểm mạnh">
-        <h2 class="left-heading">Điểm mạnh</h2>
-        <ul class="left-strength-list">
-          <li><strong>Tư duy tổng thể:</strong> Kết hợp nghiệp vụ (BA), trải nghiệm (UX) và nền tảng kỹ thuật CS.</li>
-          <li><strong>Handoff rõ ràng:</strong> Làm việc trực tiếp với khách hàng, sales và developer.</li>
-          <li><strong>Tốc độ kiểm chứng:</strong> Dựng prototype tương tác nhanh bằng AI &amp; vibe-coding.</li>
-        </ul>
-      </section>
-    </aside>
-
-    <!-- RIGHT MAIN CANVAS: PROFILE SUMMARY + WORK EXPERIENCE -->
-    <div class="cv-right">
-
-      <!-- Profile Summary -->
-      <section aria-label="Giới thiệu">
-        <div class="right-section-head">
-          <h2 class="right-section-title">Giới thiệu</h2>
-        </div>
-        <p class="right-summary">
-          <strong>Product Designer &amp; BA</strong> xuất thân từ nền tảng <strong>Khoa học Máy tính</strong> với hơn 3 năm kinh nghiệm từ Graphic, UI/UX (E-commerce, Website, Mobile App) đến thiết kế hệ thống <strong>CRM / ERP</strong>. Mạnh về phân tích bài toán nghiệp vụ, xây dựng luồng giao diện mạch lạc trên Figma và ứng dụng <strong>AI tools</strong> để dựng nhanh prototype kiểm chứng sản phẩm.
-        </p>
-      </section>
-
-      <!-- Work Experience -->
-      <section aria-label="Kinh nghiệm làm việc">
-        <div class="right-section-head">
-          <h2 class="right-section-title">Kinh nghiệm làm việc</h2>
-          <span class="right-section-meta">11/2021 → HIỆN TẠI</span>
-        </div>
-
-        <div class="exp-stack">
-
-          <!-- 1. SandboxVN -->
-          <article class="exp-block is-current">
-            <div class="exp-head-line1">
+        <div class="exp-list">
+          <!-- 1. Current Role (Highlighted Inner Bento) -->
+          <article class="exp-item is-current">
+            <div class="exp-line-1">
               <h3 class="exp-role">Product Designer &amp; BA</h3>
-              <span class="exp-date">03/2025 — Hiện tại</span>
+              <span class="exp-date">03/2025 – Hiện tại</span>
             </div>
-            <div class="exp-head-line2">
-              <span class="exp-company-name">SandboxVN Company</span>
-              <span class="exp-dot-sep">·</span>
-              <span class="exp-domain-text">CRM / ERP</span>
-              <span class="exp-dot-sep">·</span>
-              <span class="exp-level-text">Middle</span>
+            <div class="exp-line-2">
+              <span class="exp-company">SandboxVN Company</span>
+              <span class="exp-sep">·</span>
+              <span class="exp-domain">CRM / ERP</span>
+              <span class="exp-sep">·</span>
+              <span class="exp-level">Middle</span>
             </div>
-            <ul class="exp-list">
+            <ul class="exp-bullets">
               <li><strong>Phân tích &amp; thiết kế:</strong> Làm rõ yêu cầu nghiệp vụ cùng khách hàng/sales để xác định bài toán, phạm vi tính năng; chuyển hóa thành user flow và UI/UX hoàn chỉnh trên Figma.</li>
               <li><strong>Phối hợp Developer:</strong> Handoff chi tiết, giải thích luồng nghiệp vụ và đồng hành đảm bảo tính năng triển khai đúng thiết kế.</li>
               <li><strong>Nghiệm thu sản phẩm:</strong> Kiểm tra chất lượng giao diện và trải nghiệm sau triển khai, phối hợp xử lý các vấn đề phát sinh.</li>
-              <li><strong>Prototype &amp; AI:</strong> Ứng dụng Claude và các công cụ AI để dựng nhanh prototype tương tác và frontend hỗ trợ kiểm chứng giải pháp sớm.</li>
+              <li><strong>Prototype &amp; AI:</strong> Ứng dụng Claude Code &amp; AI tools dựng nhanh prototype tương tác và frontend hỗ trợ kiểm chứng giải pháp sớm.</li>
             </ul>
           </article>
 
           <!-- 2. VGS Software -->
-          <article class="exp-block">
-            <div class="exp-head-line1">
+          <article class="exp-item is-past">
+            <div class="exp-line-1">
               <h3 class="exp-role">UI/UX Designer</h3>
-              <span class="exp-date">05/2024 — 02/2025</span>
+              <span class="exp-date">05/2024 – 02/2025</span>
             </div>
-            <div class="exp-head-line2">
-              <span class="exp-company-name">VGS Software Company</span>
-              <span class="exp-dot-sep">·</span>
-              <span class="exp-domain-text">CRM</span>
-              <span class="exp-dot-sep">·</span>
-              <span class="exp-level-text">Junior</span>
+            <div class="exp-line-2">
+              <span class="exp-company">VGS Software Company</span>
+              <span class="exp-sep">·</span>
+              <span class="exp-domain">CRM</span>
+              <span class="exp-sep">·</span>
+              <span class="exp-level">Junior</span>
             </div>
-            <ul class="exp-list">
+            <ul class="exp-bullets">
               <li><strong>Thiết kế sản phẩm:</strong> Trao đổi trực tiếp với khách hàng, lên ý tưởng, phân tích yêu cầu, xây dựng wireframe và thiết kế UI/UX cho website &amp; mobile app.</li>
               <li><strong>Tối ưu trải nghiệm:</strong> Khảo nghiệm, chọn lọc phương án và tinh chỉnh giao diện giúp người dùng thao tác thuận tiện hơn.</li>
             </ul>
           </article>
 
-          <!-- 3. NovaTech -->
-          <article class="exp-block">
-            <div class="exp-head-line1">
+          <!-- 3. NovaTech Solutions -->
+          <article class="exp-item is-past">
+            <div class="exp-line-1">
               <h3 class="exp-role">UI/UX Designer</h3>
-              <span class="exp-date">03/2023 — 05/2024</span>
+              <span class="exp-date">03/2023 – 05/2024</span>
             </div>
-            <div class="exp-head-line2">
-              <span class="exp-company-name">NovaTech Solutions</span>
-              <span class="exp-dot-sep">·</span>
-              <span class="exp-domain-text">E-Commerce</span>
-              <span class="exp-dot-sep">·</span>
-              <span class="exp-level-text">Fresher</span>
+            <div class="exp-line-2">
+              <span class="exp-company">NovaTech Solutions</span>
+              <span class="exp-sep">·</span>
+              <span class="exp-domain">E-Commerce</span>
+              <span class="exp-sep">·</span>
+              <span class="exp-level">Fresher</span>
             </div>
-            <ul class="exp-list">
+            <ul class="exp-bullets">
               <li><strong>UI/UX E-Commerce:</strong> Lên ý tưởng và thiết kế giao diện web, mobile app và landing page bán hàng theo yêu cầu khách hàng.</li>
               <li><strong>Hỗ trợ Marketing:</strong> Phối hợp cùng đội ngũ truyền thông thiết kế các ấn phẩm số phục vụ chiến dịch quảng bá sản phẩm.</li>
             </ul>
           </article>
 
           <!-- 4. Global Printing -->
-          <article class="exp-block">
-            <div class="exp-head-line1">
+          <article class="exp-item is-past">
+            <div class="exp-line-1">
               <h3 class="exp-role">Graphic Designer</h3>
-              <span class="exp-date">11/2021 — 02/2023</span>
+              <span class="exp-date">11/2021 – 02/2023</span>
             </div>
-            <div class="exp-head-line2">
-              <span class="exp-company-name">Global Printing CO.,LTD</span>
-              <span class="exp-dot-sep">·</span>
-              <span class="exp-domain-text">Print &amp; Brand</span>
-              <span class="exp-dot-sep">·</span>
-              <span class="exp-level-text">Junior</span>
+            <div class="exp-line-2">
+              <span class="exp-company">Global Printing CO.,LTD</span>
+              <span class="exp-sep">·</span>
+              <span class="exp-domain">Print &amp; Brand</span>
+              <span class="exp-sep">·</span>
+              <span class="exp-level">Junior</span>
             </div>
-            <ul class="exp-list">
+            <ul class="exp-bullets">
               <li><strong>Thiết kế Packaging:</strong> Lên ý tưởng và hoàn thiện thiết kế box, label, bags, card, khuôn cắt…; kiểm duyệt màu sắc và chất lượng thành phẩm in.</li>
               <li><strong>Nhận diện thương hiệu:</strong> Thiết kế logo, bộ nhận diện (brand identity), poster và banner phục vụ hoạt động marketing.</li>
             </ul>
           </article>
-
         </div>
       </section>
-
     </div>
+
   </main>
 
 </body>

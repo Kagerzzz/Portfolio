@@ -7243,10 +7243,98 @@ body.in-all-projects-mode .header {
   color: var(--text-dim);
 }
 
+.profile-tool-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-tool-tile {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: default;
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.profile-tool-tile.is-framed {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(24, 24, 27, 0.18);
+  box-shadow: 2px 2px 0 rgba(24, 24, 27, 0.08);
+}
+
+.profile-tool-tile.is-claude {
+  background: #FFF4EE;
+  border: 1.5px solid #EED0BE;
+  box-shadow: 2px 2px 0 rgba(217, 119, 87, 0.14);
+}
+
+.profile-tool-tile.is-fullbleed {
+  border: none;
+  box-shadow: 2px 2px 0 rgba(24, 24, 27, 0.14);
+}
+
+.profile-tool-tile.is-fullbleed svg {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+}
+
+.profile-tool-tile svg {
+  display: block;
+}
+
+.profile-tool-tile:hover {
+  transform: translateY(-2.5px);
+  box-shadow: 3px 3px 0 var(--border-color);
+}
+
+.profile-tool-tile.is-framed:hover,
+.profile-tool-tile.is-claude:hover {
+  border-color: var(--border-color);
+}
+
+.profile-tool-tile[data-label]::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 7px);
+  transform: translateX(-50%) translateY(3px);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--text-main);
+  color: var(--bg-surface);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  z-index: 5;
+}
+
+.profile-tool-tile[data-label]:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 .profile-chip-row {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
+}
+
+.profile-chip-row.is-skills-subrow {
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(128, 128, 128, 0.3);
 }
 
 .profile-chip {
