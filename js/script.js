@@ -1013,7 +1013,21 @@ function initHeroTabs() {
   let currentIndex = 0;
   const DURATION = 6500; // 6.5 seconds per statement
   let startTime = performance.now();
-  let isPaused = false;
+  let isHovered = false;
+  // Only auto-rotate once the Quick Intro section is actually on screen
+  let isInView = false;
+
+  const heroSection = document.getElementById("hero") || card;
+  if (heroSection && "IntersectionObserver" in window) {
+    const viewObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        isInView = entry.isIntersecting;
+      });
+    }, { threshold: 0.35 });
+    viewObserver.observe(heroSection);
+  } else {
+    isInView = true;
+  }
 
   function setPerspective(index, manual = false) {
     currentIndex = (index + HERO_PERSPECTIVES.length) % HERO_PERSPECTIVES.length;
@@ -1074,6 +1088,7 @@ function initHeroTabs() {
 
   // Progress Bar & Auto-Rotate Loop
   function progressLoop(now) {
+    const isPaused = isHovered || !isInView;
     if (!isPaused) {
       const elapsed = now - startTime;
       const progress = Math.min(100, (elapsed / DURATION) * 100);
@@ -1097,11 +1112,11 @@ function initHeroTabs() {
 
   // Pause auto-rotation when user is interacting with card
   if (card) {
-    card.addEventListener("mouseenter", () => { isPaused = true; });
-    card.addEventListener("mouseleave", () => { isPaused = false; });
-    card.addEventListener("touchstart", () => { isPaused = true; }, { passive: true });
+    card.addEventListener("mouseenter", () => { isHovered = true; });
+    card.addEventListener("mouseleave", () => { isHovered = false; });
+    card.addEventListener("touchstart", () => { isHovered = true; }, { passive: true });
     card.addEventListener("touchend", () => {
-      setTimeout(() => { isPaused = false; }, 2500);
+      setTimeout(() => { isHovered = false; }, 2500);
     }, { passive: true });
   }
 }
