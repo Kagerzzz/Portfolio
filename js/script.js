@@ -25,6 +25,14 @@ const HERO_PERSPECTIVES = [
   { key: "upto", label: '<svg class="pill-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg> WHAT I\'M UP TO', text: "Lang thang giữa thiết kế, công nghệ, khách hàng và những ý tưởng tạo nên giá trị.", theme: "upto", color: "var(--neo-cyan)" }
 ];
 
+const MINIMAL_CAPABILITIES = [
+  { key: "uiux", label: '<svg class="pill-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg> 01 · UI/UX DESIGN', text: "Thiết kế user flow, wireframe, giao diện web/mobile app và xây dựng design system đảm bảo nhất quán.", theme: "who", color: "var(--tech-blue, #2563EB)" },
+  { key: "ba", label: '<svg class="pill-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> 02 · BUSINESS ANALYSIS', text: "Tiếp nhận và phân tích yêu cầu từ khách hàng, Sales; làm rõ bài toán nghiệp vụ, xác định phạm vi và đặc tả giải pháp phù hợp với hệ thống.", theme: "care", color: "var(--tech-cyan, #06B6D4)" },
+  { key: "product", label: '<svg class="pill-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg> 03 · PRODUCT THINKING', text: "Phân tích vấn đề người dùng, tư duy giải pháp, cân bằng trải nghiệm với mục tiêu kinh doanh và đánh giá hiệu quả chức năng sau triển khai.", theme: "believe", color: "var(--tech-indigo, #6366F1)" },
+  { key: "ai", label: '<svg class="pill-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg> 04 · AI & VIBE-CODING', text: "Ứng dụng Claude Code / AI tools để xây dựng prototype tương tác và phát triển frontend.", theme: "cook", color: "var(--tech-mint, #10B981)" },
+  { key: "visual", label: '<svg class="pill-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg> 05 · VISUAL & BRAND', text: "Vận dụng tư duy thiết kế thị giác để duy trì tính nhất quán và dựng bản sắc thương hiệu cho sản phẩm số.", theme: "upto", color: "var(--tech-blue, #2563EB)" }
+];
+
 const HERO_TAB_DATA = {
   who: HERO_PERSPECTIVES[0].text,
   care: HERO_PERSPECTIVES[1].text,
@@ -839,6 +847,7 @@ document.addEventListener("DOMContentLoaded", () => {
   init3DParallaxTilt();
   initConfettiEngine();
   initScrollSpy();
+  initMinimalScrollReveal();
 });
 
 /* Navigation ScrollSpy & Smooth Active Tab Highlighting */
@@ -1029,9 +1038,13 @@ function initHeroTabs() {
     isInView = true;
   }
 
+  const activePerspectives = document.documentElement.dataset.style === "minimal"
+    ? MINIMAL_CAPABILITIES
+    : HERO_PERSPECTIVES;
+
   function setPerspective(index, manual = false) {
-    currentIndex = (index + HERO_PERSPECTIVES.length) % HERO_PERSPECTIVES.length;
-    const current = HERO_PERSPECTIVES[currentIndex];
+    currentIndex = (index + activePerspectives.length) % activePerspectives.length;
+    const current = activePerspectives[currentIndex];
 
     // Update active tab buttons
     tabBtns.forEach((btn, i) => {
@@ -1618,6 +1631,62 @@ function renderProjects() {
 
   if (!activeProjects || activeProjects.length === 0) return;
 
+  // Flat & Minimalist Version: Clean Sticky-Stacking Cards with Scroll Depth Scale
+  if (document.documentElement.dataset.style === "minimal") {
+    const stackHtml = activeProjects.map((p, idx) => {
+      const meta = getStudioFileMeta(p, idx);
+      const numStr = String(idx + 1).padStart(2, "0");
+      const isFlagship = (p.id || "").toLowerCase().includes("tasksync");
+      const imgSrc = (p.peekScreens && p.peekScreens.length > 0)
+        ? p.peekScreens[0].src
+        : (p.image_url || p.image);
+      const shortTags = (p.tags || []).slice(0, 3);
+      const protoLink = isFlagship ? `
+        <a href="tasksync-prototype.html" target="_blank" class="msc-btn msc-btn-ghost" onclick="event.stopPropagation();" title="Mở bản mẫu tương tác 20 màn hình">
+          <span>Prototype</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      ` : "";
+
+      return `
+        <article class="min-stack-card" style="--stack-i: ${idx};" data-project-id="${p.id}">
+          <div class="msc-head">
+            <span class="msc-index">${numStr}</span>
+            <div class="msc-actions">
+              ${protoLink}
+              <button type="button" class="msc-btn msc-btn-primary" onclick="openProjectModal('${p.id}', event)">
+                <span>View Case Study</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="msc-body">
+            <div class="msc-info">
+              <div class="msc-meta-row">
+                <span class="msc-cat-pill">${meta.typeLabel}</span>
+                <span class="msc-year">${p.year || "2025"}</span>
+              </div>
+              <h3 class="msc-title" onclick="openProjectModal('${p.id}', event)">${p.title}</h3>
+              <p class="msc-desc">${p.summary || ""}</p>
+              <div class="msc-tags">
+                ${shortTags.map(t => `<span class="msc-tag">${t}</span>`).join("")}
+              </div>
+            </div>
+
+            <div class="msc-media" onclick="openProjectModal('${p.id}', event)" title="Xem chi tiết Case Study">
+              <img src="${imgSrc}" alt="${p.title}" class="msc-img" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    container.innerHTML = `<div class="min-stack-list">${stackHtml}</div>`;
+    initMinimalProjectStack();
+    return;
+  }
+
   const cardsHtml = activeProjects.map((p, idx) => {
     const meta = getStudioFileMeta(p, idx);
     const numStr = String(idx + 1).padStart(2, "0");
@@ -1721,6 +1790,114 @@ function renderProjects() {
 
   container.innerHTML = `<div class="project-showcase-list">${cardsHtml}</div>`;
   init3DParallaxTilt();
+}
+
+function initMinimalProjectStack() {
+  const cards = Array.from(document.querySelectorAll(".min-stack-card"));
+  if (!cards.length) return;
+
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced) return;
+
+  // Per-card spring-lerped state for buttery-smooth mouse-wheel & trackpad physics
+  const state = cards.map(() => ({
+    scale: 1,
+    y: 0,
+    opacity: 1,
+    targetScale: 1,
+    targetY: 0,
+    targetOpacity: 1
+  }));
+
+  let rafId = null;
+
+  function computeTargets() {
+    const isMobile = window.innerWidth <= 820;
+    if (isMobile) {
+      cards.forEach((card, i) => {
+        state[i].scale = state[i].targetScale = 1;
+        state[i].y = state[i].targetY = 0;
+        state[i].opacity = state[i].targetOpacity = 1;
+        card.style.transform = "";
+        card.style.opacity = "";
+      });
+      return false;
+    }
+
+    const rects = cards.map((c) => c.getBoundingClientRect());
+
+    for (let i = 0; i < cards.length; i++) {
+      let cumulativeDepth = 0;
+      const cardHeight = Math.max(rects[i].height, 360);
+
+      // Accumulate smooth overlap progress from every subsequent card sliding over card i
+      for (let j = i + 1; j < cards.length; j++) {
+        const stickyTopJ = 92 + j * 16;
+        const dist = rects[j].top - stickyTopJ;
+        const travel = cardHeight * 0.92;
+        const p = Math.max(0, Math.min(1, 1 - dist / travel));
+        // Ease-out cubic curve for natural physical deceleration
+        const eased = 1 - Math.pow(1 - p, 2.2);
+        cumulativeDepth += eased;
+      }
+
+      const clampedDepth = Math.min(cumulativeDepth, 3.6);
+      state[i].targetScale = 1 - clampedDepth * 0.036;
+      state[i].targetY = -clampedDepth * 5;
+      state[i].targetOpacity = Math.max(0.55, 1 - clampedDepth * 0.14);
+    }
+
+    return true;
+  }
+
+  function animateLoop() {
+    const active = computeTargets();
+    if (!active) {
+      rafId = null;
+      return;
+    }
+
+    const LERP = 0.14;
+    let stillMoving = false;
+
+    for (let i = 0; i < cards.length; i++) {
+      const s = state[i];
+      s.scale += (s.targetScale - s.scale) * LERP;
+      s.y += (s.targetY - s.y) * LERP;
+      s.opacity += (s.targetOpacity - s.opacity) * LERP;
+
+      if (
+        Math.abs(s.targetScale - s.scale) > 0.0004 ||
+        Math.abs(s.targetY - s.y) > 0.05 ||
+        Math.abs(s.targetOpacity - s.opacity) > 0.002
+      ) {
+        stillMoving = true;
+      } else {
+        s.scale = s.targetScale;
+        s.y = s.targetY;
+        s.opacity = s.targetOpacity;
+      }
+
+      cards[i].style.transform = `translate3d(0, ${s.y.toFixed(2)}px, 0) scale(${s.scale.toFixed(4)})`;
+      cards[i].style.opacity = s.opacity.toFixed(3);
+    }
+
+    if (stillMoving) {
+      rafId = requestAnimationFrame(animateLoop);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function triggerAnim() {
+    if (!rafId) {
+      rafId = requestAnimationFrame(animateLoop);
+    }
+  }
+
+  window.addEventListener("scroll", triggerAnim, { passive: true });
+  window.addEventListener("resize", triggerAnim, { passive: true });
+  triggerAnim();
 }
 
 window.switchProjectCardScreen = function(projectId, screenIndex, btn, event) {
@@ -2837,4 +3014,95 @@ function animateConfetti() {
     confettiAnimationId = null;
     confettiCtx.clearRect(0, 0, canvas.width, canvas.height);
   }
+}
+
+/* ==========================================================================
+   Flat & Minimalist Scroll-Reveal Choreography (Sections Below Hero)
+   ========================================================================== */
+function initMinimalScrollReveal() {
+  if (document.documentElement.dataset.style !== "minimal") return;
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const groups = [
+    // Marquee divider
+    { selector: ".marquee-section", variant: "", stagger: 0 },
+
+    // Personal Profile (#cv)
+    { selector: "#cv .cv-header-bar", variant: "", stagger: 0 },
+    { selector: "#cv .profile-lanyard-wrap", variant: "min-reveal-left", stagger: 0, baseDelay: 40 },
+    { selector: "#cv .profile-manifesto-card", variant: "min-reveal-right", stagger: 0, baseDelay: 100 },
+    { selector: "#cv .profile-stamp-grid .profile-stamp", variant: "", stagger: 45, baseDelay: 140 },
+    { selector: "#cv .profile-modules-row .profile-module-card", variant: "", stagger: 95, baseDelay: 80 },
+    { selector: "#cv .career-stage-header", variant: "", stagger: 0 },
+    { selector: "#cv .career-timeline-grid .career-step", variant: "", stagger: 90, baseDelay: 60 },
+
+    // What I Do (#hero)
+    { selector: "#hero .hero-header-bar", variant: "", stagger: 0 },
+    { selector: "#hero .hero-card-stage", variant: "min-reveal-scale", stagger: 0, baseDelay: 80 },
+    { selector: "#hero .hero-num-tabs .hero-num-tab", variant: "", stagger: 50, baseDelay: 120 },
+
+    // Featured Projects (#work) — animate header & inner card blocks (keep .min-stack-card free for sticky spring physics)
+    { selector: "#work .work-header-bar", variant: "", stagger: 0 },
+    { selector: "#work .min-stack-card .msc-info", variant: "min-reveal-left", stagger: 0, baseDelay: 40 },
+    { selector: "#work .min-stack-card .msc-media", variant: "min-reveal-scale", stagger: 0, baseDelay: 120 },
+
+    // Footer (#story)
+    { selector: "#story .shack-box", variant: "min-reveal-scale", stagger: 0 },
+    { selector: "#story .shack-quote", variant: "", stagger: 0, baseDelay: 90 },
+    { selector: "#story .shack-social-actions .btn-say-hi", variant: "", stagger: 65, baseDelay: 150 },
+    { selector: "#story .shack-copyright", variant: "", stagger: 0, baseDelay: 240 }
+  ];
+
+  const targets = [];
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+
+  groups.forEach(({ selector, variant, stagger = 0, baseDelay = 0 }) => {
+    const nodes = document.querySelectorAll(selector);
+    nodes.forEach((el, idx) => {
+      if (el.dataset.minRevealed === "1") return;
+      const rect = el.getBoundingClientRect();
+      // If already in or above the current viewport on load, leave immediately visible
+      if (rect.top < vh * 0.94 && rect.bottom > 0) {
+        el.dataset.minRevealed = "1";
+        return;
+      }
+      const delay = baseDelay + idx * stagger;
+      el.classList.add("min-reveal");
+      if (variant) el.classList.add(variant);
+      el.style.setProperty("--reveal-delay", `${delay}ms`);
+      el.dataset.revealDelayMs = String(delay);
+      targets.push(el);
+    });
+  });
+
+  if (!targets.length) return;
+
+  const revealEl = (el) => {
+    if (el.dataset.minRevealed === "1") return;
+    el.dataset.minRevealed = "1";
+    const delayMs = parseInt(el.dataset.revealDelayMs || "0", 10) || 0;
+    requestAnimationFrame(() => {
+      el.classList.add("is-revealed");
+    });
+    setTimeout(() => {
+      el.classList.remove("min-reveal", "min-reveal-left", "min-reveal-right", "min-reveal-scale", "is-revealed");
+      el.style.removeProperty("--reveal-delay");
+      delete el.dataset.revealDelayMs;
+    }, delayMs + 840);
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        observer.unobserve(entry.target);
+        revealEl(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: "0px 0px -48px 0px"
+  });
+
+  targets.forEach((el) => observer.observe(el));
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-mood="default">
+<html lang="en" data-theme="light" data-mood="default" data-style="minimal">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,8 +14,14 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2">
   <link rel="shortcut icon" href="favicon.ico?v=2">
   
+  <!-- Display Typography for Minimal Hero -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
   <!-- CSS Stylesheet -->
   <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/minimal-theme.css?v=24">
 </head>
 <body>
 
@@ -54,8 +60,73 @@
   </header>
 
   <main>
-    <!-- Page 1: Full-Width Creative Desk / Staggered P[O]RT / FOLIO Cover -->
+    <!-- Page 1: Full-Width Modern Tech Product-Design Hero -->
     <section id="cover" class="cover-section">
+      <!-- Kinetic Tech-Design Floating Artifacts (Wireframe, Bezier Vector, Token Spec, Radar) -->
+      <div class="min-hero-art" aria-hidden="true">
+        <!-- 1. Top-Left: Kinetic UI Component Wireframe Card -->
+        <div class="tech-art-wireframe">
+          <div class="tw-bar">
+            <span class="tw-dot is-blue"></span>
+            <span class="tw-dot is-cyan"></span>
+            <span class="tw-dot is-mint"></span>
+            <span class="tw-pill"></span>
+          </div>
+          <div class="tw-row">
+            <span class="tw-avatar"></span>
+            <div class="tw-lines">
+              <span class="tw-line w-80"></span>
+              <span class="tw-line w-55"></span>
+            </div>
+          </div>
+          <div class="tw-progress">
+            <span class="tw-progress-fill"></span>
+          </div>
+        </div>
+
+        <!-- 2. Top-Right: Animated Figma Bezier Vector Curve & Handles -->
+        <svg class="tech-art-bezier" viewBox="0 0 220 140" fill="none">
+          <line class="tb-handle-line" x1="28" y1="108" x2="72" y2="28" stroke="#A5B0F5" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <line class="tb-handle-line" x1="192" y1="36" x2="146" y2="112" stroke="#A5B0F5" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <path class="tb-curve" d="M28 108 C 72 28, 146 112, 192 36" stroke="#5E6AD2" stroke-width="2.2" stroke-linecap="round"/>
+          <circle class="tb-ctrl" cx="72" cy="28" r="4.5" fill="#FFFFFF" stroke="#5E6AD2" stroke-width="1.8"/>
+          <circle class="tb-ctrl" cx="146" cy="112" r="4.5" fill="#FFFFFF" stroke="#5E6AD2" stroke-width="1.8"/>
+          <rect x="23" y="103" width="10" height="10" rx="2" fill="#5E6AD2"/>
+          <rect x="187" y="31" width="10" height="10" rx="2" fill="#0D9488"/>
+        </svg>
+
+        <!-- 3. Bottom-Left: Auto-Layout Design Token Spec Card -->
+        <div class="tech-art-tokens">
+          <div class="tt-head">
+            <span class="tt-tag">TOKENS</span>
+            <span class="tt-val">8px Grid</span>
+          </div>
+          <div class="tt-swatches">
+            <span class="tt-swatch s-blue"></span>
+            <span class="tt-swatch s-cyan"></span>
+            <span class="tt-swatch s-mint"></span>
+            <span class="tt-swatch s-indigo"></span>
+          </div>
+          <div class="tt-bars">
+            <span class="tt-bar b1"></span>
+            <span class="tt-bar b2"></span>
+            <span class="tt-bar b3"></span>
+          </div>
+        </div>
+
+        <!-- 4. Bottom-Right: Concentric Precision Tech Radar -->
+        <div class="tech-art-radar">
+          <span class="tr-ring r1"></span>
+          <span class="tr-ring r2">
+            <span class="tr-node n1"></span>
+          </span>
+          <span class="tr-ring r3">
+            <span class="tr-node n2"></span>
+          </span>
+          <span class="tr-core"></span>
+        </div>
+      </div>
+
       <div class="cover-playground">
         <!-- Centerpiece: Staggered 2-Line P[O]RT / FOLIO Lockup with Nested Role & Cursor -->
         <div class="cover-wordmark-stage">
@@ -66,7 +137,7 @@
                 <span class="cover-wm-rt-chars"><span class="cover-char-mask"><span class="cover-char" style="--i:2">R</span></span><span class="cover-char-mask"><span class="cover-char" style="--i:3">T</span></span></span>
                 <!-- Drifting Figma Cursor Nested in Upper-Right Pocket Beside RT -->
                 <span class="cover-figma-cursor" aria-hidden="true">
-                  <svg width="22" height="25" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <svg class="cover-cursor-arrow" width="22" height="25" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M1.5 1.5L6.3 15.8L8.8 10.1L14.5 7.8L1.5 1.5Z" fill="var(--neo-pink)" stroke="#000000" stroke-width="1.6" stroke-linejoin="round"/>
                   </svg>
                   <span class="cover-cursor-tag">@hieuthanz</span>
@@ -86,76 +157,6 @@
                 <span class="figma-dim-badge" aria-hidden="true">Hug × Hug</span>
               </div>
             </div>
-          </div>
-        </div>
-
-        <!-- 5 Annotated Skill Callouts Arranged Around the Staggered P[O]RT / FOLIO Lockup -->
-        <div class="cover-tags-layer">
-          <!-- 1. Top-Left (Beside P[O]) -->
-          <div class="cover-skill-callout callout-tl">
-            <div class="cover-skill-head">
-              <span class="cover-skill-dot" style="background: var(--neo-yellow);"></span>
-              <span class="cover-skill-title">UI/UX Design</span>
-            </div>
-            <p class="cover-skill-desc">Thiết kế giao diện và trải nghiệm lấy người dùng làm trung tâm.</p>
-            <svg class="cover-arrow arrow-tl" width="84" height="40" viewBox="0 0 84 40" fill="none" aria-hidden="true">
-              <path class="cover-arrow-path" d="M8 8 C 20 28, 50 32, 76 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
-              <path d="M67 20 L78 24 L70 32" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-
-          <!-- 2. Top-Right (Beside Thân Hiếu & Above FOLIO) -->
-          <div class="cover-orbit-tr-group">
-            <div class="cover-skill-callout callout-tr">
-              <div class="cover-skill-head">
-                <span class="cover-skill-dot" style="background: var(--neo-cyan);"></span>
-                <span class="cover-skill-title">Business Analysis</span>
-              </div>
-              <p class="cover-skill-desc">Phân tích nghiệp vụ, làm rõ yêu cầu và đề xuất giải pháp phù hợp.</p>
-              <svg class="cover-arrow arrow-tr" width="84" height="44" viewBox="0 0 84 44" fill="none" aria-hidden="true">
-                <path class="cover-arrow-path" d="M74 6 C 66 26, 40 34, 10 34" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
-                <path d="M18 28 L8 34 L18 40" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-          </div>
-
-          <!-- 3. Lower-Left (Left of Product Designer & BA) -->
-          <div class="cover-skill-callout callout-ml">
-            <svg class="cover-arrow arrow-ml" width="76" height="44" viewBox="0 0 76 44" fill="none" aria-hidden="true">
-              <path class="cover-arrow-path" d="M10 38 C 18 18, 42 10, 68 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
-              <path d="M59 3 L70 8 L61 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <div class="cover-skill-head">
-              <span class="cover-skill-dot" style="background: var(--neo-orange);"></span>
-              <span class="cover-skill-title">Product Thinking</span>
-            </div>
-            <p class="cover-skill-desc">Thấu hiểu người dùng, xác định vấn đề và định hướng giải pháp sản phẩm.</p>
-          </div>
-
-          <!-- 4. Bottom-Center (Below Product Designer & BA / FOLIO) -->
-          <div class="cover-skill-callout callout-bl">
-            <svg class="cover-arrow arrow-bl" width="60" height="48" viewBox="0 0 60 48" fill="none" aria-hidden="true">
-              <path class="cover-arrow-path" d="M14 44 C 14 24, 28 12, 48 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
-              <path d="M38 4 L50 5 L43 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <div class="cover-skill-head">
-              <span class="cover-skill-dot" style="background: var(--neo-green);"></span>
-              <span class="cover-skill-title">Visual &amp; Brand Design</span>
-            </div>
-            <p class="cover-skill-desc">Xây dựng nhận diện thương hiệu và ngôn ngữ hình ảnh sáng tạo.</p>
-          </div>
-
-          <!-- 5. Lower-Right (Below & Right of FOLIO) -->
-          <div class="cover-skill-callout callout-br">
-            <svg class="cover-arrow arrow-br" width="76" height="46" viewBox="0 0 76 46" fill="none" aria-hidden="true">
-              <path class="cover-arrow-path" d="M64 40 C 56 22, 36 12, 10 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4"/>
-              <path d="M19 3 L8 8 L17 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <div class="cover-skill-head">
-              <span class="cover-skill-dot" style="background: var(--neo-pink);"></span>
-              <span class="cover-skill-title">AI &amp; Automation</span>
-            </div>
-            <p class="cover-skill-desc">Ứng dụng AI, vibe-coding tối ưu quy trình phát triển sản phẩm.</p>
           </div>
         </div>
       </div>
@@ -235,10 +236,6 @@
             <div class="profile-desk-right">
               <!-- Editorial Mantra & Contact Stamps Card -->
               <div class="profile-manifesto-card">
-                <div class="manifesto-corner-tag">
-                  <span class="font-hand manifesto-hand-note">my design north star ✦</span>
-                </div>
-
                 <blockquote class="manifesto-quote font-serif">
                   <span class="manifesto-quote-mark" aria-hidden="true">“</span>
                   Fall in love with <mark class="manifesto-highlight">the problem</mark>, not the solution.
@@ -267,9 +264,9 @@
                     <span class="stamp-copy-chip">COPY</span>
                   </button>
 
-                  <a href="https://portfolio.thanhieu.space" target="_blank" rel="noopener noreferrer" class="profile-stamp is-action is-link" title="Mở liên kết cá nhân">
+                  <a href="https://hieuthan.cv" target="_blank" rel="noopener noreferrer" class="profile-stamp is-action is-link" title="Mở liên kết cá nhân">
                     <svg class="stamp-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                    <span>portfolio.thanhieu.space ↗</span>
+                    <span>hieuthan.cv ↗</span>
                   </a>
                 </div>
               </div>
@@ -468,8 +465,8 @@
         <!-- Section Header Bar (Consistent with Profile & Featured Projects) -->
         <div class="cv-header-bar hero-header-bar">
           <div class="cv-title-wrap">
-            <span class="badge-tag" style="background: var(--neo-cyan); color: #000; font-weight: 800; font-size: 11px;">✦ QUICK INTRO</span>
-            <h2 class="cv-section-title">Get to Know Me</h2>
+            <span class="badge-tag" style="background: var(--neo-cyan); color: #000; font-weight: 800; font-size: 11px;">✦ CAPABILITIES</span>
+            <h2 class="cv-section-title">What I Do</h2>
           </div>
         </div>
 
@@ -502,9 +499,9 @@
 
           <!-- Main Content Area -->
           <div class="hero-card-content">
-            <div id="hero-topic-badge" class="hero-topic-pill topic-who"><svg class="pill-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg> WHO I AM</div>
+            <div id="hero-topic-badge" class="hero-topic-pill topic-who"><svg class="pill-icon-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg> 01 · UI/UX DESIGN</div>
             <h2 id="hero-dynamic-text" class="hero-headline font-serif">
-              Một "product builder" với niềm đam mê lớn dành cho những vấn đề và giải pháp.
+              Thiết kế user flow, wireframe, giao diện web/mobile app và xây dựng design system đảm bảo nhất quán.
             </h2>
             <div class="hero-progress-track">
               <div id="hero-progress-bar" class="hero-progress-fill"></div>
@@ -514,25 +511,25 @@
           <!-- Interactive Number Tabs & Navigation -->
           <div class="hero-card-footer">
             <div class="hero-num-tabs">
-              <button class="hero-num-tab active" data-index="0" data-tab="who">
+              <button class="hero-num-tab active" data-index="0" data-tab="uiux">
                 <span class="tab-num">01</span>
-                <span class="tab-label-text">WHO</span>
+                <span class="tab-label-text">UI/UX DESIGN</span>
               </button>
-              <button class="hero-num-tab" data-index="1" data-tab="care">
+              <button class="hero-num-tab" data-index="1" data-tab="ba">
                 <span class="tab-num">02</span>
-                <span class="tab-label-text">CARE</span>
+                <span class="tab-label-text">BUSINESS ANALYSIS</span>
               </button>
-              <button class="hero-num-tab" data-index="2" data-tab="believe">
+              <button class="hero-num-tab" data-index="2" data-tab="product">
                 <span class="tab-num">03</span>
-                <span class="tab-label-text">BELIEVE</span>
+                <span class="tab-label-text">PRODUCT THINKING</span>
               </button>
-              <button class="hero-num-tab" data-index="3" data-tab="cook">
+              <button class="hero-num-tab" data-index="3" data-tab="ai">
                 <span class="tab-num">04</span>
-                <span class="tab-label-text">COOK</span>
+                <span class="tab-label-text">AI &amp; VIBE-CODING</span>
               </button>
-              <button class="hero-num-tab" data-index="4" data-tab="upto">
+              <button class="hero-num-tab" data-index="4" data-tab="visual">
                 <span class="tab-num">05</span>
-                <span class="tab-label-text">UP TO</span>
+                <span class="tab-label-text">VISUAL &amp; BRAND</span>
               </button>
             </div>
             <div class="hero-nav-arrows">
@@ -745,6 +742,6 @@
 
   <!-- Scripts (100% static, deferred for instant paint) -->
   <script src="js/icons.js" defer></script>
-  <script src="js/script.js?v=3" defer></script>
+  <script src="js/script.js?v=7" defer></script>
 </body>
 </html>
