@@ -51,14 +51,14 @@ const PROJECTS_DATA = [
     year: "2025 ∙ Shipped",
     tags: ["Mobile App", "Work Management", "Product Strategy", "Design System", "Shipped"],
     summary: "Nền tảng all-in-one quản lý công việc và cộng tác nhóm, tích hợp messaging, video call, cloud docs, smart calendar cùng các module quản trị vận hành như OKRs, approval workflow và chấm công GPS.",
-    image: "assets/tasksync/tasksync-cover.png",
+    image: "assets/tasksync/tasksync-cover.webp",
     metrics: [
       { val: "+40%", label: "Tốc độ xử lý task" },
       { val: "-65%", label: "Thời gian chuyển đổi app" },
       { val: "98%", label: "Check-in GPS đúng giờ" }
     ],
     peekScreens: [
-      { label: "Overview", src: "assets/tasksync/tasksync-cover.png", tag: "FLAGSHIP ECOSYSTEM", desc: "Unified Mobile & Desktop Workspace" },
+      { label: "Overview", src: "assets/tasksync/tasksync-cover.webp", tag: "FLAGSHIP ECOSYSTEM", desc: "Unified Mobile & Desktop Workspace" },
       { label: "Home", src: "assets/tasksync/tasksync-home.png", tag: "SCREEN 01", desc: "Today Task Queue & Multi-Tenant Switcher" },
       { label: "Tasks", src: "assets/tasksync/tasksync-tasks.png", tag: "SCREEN 02", desc: "Sprint & Priority Kanban Flow" },
       { label: "GPS Check-in", src: "assets/tasksync/tasksync-attendance.png", tag: "SCREEN 03", desc: "Geofenced 1-Touch GPS Attendance" },
@@ -112,7 +112,7 @@ const PROJECTS_DATA = [
         </div>
 
         <div class="doc-img-block" style="margin-top: 24px;">
-          <img src="assets/tasksync/tasksync-cover.png" alt="TaskSync Flagship Mockup" class="modal-hero-banner" style="height: auto; max-height: 480px; object-fit: contain; background: #E8EDF5; border-radius: 16px;">
+          <img src="assets/tasksync/tasksync-cover.webp" alt="TaskSync Flagship Mockup" class="modal-hero-banner" style="height: auto; max-height: 480px; object-fit: contain; background: #E8EDF5; border-radius: 16px;">
           <div class="doc-caption" style="text-align: center; font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); margin-top: 8px;">✦ TaskSync Mobile App — Native iOS Experience</div>
         </div>
       </div>
@@ -724,15 +724,15 @@ const PROJECTS_DATA = [
     year: "13 Months ∙ Shipped",
     tags: ["0 to 1", "Design Systems", "R&D Tool", "Shipped"],
     summary: "I set the product strategy for a biotech platform that saves 1 hour of research time everyday for scientists.",
-    image: "assets/saas.png",
+    image: "assets/saas.webp",
     metrics: [
       { val: "~$1.2M", label: "Recovered in Productivity" },
       { val: "100%", label: "Organization Adoption" },
       { val: "9 → 1", label: "Systems Consolidated" }
     ],
     peekScreens: [
-      { label: "R&D Studio", src: "assets/saas.png", tag: "IDE WORKSPACE", desc: "Consolidated 9 Legacy Tools into 1 Studio" },
-      { label: "Parallel Sim", src: "assets/saas.png", tag: "SIMULATION REC", desc: "Parallel Simulation Plotting & Telemetry" }
+      { label: "R&D Studio", src: "assets/saas.webp", tag: "IDE WORKSPACE", desc: "Consolidated 9 Legacy Tools into 1 Studio" },
+      { label: "Parallel Sim", src: "assets/saas.webp", tag: "SIMULATION REC", desc: "Parallel Simulation Plotting & Telemetry" }
     ],
     overview: "Explora is a 0-to-1 unified R&D workspace built for Cellworks, a biotech company focused on curing cancer. Before Explora, scientists juggled 9+ legacy tools and spreadsheets.",
     challenge: "Scientists & engineers spent hours tool-hopping, waiting for legacy systems to process simulations, which created a massive productivity lag in cancer research.",
@@ -746,15 +746,15 @@ const PROJECTS_DATA = [
     year: "16 Weeks ∙ Product Concept",
     tags: ["Wearable", "Visual Design", "Systems Design", "Product Concept", "Pregnancy Nutrition"],
     summary: "I designed an AI-first nutrition assistant that turns complex health data into clear everyday decisions for pregnant women.",
-    image: "assets/ecommerce.png",
+    image: "assets/ecommerce.webp",
     metrics: [
       { val: "15/15", label: "Testers Greater Confidence" },
       { val: "100%", label: "Preferred AI Context" },
       { val: "~70%", label: "Pregnancies with Nausea" }
     ],
     peekScreens: [
-      { label: "Wearable UX", src: "assets/ecommerce.png", tag: "WEARABLE AI", desc: "Real-time Apple Watch & Bio-Digital Twin" },
-      { label: "Nutrition Lab", src: "assets/ecommerce.png", tag: "AI CONTEXT", desc: "Personalized Daily Nutrition & Nausea Relief" }
+      { label: "Wearable UX", src: "assets/ecommerce.webp", tag: "WEARABLE AI", desc: "Real-time Apple Watch & Bio-Digital Twin" },
+      { label: "Nutrition Lab", src: "assets/ecommerce.webp", tag: "AI CONTEXT", desc: "Personalized Daily Nutrition & Nausea Relief" }
     ],
     overview: "Mira.ai combines physiological sensing (HRV metrics) on the Apple Watch with a bio-digital twin in the mobile app to adapt recipes and provide real-time nausea relief.",
     challenge: "Most pregnancy apps count kicks and bump sizes but ignore the body carrying it — missing the daily realities of nausea, discomfort, and shifting nutrient needs.",
@@ -768,15 +768,15 @@ const PROJECTS_DATA = [
     year: "4 Months ∙ Shipped",
     tags: ["Enterprise / SaaS", "Interaction Design", "Lighting & Energy Management System", "Shipped"],
     summary: "I rebuilt a core workflow of a lighting management platform, cutting setup time from 5 days to 2 for field engineers.",
-    image: "assets/design-system.png",
+    image: "assets/design-system.webp",
     metrics: [
       { val: "5 → 2", label: "Days Setup Time" },
       { val: "100%", label: "Commissioning Accuracy" },
       { val: "+25%", label: "Screen Real Estate" }
     ],
     peekScreens: [
-      { label: "3D Floorplan", src: "assets/design-system.png", tag: "COMMISSIONING", desc: "1,000+ Sensor Mapping & Fast Grouping" },
-      { label: "5D → 2D Flow", src: "assets/design-system.png", tag: "SYSTEM OPTIMIZATION", desc: "Cut Field Commissioning from 5 to 2 Days" }
+      { label: "3D Floorplan", src: "assets/design-system.webp", tag: "COMMISSIONING", desc: "1,000+ Sensor Mapping & Fast Grouping" },
+      { label: "5D → 2D Flow", src: "assets/design-system.webp", tag: "SYSTEM OPTIMIZATION", desc: "Cut Field Commissioning from 5 to 2 Days" }
     ],
     overview: "Manage is the primary interface for field engineers commissioning 1,000+ smart sensors across massive commercial building construction sites.",
     challenge: "The legacy interface was a 'wall of data' requiring click marathons and manual coordinate entries, taking 5 full days to commission a single building.",
@@ -791,14 +791,14 @@ const PROJECTS_DATA = [
     year: "B2B ∙ Prototype",
     tags: ["Co-led with Founder", "AI-native", "B2B", "Prototype", "Insurance Claim Management"],
     summary: "I prototyped the MVP version of an AI-native insurance claim management platform for the founder to pitch to investors.",
-    image: "assets/saas.png",
+    image: "assets/saas.webp",
     metrics: [
       { val: "10x", label: "Faster Claim Processing" },
       { val: "B2B", label: "Enterprise Ready" },
       { val: "Seed", label: "Investor Pitch Ready" }
     ],
     peekScreens: [
-      { label: "Claims Engine", src: "assets/saas.png", tag: "B2B PROTOTYPE", desc: "Multimodal AI Policy Verification & Settlement" }
+      { label: "Claims Engine", src: "assets/saas.webp", tag: "B2B PROTOTYPE", desc: "Multimodal AI Policy Verification & Settlement" }
     ],
     overview: "A automated claims processing engine using multimodal AI models to inspect damage reports, verify policy terms, and draft settlement offers.",
     challenge: "Insurance adjusters needed full auditability for automated AI decisions.",
@@ -813,14 +813,14 @@ const PROJECTS_DATA = [
     year: "Consumer ∙ Shipped",
     tags: ["Co-led with 2 Founders", "Consumer-facing", "AI Platform", "Product Design", "Shipped"],
     summary: "Envisioned and designed the MVP mobile app screens to enable domain experts to participate in high-precision AI-driven research micro-tasking.",
-    image: "assets/fintech.png",
+    image: "assets/fintech.webp",
     metrics: [
       { val: "2", label: "Founders Co-led" },
       { val: "MVP", label: "Shipped to App Store" },
       { val: "AI", label: "Driven Insights" }
     ],
     peekScreens: [
-      { label: "Annotation App", src: "assets/fintech.png", tag: "AI SPECIMEN", desc: "High-Precision Micro-Tasking for Domain Experts" }
+      { label: "Annotation App", src: "assets/fintech.webp", tag: "AI SPECIMEN", desc: "High-Precision Micro-Tasking for Domain Experts" }
     ],
     overview: "Mobile application enabling domain experts to participate in specialized AI model training and evaluation tasks.",
     challenge: "Creating an engaging consumer UX while collecting high-precision annotations from technical experts.",
@@ -832,27 +832,32 @@ let activeProjects = [...PROJECTS_DATA];
 
 // Initialize Events
 document.addEventListener("DOMContentLoaded", () => {
+  const isMinimal = document.documentElement.dataset.style === "minimal";
   initThemeToggle();
-  initMoodSwitcher();
-  initLiveClocks();
   initCoverPoster();
   initHeroTabs();
   initCareerDossier();
   renderProjects();
-  renderAllProjectsGrid();
   initModalEvents();
-  initCursorTrailEngine();
-  initCustomCursorAndBadge();
-  initMinimalCursorEffect();
-  initMagneticElements();
-  init3DParallaxTilt();
   initConfettiEngine();
   initScrollSpy();
-  initMinimalScrollReveal();
-  initFooterSignature();
+
+  if (isMinimal) {
+    initMinimalCursorEffect();
+    initMinimalScrollReveal();
+    initFooterSignature();
+  } else {
+    initMoodSwitcher();
+    initLiveClocks();
+    renderAllProjectsGrid();
+    initCursorTrailEngine();
+    initCustomCursorAndBadge();
+    initMagneticElements();
+    init3DParallaxTilt();
+  }
 });
 
-/* Navigation ScrollSpy & Smooth Active Tab Highlighting */
+/* Navigation ScrollSpy & Smooth Active Tab Highlighting (rAF-throttled) */
 function initScrollSpy() {
   const navLinks = document.querySelectorAll(".nav-links .nav-link");
   const sections = [
@@ -865,7 +870,11 @@ function initScrollSpy() {
 
   if (!navLinks.length || !sections.length) return;
 
+  let lastMappedId = "";
+  let scrollRafId = null;
+
   function updateActiveNav() {
+    scrollRafId = null;
     let currentId = "";
     for (let i = sections.length - 1; i >= 0; i--) {
       const section = sections[i];
@@ -880,22 +889,28 @@ function initScrollSpy() {
     }
 
     const mappedId = currentId === "hero" ? "cv" : currentId;
+    if (mappedId === lastMappedId) return;
+    lastMappedId = mappedId;
 
     navLinks.forEach(link => {
       const href = link.getAttribute("href");
-      if (href === `#${mappedId}`) {
-        link.classList.add("active");
-      } else {
-        link.classList.remove("active");
-      }
+      link.classList.toggle("active", href === `#${mappedId}`);
     });
   }
 
-  window.addEventListener("scroll", updateActiveNav, { passive: true });
+  function onScroll() {
+    if (!scrollRafId) {
+      scrollRafId = requestAnimationFrame(updateActiveNav);
+    }
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
   updateActiveNav();
 
   navLinks.forEach(link => {
     link.addEventListener("click", () => {
+      const href = link.getAttribute("href") || "";
+      lastMappedId = href.replace("#", "");
       navLinks.forEach(l => l.classList.remove("active"));
       link.classList.add("active");
     });
@@ -2483,7 +2498,7 @@ function renderAllProjectsGrid() {
   grid.innerHTML = PROJECTS_DATA.map((p, idx) => {
     const num = String(idx + 1).padStart(2, "0");
     const theme = statusThemes[p.id] || { text: "CASE STUDY", bg: "var(--neo-yellow)" };
-    const imgSrc = p.image_url || p.image || "assets/tasksync/tasksync-cover.png";
+    const imgSrc = p.image_url || p.image || "assets/tasksync/tasksync-cover.webp";
 
     const metricsHtml = (p.metrics && p.metrics.length) ? `
       <div class="rect-metrics-row">
@@ -3053,8 +3068,7 @@ function initMinimalScrollReveal() {
 
     // Footer (#story)
     { selector: "#story .mf-lead", variant: "", stagger: 0 },
-    { selector: "#story .mf-bottom-dock .mf-dock-pill", variant: "", stagger: 55, baseDelay: 80 },
-    { selector: "#story .mf-bottom-right", variant: "", stagger: 0, baseDelay: 220 }
+    { selector: "#story .mf-bottom-bar", variant: "", stagger: 0, baseDelay: 120 }
   ];
 
   const targets = [];
@@ -3103,8 +3117,8 @@ function initMinimalScrollReveal() {
       }
     });
   }, {
-    threshold: 0.1,
-    rootMargin: "0px 0px -48px 0px"
+    threshold: 0.01,
+    rootMargin: "0px 0px -10px 0px"
   });
 
   targets.forEach((el) => observer.observe(el));
