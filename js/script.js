@@ -843,11 +843,13 @@ document.addEventListener("DOMContentLoaded", () => {
   initModalEvents();
   initCursorTrailEngine();
   initCustomCursorAndBadge();
+  initMinimalCursorEffect();
   initMagneticElements();
   init3DParallaxTilt();
   initConfettiEngine();
   initScrollSpy();
   initMinimalScrollReveal();
+  initFooterSignature();
 });
 
 /* Navigation ScrollSpy & Smooth Active Tab Highlighting */
@@ -2076,6 +2078,7 @@ function init3DParallaxTilt() {
 
 /* High Performance Sparkle & Shape Cursor Trail */
 function initCursorTrailEngine() {
+  if (document.documentElement.dataset.style === "minimal") return;
   const canvas = document.getElementById("cursor-trail-canvas");
   if (!canvas) return;
 
@@ -2262,6 +2265,7 @@ function initCursorTrailEngine() {
 
 /* Dual-Layer Neubrutalist Dynamic Cursor & Context-Aware Floating Badge */
 function initCustomCursorAndBadge() {
+  if (document.documentElement.dataset.style === "minimal") return;
   const dot = document.getElementById("cursor-dot");
   const ring = document.getElementById("cursor-ring");
   const badge = document.getElementById("floating-badge");
@@ -3048,10 +3052,9 @@ function initMinimalScrollReveal() {
     { selector: "#work .min-stack-card .msc-media", variant: "min-reveal-scale", stagger: 0, baseDelay: 120 },
 
     // Footer (#story)
-    { selector: "#story .shack-box", variant: "min-reveal-scale", stagger: 0 },
-    { selector: "#story .shack-quote", variant: "", stagger: 0, baseDelay: 90 },
-    { selector: "#story .shack-social-actions .btn-say-hi", variant: "", stagger: 65, baseDelay: 150 },
-    { selector: "#story .shack-copyright", variant: "", stagger: 0, baseDelay: 240 }
+    { selector: "#story .mf-lead", variant: "", stagger: 0 },
+    { selector: "#story .mf-bottom-dock .mf-dock-pill", variant: "", stagger: 55, baseDelay: 80 },
+    { selector: "#story .mf-bottom-right", variant: "", stagger: 0, baseDelay: 220 }
   ];
 
   const targets = [];
@@ -3105,4 +3108,145 @@ function initMinimalScrollReveal() {
   });
 
   targets.forEach((el) => observer.observe(el));
+}
+
+/* ==========================================================================
+   Flat & Minimalist Precision Cursor Effect (Spring Ring + Spotlight + Ripple)
+   ========================================================================== */
+function initMinimalCursorEffect() {
+  if (document.documentElement.dataset.style !== "minimal") return;
+  const isTouch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0) ||
+    (window.matchMedia && window.matchMedia("(hover: none), (pointer: coarse)").matches);
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (isTouch || reduced) return;
+
+  const glow = document.createElement("div");
+  glow.className = "min-cursor-glow";
+  glow.setAttribute("aria-hidden", "true");
+
+  const ring = document.createElement("div");
+  ring.className = "min-cursor-ring";
+  ring.setAttribute("aria-hidden", "true");
+  ring.innerHTML = '<span class="min-cursor-label">View ↗</span>';
+
+  document.body.appendChild(glow);
+  document.body.appendChild(ring);
+
+  let targetX = -200, targetY = -200;
+  let ringX = -200, ringY = -200;
+  let glowX = -200, glowY = -200;
+  let rafId = null;
+  let visible = false;
+
+  const HOVER_SELECTOR = "a, button, .cover-char, .profile-stamp.is-action, .hero-num-tab, .msc-title, .profile-tool-tile, input, textarea";
+
+  function tick() {
+    ringX += (targetX - ringX) * 0.42;
+    ringY += (targetY - ringY) * 0.42;
+    glowX += (targetX - glowX) * 0.22;
+    glowY += (targetY - glowY) * 0.22;
+
+    ring.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0) translate(-50%, -50%)`;
+    glow.style.transform = `translate3d(${glowX.toFixed(2)}px, ${glowY.toFixed(2)}px, 0) translate(-50%, -50%)`;
+
+    const settled =
+      Math.abs(targetX - ringX) < 0.15 &&
+      Math.abs(targetY - ringY) < 0.15 &&
+      Math.abs(targetX - glowX) < 0.3 &&
+      Math.abs(targetY - glowY) < 0.3;
+
+    if (!settled) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function kick() {
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }
+
+  document.addEventListener("mousemove", (e) => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+    if (!visible) {
+      ringX = glowX = targetX;
+      ringY = glowY = targetY;
+      visible = true;
+      ring.classList.add("is-visible");
+      glow.classList.add("is-visible");
+    }
+
+    const el = e.target;
+    const isMedia = !!(el && el.closest && el.closest(".msc-media"));
+    const isInteractive = !isMedia && !!(el && el.closest && el.closest(HOVER_SELECTOR));
+    const isOnDark = !!(el && el.closest && el.closest(".min-footer"));
+
+    ring.classList.toggle("is-view", isMedia);
+    ring.classList.toggle("is-hover", isInteractive);
+    ring.classList.toggle("is-on-dark", isOnDark);
+
+    kick();
+  }, { passive: true });
+
+  document.addEventListener("mouseleave", () => {
+    visible = false;
+    ring.classList.remove("is-visible", "is-hover", "is-view", "is-down");
+    glow.classList.remove("is-visible");
+  });
+
+  document.addEventListener("mousedown", (e) => {
+    ring.classList.add("is-down");
+    const ripple = document.createElement("span");
+    ripple.className = "min-cursor-ripple";
+    ripple.style.left = `${e.clientX}px`;
+    ripple.style.top = `${e.clientY}px`;
+    document.body.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 580);
+  });
+
+  document.addEventListener("mouseup", () => {
+    ring.classList.remove("is-down");
+  });
+}
+
+/* ==========================================================================
+   Footer Handwritten Signature SVG Stroke Animation (Scroll-Triggered + Replay)
+   ========================================================================== */
+function initFooterSignature() {
+  const path = document.getElementById("mf-signature-path");
+  const canvas = document.getElementById("mf-signature-replay");
+  if (!path) return;
+
+  const length = Math.ceil(path.getTotalLength());
+  path.style.setProperty("--sig-len", String(length));
+  path.style.strokeDasharray = `${length}`;
+  path.style.strokeDashoffset = `${length}`;
+
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) {
+    if (canvas) canvas.classList.add("is-active");
+    path.style.strokeDashoffset = "0";
+    path.style.opacity = "1";
+    return;
+  }
+
+  function startSignatureLoop() {
+    if (canvas) canvas.classList.add("is-active");
+    path.classList.add("is-drawing");
+  }
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          observer.unobserve(entry.target);
+          setTimeout(startSignatureLoop, 160);
+        }
+      });
+    }, { threshold: 0.22 });
+    observer.observe(canvas || path);
+  } else {
+    startSignatureLoop();
+  }
 }

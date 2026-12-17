@@ -137,6 +137,147 @@ html[data-style="minimal"],
   display: none !important;
 }
 
+/* Precision Minimalist Cursor Effect (Spring Follower Ring + Ambient Spotlight + Click Ripple) */
+[data-style="minimal"] .min-cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(94, 106, 210, 0.085) 0%,
+    rgba(13, 148, 136, 0.035) 38%,
+    rgba(94, 106, 210, 0) 70%
+  );
+  transform: translate3d(-999px, -999px, 0) translate(-50%, -50%);
+  transition: opacity 0.32s ease;
+  will-change: transform, opacity;
+}
+
+[data-style="minimal"][data-theme="dark"] .min-cursor-glow {
+  background: radial-gradient(
+    circle,
+    rgba(129, 140, 248, 0.14) 0%,
+    rgba(45, 212, 191, 0.05) 40%,
+    rgba(94, 106, 210, 0) 72%
+  );
+}
+
+[data-style="minimal"] .min-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(94, 106, 210, 0.58);
+  background: rgba(94, 106, 210, 0.03);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate3d(-999px, -999px, 0) translate(-50%, -50%);
+  transition:
+    width 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    opacity 0.24s ease,
+    box-shadow 0.22s ease;
+  will-change: transform, width, height, opacity;
+}
+
+[data-style="minimal"] .min-cursor-ring .min-cursor-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-style="minimal"] .min-cursor-ring.is-visible,
+[data-style="minimal"] .min-cursor-glow.is-visible {
+  opacity: 1;
+}
+
+[data-style="minimal"] .min-cursor-ring.is-hover {
+  width: 44px;
+  height: 44px;
+  border-color: var(--tech-blue);
+  background: rgba(94, 106, 210, 0.11);
+  box-shadow: 0 0 0 4px rgba(94, 106, 210, 0.07);
+}
+
+[data-style="minimal"] .min-cursor-ring.is-view {
+  width: 82px;
+  height: 32px;
+  border-color: rgba(255, 255, 255, 0.18);
+  background: #0F172A;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.26);
+}
+
+[data-style="minimal"] .min-cursor-ring.is-view .min-cursor-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+[data-style="minimal"] .min-cursor-ring.is-on-dark:not(.is-view) {
+  border-color: rgba(129, 140, 248, 0.85);
+  background: rgba(129, 140, 248, 0.08);
+}
+
+[data-style="minimal"] .min-cursor-ring.is-down:not(.is-view) {
+  width: 22px;
+  height: 22px;
+  border-color: var(--tech-blue);
+  background: rgba(94, 106, 210, 0.2);
+}
+
+[data-style="minimal"] .min-cursor-ripple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--tech-blue);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%) scale(0.5);
+  animation: minCursorRipple 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes minCursorRipple {
+  0% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.4);
+  }
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  [data-style="minimal"] .min-cursor-glow,
+  [data-style="minimal"] .min-cursor-ring,
+  [data-style="minimal"] .min-cursor-ripple {
+    display: none !important;
+  }
+}
+
 /* ==========================================================================
    1. HEADER / FLOATING TECH GLASS NAVBAR
    ========================================================================== */
@@ -897,11 +1038,19 @@ html[data-style="minimal"],
 }
 
 [data-style="minimal"] .marquee-track {
+  width: max-content !important;
   font-family: var(--font-mono) !important;
   font-weight: 700 !important;
-  letter-spacing: 0.1em !important;
+  letter-spacing: 0.13em !important;
   font-size: 12px !important;
   padding: 13px 0 !important;
+  gap: 34px !important;
+  animation-duration: 42s !important;
+}
+
+[data-style="minimal"] .marquee-item {
+  flex-shrink: 0 !important;
+  gap: 30px !important;
 }
 
 [data-style="minimal"] .marquee-ribbon.ribbon-1 .marquee-dot {
@@ -935,6 +1084,11 @@ html[data-style="minimal"],
   [data-style="minimal"] .marquee-track {
     font-size: 11px !important;
     padding: 10px 0 !important;
+    gap: 24px !important;
+  }
+
+  [data-style="minimal"] .marquee-item {
+    gap: 20px !important;
   }
 }
 
@@ -1870,41 +2024,420 @@ html[data-style="minimal"],
 }
 
 /* ==========================================================================
-   8. FOOTER SHACK & MODALS — CRISP COOL TECH FINISH
+   8. PROFESSIONAL STUDIO FOOTER & MODALS — ARCHITECTURAL DARK ANCHOR
    ========================================================================== */
-[data-style="minimal"] .footer-shack {
-  background: var(--bg-surface) !important;
-  border-top: 1px solid var(--min-line) !important;
+[data-style="minimal"] .footer-shack.min-footer {
+  position: relative !important;
+  background-color: #0B1120 !important;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px) !important;
+  background-size: 48px 48px !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.14) !important;
+  padding: 68px 0 36px !important;
+  color: #F8FAFC !important;
+  text-align: left !important;
+  overflow: hidden;
 }
 
-[data-style="minimal"] .shack-box {
-  background: var(--tech-slate-soft) !important;
-  border: 1px solid var(--min-line) !important;
-  border-radius: 26px !important;
-  box-shadow: none !important;
+[data-style="minimal"] .mf-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
 }
 
-[data-style="minimal"] .shack-quote {
-  font-weight: 700 !important;
-  letter-spacing: -0.025em !important;
-  color: var(--text-main) !important;
+[data-style="minimal"] .mf-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.88fr);
+  gap: 44px;
+  align-items: center;
 }
 
-[data-style="minimal"] .shack-social-actions .btn-say-hi {
-  background: var(--bg-surface) !important;
-  color: var(--text-main) !important;
-  border: 1px solid var(--min-line-strong) !important;
-  box-shadow: var(--min-shadow-sm) !important;
+[data-style="minimal"] .mf-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
 }
 
-[data-style="minimal"] .shack-social-actions .btn-say-hi:hover {
-  background: var(--tech-blue) !important;
-  color: #FFFFFF !important;
-  border-color: var(--tech-blue) !important;
+[data-style="minimal"] .mf-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(13, 148, 136, 0.14);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #5EEAD4;
 }
 
-[data-style="minimal"] .shack-copyright {
-  color: var(--text-dim) !important;
+[data-style="minimal"] .mf-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2DD4BF;
+  box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.22);
+}
+
+[data-style="minimal"] .mf-headline {
+  font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
+  font-size: clamp(1.75rem, 2.95vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.032em;
+  color: #F8FAFC;
+  text-align: left !important;
+  margin: 0;
+  max-width: 520px;
+}
+
+[data-style="minimal"] .mf-headline-accent {
+  color: #818CF8;
+}
+
+[data-style="minimal"] .mf-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+[data-style="minimal"] .mf-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid #5E6AD2;
+  background: #5E6AD2;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-style="minimal"] .mf-btn-primary:hover {
+  background: #4F5AC2;
+  border-color: #818CF8;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(94, 106, 210, 0.38);
+}
+
+[data-style="minimal"] .mf-btn-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: #E2E8F0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+[data-style="minimal"] .mf-btn-email:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(129, 140, 248, 0.55);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* Live Infinite Handwritten Signature (Right Column of Footer Top Grid) */
+[data-style="minimal"] .mf-signature-stage {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+[data-style="minimal"] .mf-signature-canvas {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 8px;
+  opacity: 0;
+  transform: translateY(14px) scale(0.95);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-style="minimal"] .mf-signature-canvas.is-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+[data-style="minimal"] .mf-signature-svg {
+  width: clamp(290px, 34vw, 420px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 20px rgba(129, 140, 248, 0.34));
+}
+
+[data-style="minimal"] .mf-signature-caption-group {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+[data-style="minimal"] .mf-signature-canvas.is-active .mf-signature-caption-group {
+  animation: mfSignCaptionLoop 7.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+[data-style="minimal"] .mf-signature-caption-svg {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  fill: #E2E8F0;
+  user-select: none;
+}
+
+[data-style="minimal"] .mf-signature-spark {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+[data-style="minimal"] .mf-signature-canvas.is-active .mf-signature-spark {
+  animation: mfSignSparkLoop 7.4s ease-out infinite;
+}
+
+[data-style="minimal"] .mf-signature-path {
+  opacity: 0;
+}
+
+[data-style="minimal"] .mf-signature-path.is-drawing {
+  opacity: 1;
+  animation: mfSignDrawLoop 7.4s cubic-bezier(0.42, 0, 0.2, 1) infinite;
+}
+
+@keyframes mfSignSparkLoop {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  3.5% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+  10% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
+@keyframes mfSignDrawLoop {
+  0% {
+    stroke-dashoffset: var(--sig-len, 900);
+    opacity: 0;
+  }
+  3% {
+    stroke-dashoffset: var(--sig-len, 900);
+    opacity: 1;
+  }
+  38% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  70% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  95% {
+    stroke-dashoffset: var(--sig-len, 900);
+    opacity: 1;
+  }
+  98% {
+    stroke-dashoffset: var(--sig-len, 900);
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: var(--sig-len, 900);
+    opacity: 0;
+  }
+}
+
+@keyframes mfSignCaptionLoop {
+  0%, 38% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  51%, 62% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  69%, 100% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-style="minimal"] .mf-signature-canvas {
+    opacity: 1;
+    transform: none;
+  }
+  [data-style="minimal"] .mf-signature-spark {
+    display: none;
+  }
+  [data-style="minimal"] .mf-signature-caption-group {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+  [data-style="minimal"] .mf-signature-path {
+    opacity: 1;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+}
+
+/* Bottom Bar: Compact Glass Connect Dock + Top Button */
+[data-style="minimal"] .mf-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+[data-style="minimal"] .mf-bottom-dock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-style="minimal"] .mf-btn-primary.mf-dock-cta {
+  padding: 8px 16px;
+  font-size: 12.5px;
+  gap: 6px;
+}
+
+[data-style="minimal"] .mf-dock-divider {
+  width: 1px;
+  height: 20px;
+  background: rgba(148, 163, 184, 0.2);
+  margin: 0 2px;
+}
+
+[data-style="minimal"] .mf-dock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px 7px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  color: #E2E8F0;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-style="minimal"] .mf-dock-pill:hover {
+  background: rgba(94, 106, 210, 0.16);
+  border-color: rgba(129, 140, 248, 0.48);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+[data-style="minimal"] .mf-dock-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  color: #CBD5E1;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+[data-style="minimal"] .mf-dock-pill:hover .mf-dock-icon {
+  background: rgba(94, 106, 210, 0.32);
+  color: #FFFFFF;
+}
+
+[data-style="minimal"] .mf-dock-icon.is-phone {
+  background: rgba(13, 148, 136, 0.18);
+  color: #5EEAD4;
+}
+
+[data-style="minimal"] .mf-dock-pill.is-phone:hover {
+  background: rgba(13, 148, 136, 0.16);
+  border-color: rgba(94, 234, 212, 0.45);
+}
+
+[data-style="minimal"] .mf-dock-pill.is-phone:hover .mf-dock-icon.is-phone {
+  background: rgba(13, 148, 136, 0.35);
+  color: #FFFFFF;
+}
+
+[data-style="minimal"] .mf-dock-arrow {
+  font-size: 11px;
+  color: #64748B;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+[data-style="minimal"] .mf-dock-pill:hover .mf-dock-arrow {
+  color: #A5B4FC;
+  transform: translate(1.5px, -1.5px);
+}
+
+[data-style="minimal"] .mf-phone-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+
+[data-style="minimal"] .mf-bottom-right {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+[data-style="minimal"] .mf-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.04);
+  color: #CBD5E1;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+[data-style="minimal"] .mf-top-btn:hover {
+  background: rgba(94, 106, 210, 0.22);
+  border-color: rgba(129, 140, 248, 0.55);
+  color: #FFFFFF;
+  transform: translateY(-2px);
 }
 
 /* Case Study & All Projects Fullscreen Modals + Contact Modal */
@@ -2240,7 +2773,7 @@ html[data-style="minimal"],
   [data-style="minimal"] .cover-lockup-grid {
     grid-template-columns: auto auto !important;
     justify-content: center !important;
-    font-size: clamp(44px, 13.8vw, 74px) !important;
+    font-size: clamp(52px, 15.5vw, 84px) !important;
     row-gap: 0.08em !important;
     max-width: 100% !important;
   }
@@ -2533,38 +3066,78 @@ html[data-style="minimal"],
   }
 
   /* 7. Footer (#story) */
-  [data-style="minimal"] .footer-shack {
-    padding: 52px 0 40px !important;
+  [data-style="minimal"] .footer-shack.min-footer {
+    padding: 56px 0 36px !important;
+    background-size: 32px 32px !important;
   }
 
-  [data-style="minimal"] .shack-box {
-    padding: 30px 18px !important;
-    border-radius: 22px !important;
+  [data-style="minimal"] .mf-shell {
+    gap: 38px !important;
   }
 
-  [data-style="minimal"] .shack-quote {
-    font-size: clamp(1.08rem, 4.8vw, 1.38rem) !important;
-    line-height: 1.5 !important;
-    margin-bottom: 24px !important;
+  [data-style="minimal"] .mf-top-grid {
+    grid-template-columns: 1fr !important;
+    gap: 36px !important;
   }
 
-  [data-style="minimal"] .shack-social-actions {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-    width: 100% !important;
+  [data-style="minimal"] .mf-headline {
+    font-size: clamp(1.7rem, 7.2vw, 2.25rem) !important;
   }
 
-  [data-style="minimal"] .shack-social-actions .btn-say-hi {
-    width: 100% !important;
+  [data-style="minimal"] .mf-quote {
+    font-size: 14px !important;
+  }
+
+  [data-style="minimal"] .mf-cta-row {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  [data-style="minimal"] .mf-btn-primary,
+  [data-style="minimal"] .mf-btn-email {
+    justify-content: center;
+    width: 100%;
+  }
+
+  [data-style="minimal"] .mf-signature-stage {
     justify-content: center !important;
-    padding: 10px 12px !important;
-    font-size: 13px !important;
   }
 
-  [data-style="minimal"] .shack-copyright {
-    font-size: 11.5px !important;
-    line-height: 1.6 !important;
+  [data-style="minimal"] .mf-signature-svg {
+    width: clamp(240px, 72vw, 310px) !important;
+  }
+
+  [data-style="minimal"] .mf-bottom-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding-top: 22px;
+  }
+
+  [data-style="minimal"] .mf-bottom-dock {
+    width: 100%;
+    gap: 7px !important;
+  }
+
+  [data-style="minimal"] .mf-dock-divider {
+    display: none !important;
+  }
+
+  [data-style="minimal"] .mf-btn-primary.mf-dock-cta {
+    width: auto !important;
+    padding: 7px 14px !important;
+    font-size: 12px !important;
+  }
+
+  [data-style="minimal"] .mf-dock-pill {
+    font-size: 12px !important;
+    padding: 6px 11px 6px 7px !important;
+  }
+
+  [data-style="minimal"] .mf-bottom-right {
+    width: 100%;
+    justify-content: flex-end;
   }
 
   /* 8. Modals (Say Hi & Case Study) */
@@ -2627,11 +3200,11 @@ html[data-style="minimal"],
   }
 
   [data-style="minimal"] .cover-lockup-grid {
-    font-size: clamp(38px, 12.8vw, 54px) !important;
+    font-size: clamp(48px, 15.8vw, 68px) !important;
   }
 
   [data-style="minimal"] .cover-figma-cursor {
-    top: -28px !important;
+    top: -34px !important;
     right: -2px !important;
   }
 
