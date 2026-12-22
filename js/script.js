@@ -1014,7 +1014,25 @@ function initCoverPoster() {
   // Interactive Neo-Brutalist UI Switch inside "O" (Wireframe Blueprint Star -> Ignited Neon Star)
   const oSwitch = document.getElementById("cover-o-switch");
   if (oSwitch) {
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let introTimer = null;
+
+    if (reduced) {
+      oSwitch.classList.remove("is-on");
+      oSwitch.setAttribute("aria-pressed", "false");
+    } else if (oSwitch.classList.contains("is-on")) {
+      // Smoothly glide from initial right (ON) to default OFF using genuine CSS transition
+      introTimer = setTimeout(() => {
+        oSwitch.classList.remove("is-on");
+        oSwitch.setAttribute("aria-pressed", "false");
+      }, 680);
+    }
+
     oSwitch.addEventListener("click", (e) => {
+      if (introTimer) {
+        clearTimeout(introTimer);
+        introTimer = null;
+      }
       const nextOn = oSwitch.classList.toggle("is-on");
       oSwitch.setAttribute("aria-pressed", String(nextOn));
       if (typeof fireConfetti === "function") {

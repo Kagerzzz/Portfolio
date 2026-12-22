@@ -728,10 +728,8 @@ html[data-style="minimal"],
   background-image: none !important;
   border: 2.5px solid var(--text-main);
   box-shadow: none !important;
-  animation:
-    minSwitchEnter 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.16s backwards,
-    minTrackSlideLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.78s backwards;
-  transition: background-color 0.24s ease, border-color 0.24s ease, transform 0.2s ease !important;
+  animation: minSwitchEnter 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.165s backwards !important;
+  transition: background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease !important;
 }
 
 [data-style="minimal"] .cover-o-lens.cover-o-switch:hover {
@@ -744,22 +742,13 @@ html[data-style="minimal"],
   background-color: var(--tech-blue);
   border-color: var(--tech-blue);
   box-shadow: none !important;
-  animation: none;
 }
 
 [data-style="minimal"] .cover-o-lens.cover-o-switch .cover-switch-knob {
   background-color: var(--text-main);
   border: none !important;
   box-shadow: none !important;
-  transition: transform 0.28s cubic-bezier(0.34, 1.45, 0.64, 1), background-color 0.22s ease !important;
-}
-
-[data-style="minimal"] .cover-o-lens.cover-o-switch:not(.is-on) .cover-switch-knob {
-  animation: minKnobSlideLeft 0.7s cubic-bezier(0.34, 1.38, 0.64, 1) 0.78s backwards;
-}
-
-[data-style="minimal"] .cover-o-lens.cover-o-switch:not(.is-on) .cover-switch-star-off {
-  animation: minStarSpinLeft 0.7s cubic-bezier(0.34, 1.38, 0.64, 1) 0.78s backwards;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease !important;
 }
 
 [data-style="minimal"] .cover-o-lens.cover-o-switch:hover .cover-switch-knob {
@@ -769,7 +758,6 @@ html[data-style="minimal"],
 [data-style="minimal"] .cover-o-lens.cover-o-switch[aria-pressed="true"] .cover-switch-knob,
 [data-style="minimal"] .cover-o-lens.cover-o-switch.is-on .cover-switch-knob {
   background-color: #FFFFFF;
-  animation: none;
 }
 
 [data-style="minimal"] .cover-switch-star-off path {
@@ -792,42 +780,11 @@ html[data-style="minimal"],
 @keyframes minSwitchEnter {
   0% {
     opacity: 0;
-    transform: translateY(0.38em) scale(0.72);
+    transform: translateY(0.36em) scale(0.84);
   }
   100% {
     opacity: 1;
     transform: translateY(0.02em) scale(1);
-  }
-}
-
-@keyframes minKnobSlideLeft {
-  0%, 15% {
-    transform: translate(0.56em, -50%);
-    background-color: #FFFFFF;
-  }
-  100% {
-    transform: translate(0, -50%);
-    background-color: var(--text-main);
-  }
-}
-
-@keyframes minTrackSlideLeft {
-  0%, 15% {
-    background-color: var(--tech-blue);
-    border-color: var(--tech-blue);
-  }
-  100% {
-    background-color: var(--bg-surface);
-    border-color: var(--text-main);
-  }
-}
-
-@keyframes minStarSpinLeft {
-  0%, 15% {
-    transform: rotate(180deg);
-  }
-  100% {
-    transform: rotate(0deg);
   }
 }
 
