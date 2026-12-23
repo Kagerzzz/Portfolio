@@ -1834,48 +1834,70 @@ function initMinimalProjectStack() {
   const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (prefersReduced) return;
 
-  // Per-card spring-lerped state for buttery-smooth mouse-wheel & trackpad physics
-  // Keep card surface 100% opaque so stacked cards underneath never bleed/ghost through!
+  // Per-card spring-lerped state for uniform 3D perspective staircase stacking
+  // Keep card surface 100% opaque & top-anchored (y = 0) so every peeking strip has an exact 14px height
+  // and strictly decreasing width (Card 01 < Card 02 < Card 03 < ... < active card)
+  const STICKY_BASE = 92;
+  const STICKY_STEP = 14;
+  const SCALE_STEP = 0.028;
+  const SLIDE_TRAVEL = 420;
+
   const state = cards.map(() => ({
     scale: 1,
-    y: 0,
-    targetScale: 1,
-    targetY: 0
+    targetScale: 1
   }));
 
   let rafId = null;
+
+  // Synchronize sticky margin-box bottoms so the moment the last card reaches its
+  // staircase slot (top = 92 + 5*14 = 162px), ALL 6 cards unstick simultaneously as
+  // one rigid locked pyramid — preventing the last card from ever sliding up over Cards 01–05!
+  function syncStackEndLock() {
+    const isMobile = window.innerWidth <= 820;
+    if (isMobile) {
+      cards.forEach((card) => {
+        card.style.marginBottom = "";
+      });
+      return;
+    }
+
+    const lastIdx = cards.length - 1;
+    const lastStickyBottom = STICKY_BASE + lastIdx * STICKY_STEP + cards[lastIdx].offsetHeight;
+
+    for (let i = 0; i < cards.length; i++) {
+      const myStickyBottom = STICKY_BASE + i * STICKY_STEP + cards[i].offsetHeight;
+      const lockMargin = Math.max(0, lastStickyBottom - myStickyBottom);
+      cards[i].style.marginBottom = `${lockMargin}px`;
+    }
+  }
 
   function computeTargets() {
     const isMobile = window.innerWidth <= 820;
     if (isMobile) {
       cards.forEach((card, i) => {
         state[i].scale = state[i].targetScale = 1;
-        state[i].y = state[i].targetY = 0;
         card.style.transform = "";
       });
       return false;
     }
 
-    const rects = cards.map((c) => c.getBoundingClientRect());
+    const tops = cards.map((c) => c.getBoundingClientRect().top);
 
     for (let i = 0; i < cards.length; i++) {
       let cumulativeDepth = 0;
-      const cardHeight = Math.max(rects[i].height, 360);
 
-      // Accumulate smooth overlap progress from every subsequent card sliding over card i
+      // Accumulate uniform overlap progress from every subsequent card j sliding over card i
       for (let j = i + 1; j < cards.length; j++) {
-        const stickyTopJ = 92 + j * 16;
-        const dist = rects[j].top - stickyTopJ;
-        const travel = cardHeight * 0.92;
-        const p = Math.max(0, Math.min(1, 1 - dist / travel));
-        // Ease-out cubic curve for natural physical deceleration
-        const eased = 1 - Math.pow(1 - p, 2.2);
+        const stickyTopJ = STICKY_BASE + j * STICKY_STEP;
+        const dist = tops[j] - stickyTopJ;
+        const p = Math.max(0, Math.min(1, 1 - dist / SLIDE_TRAVEL));
+        // Smooth ease-out curve, identical across all underlying cards
+        const eased = 1 - Math.pow(1 - p, 2);
         cumulativeDepth += eased;
       }
 
-      const clampedDepth = Math.min(cumulativeDepth, 3.6);
-      state[i].targetScale = 1 - clampedDepth * 0.036;
-      state[i].targetY = -clampedDepth * 5;
+      // No premature clamp — supports all 6 cards so Card 01 is always strictly smaller than Card 02!
+      state[i].targetScale = Math.max(0.75, 1 - cumulativeDepth * SCALE_STEP);
     }
 
     return true;
@@ -1888,25 +1910,20 @@ function initMinimalProjectStack() {
       return;
     }
 
-    const LERP = 0.14;
+    const LERP = 0.16;
     let stillMoving = false;
 
     for (let i = 0; i < cards.length; i++) {
       const s = state[i];
       s.scale += (s.targetScale - s.scale) * LERP;
-      s.y += (s.targetY - s.y) * LERP;
 
-      if (
-        Math.abs(s.targetScale - s.scale) > 0.0004 ||
-        Math.abs(s.targetY - s.y) > 0.05
-      ) {
+      if (Math.abs(s.targetScale - s.scale) > 0.0003) {
         stillMoving = true;
       } else {
         s.scale = s.targetScale;
-        s.y = s.targetY;
       }
 
-      cards[i].style.transform = `translate3d(0, ${s.y.toFixed(2)}px, 0) scale(${s.scale.toFixed(4)})`;
+      cards[i].style.transform = `translate3d(0, 0, 0) scale(${s.scale.toFixed(4)})`;
     }
 
     if (stillMoving) {
@@ -1923,7 +1940,15 @@ function initMinimalProjectStack() {
   }
 
   window.addEventListener("scroll", triggerAnim, { passive: true });
-  window.addEventListener("resize", triggerAnim, { passive: true });
+  window.addEventListener("resize", () => {
+    syncStackEndLock();
+    triggerAnim();
+  }, { passive: true });
+
+  syncStackEndLock();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(syncStackEndLock);
+  }
   triggerAnim();
 }
 
