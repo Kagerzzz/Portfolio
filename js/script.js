@@ -1699,7 +1699,7 @@ function renderProjects() {
           <div class="msc-body">
             <div class="msc-info">
               <div class="msc-meta-row">
-                <span class="msc-cat-pill">${meta.typeLabel}</span>
+                <span class="msc-cat-pill">${meta.badge || p.category || "CASE STUDY"}</span>
                 <span class="msc-year">${p.year || "2025"}</span>
               </div>
               <h3 class="msc-title" onclick="openProjectModal('${p.id}', event)">${p.title}</h3>
@@ -1835,13 +1835,12 @@ function initMinimalProjectStack() {
   if (prefersReduced) return;
 
   // Per-card spring-lerped state for buttery-smooth mouse-wheel & trackpad physics
+  // Keep card surface 100% opaque so stacked cards underneath never bleed/ghost through!
   const state = cards.map(() => ({
     scale: 1,
     y: 0,
-    opacity: 1,
     targetScale: 1,
-    targetY: 0,
-    targetOpacity: 1
+    targetY: 0
   }));
 
   let rafId = null;
@@ -1852,9 +1851,7 @@ function initMinimalProjectStack() {
       cards.forEach((card, i) => {
         state[i].scale = state[i].targetScale = 1;
         state[i].y = state[i].targetY = 0;
-        state[i].opacity = state[i].targetOpacity = 1;
         card.style.transform = "";
-        card.style.opacity = "";
       });
       return false;
     }
@@ -1879,7 +1876,6 @@ function initMinimalProjectStack() {
       const clampedDepth = Math.min(cumulativeDepth, 3.6);
       state[i].targetScale = 1 - clampedDepth * 0.036;
       state[i].targetY = -clampedDepth * 5;
-      state[i].targetOpacity = Math.max(0.55, 1 - clampedDepth * 0.14);
     }
 
     return true;
@@ -1899,22 +1895,18 @@ function initMinimalProjectStack() {
       const s = state[i];
       s.scale += (s.targetScale - s.scale) * LERP;
       s.y += (s.targetY - s.y) * LERP;
-      s.opacity += (s.targetOpacity - s.opacity) * LERP;
 
       if (
         Math.abs(s.targetScale - s.scale) > 0.0004 ||
-        Math.abs(s.targetY - s.y) > 0.05 ||
-        Math.abs(s.targetOpacity - s.opacity) > 0.002
+        Math.abs(s.targetY - s.y) > 0.05
       ) {
         stillMoving = true;
       } else {
         s.scale = s.targetScale;
         s.y = s.targetY;
-        s.opacity = s.targetOpacity;
       }
 
       cards[i].style.transform = `translate3d(0, ${s.y.toFixed(2)}px, 0) scale(${s.scale.toFixed(4)})`;
-      cards[i].style.opacity = s.opacity.toFixed(3);
     }
 
     if (stillMoving) {
