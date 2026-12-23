@@ -8054,13 +8054,6 @@ body.in-all-projects-mode .header {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cover-arrow-path,
-  .cover-arrow path:not(.cover-arrow-path) {
-    animation: none !important;
-  }
-}
-
 /* Sleek Figma Auto-Layout Workflow Pipeline (Center Top) */
 .cover-flow-frame {
   position: relative;

@@ -1014,13 +1014,9 @@ function initCoverPoster() {
   // Interactive Neo-Brutalist UI Switch inside "O" (Wireframe Blueprint Star -> Ignited Neon Star)
   const oSwitch = document.getElementById("cover-o-switch");
   if (oSwitch) {
-    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let introTimer = null;
 
-    if (reduced) {
-      oSwitch.classList.remove("is-on");
-      oSwitch.setAttribute("aria-pressed", "false");
-    } else if (oSwitch.classList.contains("is-on")) {
+    if (oSwitch.classList.contains("is-on")) {
       // Smoothly glide from initial right (ON) to default OFF using genuine CSS transition
       introTimer = setTimeout(() => {
         oSwitch.classList.remove("is-on");
@@ -1830,9 +1826,6 @@ function renderProjects() {
 function initMinimalProjectStack() {
   const cards = Array.from(document.querySelectorAll(".min-stack-card"));
   if (!cards.length) return;
-
-  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (prefersReduced) return;
 
   // Per-card spring-lerped state for uniform 3D perspective staircase stacking
   // Keep card surface 100% opaque & top-anchored (y = 0) so every peeking strip has an exact 14px height
@@ -3076,7 +3069,6 @@ function animateConfetti() {
 function initMinimalScrollReveal() {
   if (document.documentElement.dataset.style !== "minimal") return;
   if (!("IntersectionObserver" in window)) return;
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const groups = [
     // Marquee divider
@@ -3164,10 +3156,8 @@ function initMinimalScrollReveal() {
    ========================================================================== */
 function initMinimalCursorEffect() {
   if (document.documentElement.dataset.style !== "minimal") return;
-  const isTouch = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0) ||
-    (window.matchMedia && window.matchMedia("(hover: none), (pointer: coarse)").matches);
-  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (isTouch || reduced) return;
+  const isCoarseOnly = window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+  if (isCoarseOnly) return;
 
   const glow = document.createElement("div");
   glow.className = "min-cursor-glow";
@@ -3271,14 +3261,6 @@ function initFooterSignature() {
   path.style.setProperty("--sig-len", String(length));
   path.style.strokeDasharray = `${length}`;
   path.style.strokeDashoffset = `${length}`;
-
-  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced) {
-    if (canvas) canvas.classList.add("is-active");
-    path.style.strokeDashoffset = "0";
-    path.style.opacity = "1";
-    return;
-  }
 
   function startSignatureLoop() {
     if (canvas) canvas.classList.add("is-active");

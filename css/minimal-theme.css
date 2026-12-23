@@ -270,7 +270,7 @@ html[data-style="minimal"],
   }
 }
 
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+@media (hover: none) and (pointer: coarse) {
   [data-style="minimal"] .min-cursor-glow,
   [data-style="minimal"] .min-cursor-ring,
   [data-style="minimal"] .min-cursor-ripple {
@@ -920,20 +920,6 @@ html[data-style="minimal"],
   [data-style="minimal"] .tech-art-wireframe,
   [data-style="minimal"] .tech-art-tokens {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-style="minimal"] .tech-art-wireframe,
-  [data-style="minimal"] .tech-art-bezier,
-  [data-style="minimal"] .tb-curve,
-  [data-style="minimal"] .tw-progress-fill,
-  [data-style="minimal"] .tech-art-tokens,
-  [data-style="minimal"] .tt-bar,
-  [data-style="minimal"] .tr-ring,
-  [data-style="minimal"] .cover-figma-cursor,
-  [data-style="minimal"] .cover-o-switch {
-    animation: none !important;
   }
 }
 
@@ -2245,27 +2231,6 @@ html[data-style="minimal"],
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-style="minimal"] .mf-signature-canvas {
-    opacity: 1;
-    transform: none;
-  }
-  [data-style="minimal"] .mf-signature-spark {
-    display: none;
-  }
-  [data-style="minimal"] .mf-signature-caption-group {
-    opacity: 1;
-    transform: none;
-    animation: none !important;
-  }
-  [data-style="minimal"] .mf-signature-path {
-    opacity: 1;
-    stroke-dasharray: none !important;
-    stroke-dashoffset: 0 !important;
-    animation: none !important;
-  }
-}
-
 /* Bottom Bar: Compact Glass Connect Dock + Top Button */
 [data-style="minimal"] .mf-bottom-bar {
   display: flex;
@@ -2626,17 +2591,6 @@ html[data-style="minimal"],
 [data-style="minimal"] .min-reveal.is-revealed {
   opacity: 1 !important;
   transform: translate3d(0, 0, 0) scale(1) !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-style="minimal"] .min-reveal,
-  [data-style="minimal"] .min-reveal.min-reveal-left,
-  [data-style="minimal"] .min-reveal.min-reveal-right,
-  [data-style="minimal"] .min-reveal.min-reveal-scale {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
 }
 
 /* ==========================================================================
