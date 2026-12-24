@@ -320,22 +320,42 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      padding: 6.5px 10.5px;
+      gap: 8px;
+      padding: 6.5px 10px;
       border-radius: 8px;
-      background: var(--ink);
-      color: #FFFFFF;
+      background: var(--butter-card);
+      border: 1px solid var(--butter-border);
+      color: var(--ink-body);
       text-decoration: none;
-      font-size: 10.6px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
       margin-top: 1px;
+    }
+
+    .portfolio-cta-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+      min-width: 0;
+    }
+
+    .portfolio-cta-label {
+      font-size: 9.2px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      line-height: 1.2;
+      letter-spacing: 0.01em;
     }
 
     .portfolio-cta-sub {
       font-family: var(--font-mono);
-      font-size: 10.2px;
-      font-weight: 600;
+      font-size: 10.6px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .portfolio-cta .ui-icon {
+      color: var(--rose);
     }
 
     /* ----------------------------------------------------------------------
@@ -795,8 +815,11 @@
             </div>
           </div>
           <a href="https://hieuthan.cv" target="_blank" rel="noopener noreferrer" class="portfolio-cta">
-            <span class="portfolio-cta-sub">hieuthan.cv</span>
-            <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            <span class="portfolio-cta-text">
+              <span class="portfolio-cta-label">View my portfolio</span>
+              <span class="portfolio-cta-sub">https://hieuthan.cv</span>
+            </span>
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
         </section>
 
@@ -951,8 +974,9 @@
               <span class="exp-level">Junior</span>
             </div>
             <ul class="exp-bullets">
-              <li><strong>Thiết kế sản phẩm:</strong> Trao đổi trực tiếp với khách hàng, lên ý tưởng, phân tích yêu cầu, xây dựng wireframe và thiết kế UI/UX cho website &amp; mobile app.</li>
-              <li><strong>Tối ưu trải nghiệm:</strong> Khảo nghiệm, chọn lọc phương án và tinh chỉnh giao diện giúp người dùng thao tác thuận tiện hơn.</li>
+              <li><strong>Requirement Analysis:</strong> Trao đổi trực tiếp với khách hàng, tiếp nhận và phân tích yêu cầu, chuyển hóa nhu cầu thành giải pháp thiết kế.</li>
+              <li><strong>UI/UX Design:</strong> Xây dựng Wireframe, thiết kế giao diện Web/Mobile và hoàn thiện prototype theo yêu cầu sản phẩm.</li>
+              <li><strong>UX Optimization:</strong> Đánh giá, thử nghiệm và tinh chỉnh giao diện nhằm cải thiện luồng thao tác và trải nghiệm người dùng.</li>
             </ul>
           </article>
 
@@ -970,8 +994,8 @@
               <span class="exp-level">Fresher</span>
             </div>
             <ul class="exp-bullets">
-              <li><strong>UI/UX E-Commerce:</strong> Lên ý tưởng và thiết kế giao diện web, mobile app và landing page bán hàng theo yêu cầu khách hàng.</li>
-              <li><strong>Hỗ trợ Marketing:</strong> Phối hợp cùng đội ngũ truyền thông thiết kế các ấn phẩm số phục vụ chiến dịch quảng bá sản phẩm.</li>
+              <li><strong>E-Commerce Design:</strong> Lên ý tưởng và thiết kế giao diện Website, Mobile App và Landing Page, đáp ứng yêu cầu kinh doanh và mục tiêu chuyển đổi.</li>
+              <li><strong>Visual Design:</strong> Thiết kế ấn phẩm truyền thông và tài nguyên đồ họa, phối hợp cùng đội ngũ Marketing trong các chiến dịch quảng bá sản phẩm.</li>
             </ul>
           </article>
 
