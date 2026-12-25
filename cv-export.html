@@ -151,21 +151,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 9px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .bento-title {
       font-family: var(--font-display);
-      font-size: 12px;
+      font-size: 12.6px;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.055em;
       text-transform: uppercase;
       color: var(--ink);
     }
 
     .bento-badge {
       font-family: var(--font-mono);
-      font-size: 9.8px;
+      font-size: 10px;
       font-weight: 600;
       color: var(--ink-muted);
       background: var(--pill-bg);
@@ -178,11 +180,11 @@
        ROW 1: FULL-WIDTH HERO IDENTITY BENTO CARD
        ---------------------------------------------------------------------- */
     .bento-hero {
-      padding: 13px 16px;
+      padding: 14px 17px;
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: 16px;
+      gap: 17px;
     }
 
     .hero-avatar {
@@ -221,13 +223,13 @@
     .hero-name-line {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .hero-name {
       font-family: var(--font-display);
-      font-size: 27px;
+      font-size: 30px;
       font-weight: 800;
       letter-spacing: -0.035em;
       line-height: 1.05;
@@ -238,10 +240,10 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 9px;
+      padding: 3px 9.5px;
       border-radius: 999px;
       background: var(--pill-bg);
-      font-size: 10.4px;
+      font-size: 10.8px;
       font-weight: 700;
       color: var(--ink-body);
     }
@@ -255,7 +257,7 @@
 
     .hero-role {
       font-family: var(--font-display);
-      font-size: 13.6px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--rose);
       letter-spacing: -0.01em;
@@ -269,10 +271,10 @@
     }
 
     .hero-summary {
-      padding-top: 8px;
+      padding-top: 8.5px;
       border-top: 1px solid var(--border-soft);
-      font-size: 11.6px;
-      line-height: 1.48;
+      font-size: 12.2px;
+      line-height: 1.52;
       color: var(--ink-body);
     }
 
@@ -285,29 +287,29 @@
     .bento-contact {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .contact-list {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6.5px;
     }
 
     .contact-row {
       display: flex;
       align-items: center;
-      gap: 7.5px;
-      font-size: 11.1px;
+      gap: 8px;
+      font-size: 11.8px;
       font-weight: 500;
       color: var(--ink-body);
       text-decoration: none;
-      line-height: 1.32;
+      line-height: 1.34;
     }
 
     .contact-row .ui-icon {
-      width: 12.5px;
-      height: 12.5px;
+      width: 13.5px;
+      height: 13.5px;
       color: var(--ink-muted);
     }
 
@@ -316,8 +318,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 6.5px 10px;
-      border-radius: 8px;
+      padding: 7.5px 10.5px;
+      border-radius: 9px;
       background: var(--butter-card);
       border: 1px solid var(--butter-border);
       color: var(--ink-body);
@@ -333,7 +335,7 @@
     }
 
     .portfolio-cta-label {
-      font-size: 9.2px;
+      font-size: 9.6px;
       font-weight: 600;
       color: var(--ink-muted);
       line-height: 1.2;
@@ -342,7 +344,7 @@
 
     .portfolio-cta-sub {
       font-family: var(--font-mono);
-      font-size: 10.6px;
+      font-size: 11.2px;
       font-weight: 700;
       color: var(--ink);
       line-height: 1.25;
@@ -359,7 +361,7 @@
     .bento-main-row {
       flex: 1;
       display: grid;
-      grid-template-columns: 68mm 1fr;
+      grid-template-columns: 67mm 1fr;
       gap: 4mm;
       align-items: stretch;
       min-height: 0;
@@ -367,17 +369,16 @@
 
     /* Right Experience Bento Card */
     .bento-exp {
-      padding: 15px 17px;
+      padding: 15px 18px;
       display: flex;
       flex-direction: column;
     }
 
     .exp-list {
-      flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
-      gap: 13px;
+      gap: 15px;
     }
 
     /* Current Role Nested Highlight Bento */
@@ -385,7 +386,7 @@
       background: var(--card-sub);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 11px 13px;
+      padding: 12px 14px;
       display: flex;
       flex-direction: column;
       gap: 4.5px;
@@ -393,11 +394,11 @@
 
     /* Past Roles Cleanly Separated */
     .exp-item.is-past {
-      padding: 0 2px 12px;
+      padding: 0 2px 14px;
       border-bottom: 1px solid var(--border-soft);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 4.5px;
     }
 
     .exp-item.is-past:last-child {
@@ -407,23 +408,23 @@
 
     .exp-line-1 {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
       gap: 8px;
     }
 
     .exp-role {
       font-family: var(--font-display);
-      font-size: 14.8px;
+      font-size: 16px;
       font-weight: 800;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       color: var(--ink);
       line-height: 1.2;
     }
 
     .exp-date {
       font-family: var(--font-mono);
-      font-size: 10.2px;
+      font-size: 10.6px;
       font-weight: 600;
       color: var(--ink-muted);
       white-space: nowrap;
@@ -443,9 +444,9 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 5.5px;
-      font-size: 11.4px;
-      line-height: 1.3;
+      gap: 6px;
+      font-size: 12.2px;
+      line-height: 1.32;
     }
 
     .exp-company {
@@ -459,13 +460,13 @@
     }
 
     .exp-domain {
-      font-weight: 600;
+      font-weight: 700;
       color: var(--rose);
     }
 
     .exp-level {
       font-family: var(--font-mono);
-      font-size: 9.6px;
+      font-size: 10px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -476,15 +477,15 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 4.5px;
-      margin-top: 2px;
+      gap: 5.5px;
+      margin-top: 2.5px;
     }
 
     .exp-bullets li {
       position: relative;
-      padding-left: 12px;
-      font-size: 12px;
-      line-height: 1.48;
+      padding-left: 13px;
+      font-size: 12.5px;
+      line-height: 1.52;
       color: var(--ink-body);
     }
 
@@ -492,7 +493,7 @@
       content: '';
       position: absolute;
       left: 0;
-      top: 7px;
+      top: 7.5px;
       width: 4.5px;
       height: 4.5px;
       border-radius: 50%;
@@ -508,7 +509,7 @@
       font-weight: 700;
     }
 
-    /* Side Column: Stacked Bento Cards (Left — 5 balanced cards) */
+    /* Side Column: Stacked Bento Cards (Left — 4 natural cards) */
     .bento-side-col {
       display: flex;
       flex-direction: column;
@@ -517,31 +518,32 @@
     }
 
     .bento-side-card {
-      padding: 11.5px 13px;
+      padding: 13.5px 14.5px;
     }
 
     .bento-side-card .bento-title-row {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    /* R1: 5 Official App Logos */
+    /* Tools: 5 Official App Logos */
     .tool-dock-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 4px;
+      padding: 2px 0;
     }
 
     .tool-dock-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
 
     .tool-logo-tile {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8.5px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -563,33 +565,46 @@
       border: none;
     }
 
+    .tool-logo-tile.is-fullbleed svg {
+      width: 34px;
+      height: 34px;
+    }
+
     .tool-logo-tile svg {
       display: block;
     }
 
     .tool-logo-label {
-      font-size: 8.8px;
+      font-size: 9.5px;
       font-weight: 600;
       color: var(--ink-muted);
       line-height: 1;
       white-space: nowrap;
     }
 
+    /* Core Skills Card */
+    .bento-skills {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
     /* Borderless Soft Bento Skill Pills */
     .skill-pill-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
+      gap: 6.5px;
+      align-content: flex-start;
     }
 
     .skill-pill {
-      padding: 4px 8.5px;
-      border-radius: 7px;
+      padding: 5.5px 10px;
+      border-radius: 8px;
       background: var(--pill-bg);
-      font-size: 10.6px;
+      font-size: 11.4px;
       font-weight: 600;
       color: var(--ink);
-      line-height: 1.22;
+      line-height: 1.24;
     }
 
     .skill-pill.is-accent {
@@ -601,14 +616,14 @@
     .edu-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .edu-item {
       display: flex;
       flex-direction: column;
-      gap: 1.5px;
-      padding-bottom: 8px;
+      gap: 2.5px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border-soft);
     }
 
@@ -626,7 +641,7 @@
 
     .edu-school {
       font-family: var(--font-display);
-      font-size: 11.8px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--ink);
       line-height: 1.25;
@@ -634,16 +649,16 @@
 
     .edu-year {
       font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-size: 10.4px;
       font-weight: 600;
       color: var(--rose);
       white-space: nowrap;
     }
 
     .edu-major {
-      font-size: 10.8px;
+      font-size: 11.8px;
       color: var(--ink-muted);
-      line-height: 1.32;
+      line-height: 1.35;
     }
 
     /* Warm Highlight Bento Card for Strengths (fills exact remaining column height!) */
@@ -784,8 +799,8 @@
     <!-- ROW 2: STACKED BENTO CARDS (LEFT) + EXPERIENCE BENTO (RIGHT) -->
     <div class="bento-main-row">
 
-      <!-- Left Column: 5 Crisp Stacked Bento Cards -->
-      <aside class="bento-side-col" aria-label="Liên hệ, học vấn, công cụ, kỹ năng và điểm mạnh">
+      <!-- Left Column: 4 Crisp Stacked Bento Cards -->
+      <aside class="bento-side-col" aria-label="Liên hệ, học vấn, công cụ và kỹ năng">
 
         <!-- L0: Contact + Portfolio CTA -->
         <section class="bento bento-side-card bento-contact" aria-label="Thông tin liên hệ">
@@ -832,7 +847,7 @@
                 <span class="edu-school">Thang Long University</span>
                 <span class="edu-year">2019–2024</span>
               </div>
-              <span class="edu-major">Khoa học Máy tính (CS)</span>
+              <span class="edu-major">Khoa học Máy tính</span>
             </div>
             <div class="edu-item">
               <div class="edu-top">
@@ -900,32 +915,21 @@
         </section>
 
         <!-- L3: Core Skills -->
-        <section class="bento bento-side-card" aria-label="Kỹ năng cốt lõi">
+        <section class="bento bento-side-card bento-skills" aria-label="Kỹ năng cốt lõi">
           <div class="bento-title-row">
             <h2 class="bento-title">Kỹ năng</h2>
           </div>
           <div class="skill-pill-grid">
             <span class="skill-pill is-accent">UI/UX Design</span>
-            <span class="skill-pill">Business Analysis</span>
-            <span class="skill-pill">Product Thinking</span>
             <span class="skill-pill is-accent">Vibe-coding</span>
-            <span class="skill-pill">Design System</span>
-            <span class="skill-pill">Prototyping</span>
+            <span class="skill-pill">Business Analysis</span>
             <span class="skill-pill">User Flow</span>
+            <span class="skill-pill">Product Thinking</span>
+            <span class="skill-pill">Prototyping</span>
+            <span class="skill-pill">Design System</span>
             <span class="skill-pill">Brand &amp; Print</span>
+            <span class="skill-pill">Front-end Development</span>
           </div>
-        </section>
-
-        <!-- L4: Strengths (Warm Highlight Bento Card) -->
-        <section class="bento bento-side-card bento-strengths" aria-label="Điểm mạnh">
-          <div class="bento-title-row">
-            <h2 class="bento-title">Điểm mạnh</h2>
-          </div>
-          <ul class="strength-list">
-            <li><strong>Tư duy tổng thể:</strong> Kết hợp nghiệp vụ (BA), trải nghiệm (UX) và nền tảng kỹ thuật CS.</li>
-            <li><strong>Handoff rõ ràng:</strong> Giao tiếp mạch lạc giữa khách hàng, sales và đội ngũ developer.</li>
-            <li><strong>Kiểm chứng nhanh:</strong> Dựng prototype tương tác bằng AI &amp; vibe-coding trước khi dev.</li>
-          </ul>
         </section>
 
       </aside>
@@ -992,8 +996,8 @@
               <span class="exp-level">Fresher</span>
             </div>
             <ul class="exp-bullets">
-              <li><strong>UI/UX Design:</strong> Lên ý tưởng và thiết kế giao diện Website, Landing Page, đáp ứng yêu cầu kinh doanh và mục tiêu chuyển đổi.</li>
-              <li><strong>Visual Design:</strong> Thiết kế banner, hình ảnh sản phẩm và các ấn phẩm đồ họa phục vụ hoạt động thương mại điện tử.</li>
+              <li>Lên ý tưởng và thiết kế giao diện Website, Landing Page, đáp ứng yêu cầu kinh doanh và mục tiêu chuyển đổi.</li>
+              <li>Thiết kế banner, hình ảnh sản phẩm và các ấn phẩm đồ họa phục vụ hoạt động thương mại điện tử.</li>
             </ul>
           </article>
 
@@ -1011,8 +1015,8 @@
               <span class="exp-level">Junior</span>
             </div>
             <ul class="exp-bullets">
-              <li><strong>Thiết kế Packaging:</strong> Lên ý tưởng và hoàn thiện thiết kế box, label, bags, card, khuôn cắt…; kiểm duyệt màu sắc và chất lượng thành phẩm in.</li>
-              <li><strong>Nhận diện thương hiệu:</strong> Thiết kế logo, bộ nhận diện (brand identity), poster và banner phục vụ hoạt động marketing.</li>
+              <li>Lên ý tưởng và hoàn thiện thiết kế box, label, bags, card, khuôn cắt…; kiểm duyệt màu sắc và chất lượng thành phẩm in.</li>
+              <li>Thiết kế logo, bộ nhận diện (brand identity), poster và banner phục vụ hoạt động marketing.</li>
             </ul>
           </article>
         </div>
