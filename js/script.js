@@ -1171,7 +1171,7 @@ const CAREER_CHAPTERS = [
     num: "04",
     company: "SandboxVN Company",
     role: "Product Designer & BA",
-    period: "03/2025 — NOW",
+    period: "03/2025 — 01/2027",
     level: "MIDDLE",
     domain: "CRM / ERP",
     theme: "sandbox",
@@ -1186,7 +1186,7 @@ const CAREER_CHAPTERS = [
   {
     num: "03",
     company: "VGS Software Company",
-    role: "UI/UX Designer",
+    role: "Product Designer",
     period: "05/2024 — 02/2025",
     level: "JUNIOR",
     domain: "CRM",

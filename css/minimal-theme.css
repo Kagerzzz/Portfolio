@@ -1363,10 +1363,7 @@ html[data-style="minimal"],
 [data-style="minimal"] .career-step.step-1 .career-node { background: #94A3B8 !important; }
 [data-style="minimal"] .career-step.step-2 .career-node { background: #38BDF8 !important; }
 [data-style="minimal"] .career-step.step-3 .career-node { background: #818CF8 !important; }
-[data-style="minimal"] .career-step.step-4 .career-node {
-  background: var(--tech-blue) !important;
-  box-shadow: 0 0 0 4px var(--tech-blue-soft) !important;
-}
+[data-style="minimal"] .career-step.step-4 .career-node { background: var(--tech-blue) !important; }
 
 [data-style="minimal"] .career-date-pill {
   background: var(--tech-slate-soft) !important;
