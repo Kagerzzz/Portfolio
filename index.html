@@ -34,7 +34,7 @@
 
   <!-- CSS Stylesheet -->
   <link rel="stylesheet" href="css/style.css?v=14">
-  <link rel="stylesheet" href="css/minimal-theme.css?v=50">
+  <link rel="stylesheet" href="css/minimal-theme.css?v=52">
 </head>
 <body>
 
@@ -700,32 +700,46 @@
     </div>
   </div>
 
-  <!-- Full-Screen Case Study Detail Canvas with Zoom Animation -->
-  <div id="case-study-fullscreen" class="case-study-fullscreen" role="dialog" aria-modal="true" aria-label="Project Case Study Detail">
-    <!-- Floating Back to Home Button -->
-    <button type="button" class="cs-floating-back-btn" onclick="closeCaseStudyFullscreen(event)" aria-label="Về trang chủ" title="Về trang chủ (Esc)">
-      <svg class="btn-arrow-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-      <span>VỀ TRANG CHỦ</span>
-    </button>
-    <div class="cs-fullscreen-scroll-wrap" id="cs-fullscreen-scroll-wrap">
-      <div class="cs-fullscreen-container">
-        <!-- Close floating button for accessibility -->
-        <button type="button" class="cs-fullscreen-close-btn" onclick="closeCaseStudyFullscreen(event)" aria-label="Quay lại trang chủ" title="Quay lại trang chủ (Esc)">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
+  <!-- Project Case Study Detail Popup Modal -->
+  <div id="project-detail-popup" class="pd-overlay" onclick="handleProjectPopupOverlayClick(event)" role="dialog" aria-modal="true" aria-labelledby="pd-modal-title" aria-hidden="true">
+    <div class="pd-dialog" onclick="event.stopPropagation()">
+      <!-- Sticky Top Bar -->
+      <div class="pd-header">
+        <div class="pd-header-left" id="pd-header-meta">
+          <!-- Injected by js/script.js -->
+        </div>
+        <div class="pd-header-actions">
+          <div id="pd-header-cta"></div>
+          <button type="button" class="pd-close-btn" onclick="closeCaseStudyFullscreen(event)" aria-label="Đóng popup (Esc)" title="Đóng (Esc)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
 
-        <!-- Case Study Content Injected by JS -->
-        <div id="cs-fullscreen-content" class="case-study-doc-content">
+      <!-- Scrollable Popup Content -->
+      <div class="pd-scroll-body" id="pd-scroll-body">
+        <div id="pd-modal-content" class="pd-content">
           <!-- Rendered dynamically by js/script.js -->
         </div>
+      </div>
 
-        <!-- Bottom Return Home Action -->
-        <div class="cs-fullscreen-footer">
-          <button type="button" class="cs-bottom-back-btn" onclick="closeCaseStudyFullscreen(event)">
-            <svg class="btn-arrow-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-            <span>QUAY LẠI TRANG CHỦ</span>
+      <!-- Sticky Footer Navigation -->
+      <div class="pd-footer">
+        <div class="pd-footer-nav">
+          <button type="button" class="pd-nav-btn" id="pd-prev-btn" onclick="navigateProjectPopup(-1, event)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Dự án trước</span>
           </button>
-          <div class="cs-bottom-hint">Mẹo: Bạn cũng có thể bấm nút [VỀ TRANG CHỦ] ở góc trên hoặc phím [Esc]</div>
+          <button type="button" class="pd-nav-btn" id="pd-next-btn" onclick="navigateProjectPopup(1, event)">
+            <span>Dự án tiếp theo</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="pd-footer-right">
+          <span class="pd-esc-hint"><kbd class="pd-kbd">Esc</kbd> để đóng</span>
+          <button type="button" class="pd-discuss-btn" onclick="closeCaseStudyFullscreen(event); openContactModal(event);">
+            <span>Thảo luận dự án ✦</span>
+          </button>
         </div>
       </div>
     </div>
@@ -788,6 +802,6 @@
 
   <!-- Scripts (100% static, deferred for instant paint) -->
   <script src="js/icons.js" defer></script>
-  <script src="js/script.js?v=21" defer></script>
+  <script src="js/script.js?v=23" defer></script>
 </body>
 </html>

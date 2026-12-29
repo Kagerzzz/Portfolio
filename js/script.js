@@ -2675,90 +2675,220 @@ function handleRectCardClick(id, event) {
 }
 
 /* ==========================================================================
-   Full-Screen Case Study Detail Canvas & Zoom Animation Engine
+   Project Case Study Detail Popup Modal (Sample Template UI)
    ========================================================================== */
-function openCaseStudyFullscreen(id, event) {
-  const p = activeProjects.find(item => item.id === id) || PROJECTS_DATA.find(item => item.id === id);
-  if (!p) return;
+function getProjectStatusMeta(id) {
+  const statusThemes = {
+    tasksync: { text: "LIVE SHIPPED", bg: "var(--tech-cyan-soft, #E6F7F5)", ink: "var(--tech-cyan-ink, #0F766E)" },
+    explora: { text: "BIOTECH ROI", bg: "var(--tech-blue-soft, #EEF0FD)", ink: "var(--tech-blue-ink, #434EB3)" },
+    miraai: { text: "AI WEARABLE", bg: "var(--tech-indigo-soft, #F1EFFE)", ink: "var(--tech-indigo-ink, #5B4EE0)" },
+    manage: { text: "FIELD COMMISSIONING", bg: "var(--tech-mint-soft, #E7F9F1)", ink: "var(--tech-mint-ink, #047857)" },
+    "ai-insurance-claims": { text: "B2B PROTOTYPE", bg: "var(--tech-rose-soft, #FFF0F3)", ink: "var(--tech-rose-ink, #BE123C)" },
+    "ai-consumer-research": { text: "AI SPECIMEN", bg: "var(--tech-indigo-soft, #F1EFFE)", ink: "var(--tech-indigo-ink, #5B4EE0)" }
+  };
+  return statusThemes[id] || { text: "CASE STUDY", bg: "var(--tech-blue-soft, #EEF0FD)", ink: "var(--tech-blue-ink, #434EB3)" };
+}
 
-  const fullscreen = document.getElementById("case-study-fullscreen");
-  const content = document.getElementById("cs-fullscreen-content");
-  const scrollWrap = document.getElementById("cs-fullscreen-scroll-wrap");
-  if (!fullscreen || !content) return;
+function buildProjectPopupContent(p, idx) {
+  const imgSrc = p.image_url || p.image || "assets/tasksync/tasksync-cover.webp";
+  const tags = (p.tags && p.tags.length) ? p.tags : ["Product Design", "UI/UX", "Business Analysis"];
+  const metrics = (p.metrics && p.metrics.length) ? p.metrics.slice(0, 3) : [
+    { val: "+42%", label: "Tăng tốc độ hoàn thành tác vụ chính" },
+    { val: "2.5×", label: "Rút ngắn thời gian dựng & duyệt luồng" },
+    { val: "98%", label: "Độ đồng nhất UI theo Design System" }
+  ];
 
-  activeFullscreenProjectId = id;
+  const galleryItems = (p.gallery && p.gallery.length >= 2) ? p.gallery.slice(0, 2) : [
+    { src: imgSrc, tag: "FLOW 01 · OVERVIEW", label: "Màn hình tổng quan & Điều hướng chính", desc: "Sample layout thể hiện cấu trúc thông tin, hệ thống thẻ và phân cấp hành động chính cho người dùng." },
+    { src: imgSrc, tag: "FLOW 02 · CORE WORKFLOW", label: "Luồng thao tác nghiệp vụ cốt lõi", desc: "Sample layout minh họa quy trình xử lý tác vụ theo từng bước giúp giảm ma sát và hạn chế sai sót." }
+  ];
 
-  // Set back button label based on where user entered
-  const backBtnSpan = fullscreen.querySelector(".cs-floating-back-btn span");
-  if (backBtnSpan) {
-    if (document.body.classList.contains("in-all-projects-mode")) {
-      backBtnSpan.textContent = "TẤT CẢ DỰ ÁN";
-    } else {
-      backBtnSpan.textContent = "VỀ TRANG CHỦ";
-    }
-  }
+  return `
+    <div class="pd-hero">
+      <div class="pd-tags-row">
+        <span class="pd-sample-pill">✦ SAMPLE CASE STUDY UI</span>
+        ${tags.map(t => `<span class="pd-tag-chip">${t}</span>`).join("")}
+      </div>
+      <h2 class="pd-title" id="pd-modal-title">${p.title}</h2>
+      <p class="pd-summary">${p.summary || p.overview || "Bản mẫu giao diện chi tiết dự án — nội dung sẽ được cập nhật đầy đủ theo case study thực tế."}</p>
+    </div>
 
-  // Populate content
-  const docHtml = (p.content && p.content.trim()) ? p.content : getStarterDocContent(p);
-  const protoBanner = (p.id === "tasksync" || (p.title && p.title.toLowerCase().includes("tasksync"))) ? `
-    <div class="cs-proto-banner" style="margin-bottom:28px; padding:18px 22px; background:linear-gradient(135deg, #1E293B 0%, #0F172A 100%); border:2px solid #3E79F7; border-radius:18px; display:flex; align-items:center; justify-content:space-between; gap:16px; box-shadow:0 12px 30px rgba(62,121,247,0.25);">
-      <div style="display:flex; align-items:center; gap:14px;">
-        <div style="width:44px; height:44px; border-radius:12px; background:#3E79F7; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0;">📱</div>
-        <div>
-          <div style="font-size:16px; font-weight:700; color:#FFFFFF; margin-bottom:3px;">Interactive Mobile Prototype (20 Màn hình)</div>
-          <div style="font-size:13px; color:#94A3B8;">Trải nghiệm bấm thử như app thật trên khung iPhone 16 Pro với đầy đủ luồng nghiệp vụ</div>
+    <div class="pd-hero-media">
+      <img src="${imgSrc}" alt="${p.title}">
+    </div>
+
+    <div class="pd-meta-grid">
+      <div class="pd-meta-card">
+        <span class="pd-meta-label">Vai trò</span>
+        <span class="pd-meta-val">${p.role || "Product Designer & BA"}</span>
+      </div>
+      <div class="pd-meta-card">
+        <span class="pd-meta-label">Thời gian</span>
+        <span class="pd-meta-val">${p.year || "2025"} · Sample</span>
+      </div>
+      <div class="pd-meta-card">
+        <span class="pd-meta-label">Khách hàng / Domain</span>
+        <span class="pd-meta-val">${p.client || "Enterprise Product"}</span>
+      </div>
+      <div class="pd-meta-card">
+        <span class="pd-meta-label">Công cụ</span>
+        <span class="pd-meta-val">Figma · Claude Code</span>
+      </div>
+    </div>
+
+    <div class="pd-metrics-grid">
+      ${metrics.map(m => `
+        <div class="pd-metric-card">
+          <span class="pd-metric-val">${m.val}</span>
+          <span class="pd-metric-lbl">${m.label}</span>
+        </div>
+      `).join("")}
+    </div>
+
+    <section class="pd-sec">
+      <div class="pd-sec-head">
+        <span class="pd-sec-num">01</span>
+        <h3 class="pd-sec-title">Bài toán &amp; Định hướng giải pháp</h3>
+      </div>
+      <div class="pd-two-col">
+        <div class="pd-info-card">
+          <div class="pd-info-head">
+            <span class="pd-info-dot" aria-hidden="true"></span>
+            <span>Vấn đề hiện tại (Sample)</span>
+          </div>
+          <ul class="pd-bullet-list">
+            <li>Quy trình thao tác rời rạc giữa nhiều màn hình khiến người dùng tốn thời gian tìm kiếm và đối chiếu dữ liệu.</li>
+            <li>Yêu cầu nghiệp vụ phức tạp chưa được chuẩn hóa thành luồng trực quan cho đội ngũ vận hành mới.</li>
+            <li>Thiếu hệ thống component đồng nhất gây chậm tiến độ handoff và nghiệm thu với Developer.</li>
+          </ul>
+        </div>
+        <div class="pd-info-card is-solution">
+          <div class="pd-info-head">
+            <span class="pd-info-dot" aria-hidden="true"></span>
+            <span>Giải pháp đề xuất (Sample)</span>
+          </div>
+          <ul class="pd-bullet-list">
+            <li>Phân tích nghiệp vụ cùng stakeholder &amp; sales để rút gọn luồng xử lý xuống các bước trọng tâm.</li>
+            <li>Thiết kế lại kiến trúc thông tin, wireframe và giao diện Web/Mobile ưu tiên tốc độ quét mắt.</li>
+            <li>Dựng prototype tương tác kết hợp AI hỗ trợ kiểm chứng sớm trước khi đưa vào phát triển.</li>
+          </ul>
         </div>
       </div>
-      <a href="tasksync-prototype.html" target="_blank" class="btn" style="background:#3E79F7; color:#FFFFFF; font-weight:700; text-decoration:none; padding:10px 18px; border-radius:10px; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; border:1px solid rgba(255,255,255,0.2);">
-        <span>MỞ PROTOTYPE</span>
-        <span>↗</span>
+    </section>
+
+    <section class="pd-sec">
+      <div class="pd-sec-head">
+        <span class="pd-sec-num">02</span>
+        <h3 class="pd-sec-title">Quy trình thực hiện</h3>
+      </div>
+      <div class="pd-process-grid">
+        <div class="pd-process-step">
+          <span class="pd-step-badge">STEP 01</span>
+          <div class="pd-step-title">Khám phá &amp; BA</div>
+          <div class="pd-step-desc">Làm rõ bài toán kinh doanh, thu thập yêu cầu và xác định phạm vi tính năng cốt lõi.</div>
+        </div>
+        <div class="pd-process-step">
+          <span class="pd-step-badge">STEP 02</span>
+          <div class="pd-step-title">User Flow &amp; IA</div>
+          <div class="pd-step-desc">Cấu trúc luồng người dùng, sơ đồ màn hình và xử lý các edge-case nghiệp vụ.</div>
+        </div>
+        <div class="pd-process-step">
+          <span class="pd-step-badge">STEP 03</span>
+          <div class="pd-step-title">UI &amp; System</div>
+          <div class="pd-step-desc">Hoàn thiện giao diện High-Fidelity, Design System và tài liệu đặc tả trên Figma.</div>
+        </div>
+        <div class="pd-process-step">
+          <span class="pd-step-badge">STEP 04</span>
+          <div class="pd-step-title">Prototype &amp; QA</div>
+          <div class="pd-step-desc">Dựng prototype tương tác, đồng hành cùng dev và nghiệm thu chất lượng triển khai.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pd-sec">
+      <div class="pd-sec-head">
+        <span class="pd-sec-num">03</span>
+        <h3 class="pd-sec-title">Điểm nhấn giao diện (Sample Showcase)</h3>
+      </div>
+      <div class="pd-gallery-grid">
+        ${galleryItems.map((g, gIdx) => `
+          <div class="pd-screen-card">
+            <div class="pd-screen-visual">
+              <img src="${g.src || imgSrc}" alt="${g.label || p.title}" loading="lazy">
+              <span class="pd-screen-tag">${g.tag || `SCREEN 0${gIdx + 1}`}</span>
+            </div>
+            <div class="pd-screen-caption">
+              <div class="pd-screen-title">${g.label || `Highlight 0${gIdx + 1}`}</div>
+              <div class="pd-screen-desc">${g.desc || "Mô tả ngắn điểm nổi bật về trải nghiệm và luồng thao tác ở màn hình này."}</div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </section>
+
+    <section class="pd-sec">
+      <div class="pd-sec-head">
+        <span class="pd-sec-num">04</span>
+        <h3 class="pd-sec-title">Kết quả &amp; Đóng góp (Sample)</h3>
+      </div>
+      <div class="pd-takeaways-card">
+        <ul class="pd-bullet-list">
+          <li>Đồng bộ trải nghiệm xuyên suốt giữa mục tiêu kinh doanh (Business), giao diện (Design) và khả năng triển khai kỹ thuật (Technology).</li>
+          <li>Rút ngắn thời gian thống nhất yêu cầu với khách hàng và đội ngũ kỹ thuật thông qua prototype trực quan.</li>
+          <li>Dễ dàng mở rộng thêm module mới nhờ nền tảng component và token chuẩn hóa ngay từ đầu.</li>
+        </ul>
+      </div>
+    </section>
+  `;
+}
+
+function openCaseStudyFullscreen(id, event) {
+  if (event) {
+    event.stopPropagation();
+  }
+  const list = (activeProjects && activeProjects.length) ? activeProjects : PROJECTS_DATA;
+  const idx = list.findIndex(item => item.id === id);
+  const p = idx >= 0 ? list[idx] : PROJECTS_DATA.find(item => item.id === id);
+  if (!p) return;
+
+  const popup = document.getElementById("project-detail-popup");
+  const headerMeta = document.getElementById("pd-header-meta");
+  const headerCta = document.getElementById("pd-header-cta");
+  const content = document.getElementById("pd-modal-content");
+  const scrollBody = document.getElementById("pd-scroll-body");
+  if (!popup || !content) return;
+
+  activeFullscreenProjectId = p.id;
+
+  const num = String((idx >= 0 ? idx : 0) + 1).padStart(2, "0");
+  const status = getProjectStatusMeta(p.id);
+
+  if (headerMeta) {
+    headerMeta.innerHTML = `
+      <span class="pd-index-pill">#${num} / ${String(list.length).padStart(2, "0")}</span>
+      <span class="pd-status-badge" style="background:${status.bg}; color:${status.ink};">${status.text}</span>
+      <span class="pd-header-sep" aria-hidden="true">·</span>
+      <span class="pd-client-name">${p.client || "Featured Work"}</span>
+    `;
+  }
+
+  if (headerCta) {
+    const isTaskSync = p.id === "tasksync" || (p.title && p.title.toLowerCase().includes("tasksync"));
+    headerCta.innerHTML = isTaskSync ? `
+      <a href="tasksync-prototype.html" target="_blank" rel="noopener noreferrer" class="pd-proto-link">
+        <span>Mở Prototype</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
       </a>
-    </div>
-  ` : "";
-  content.innerHTML = protoBanner + docHtml;
-
-  // Determine origin coordinates for zoom animation
-  let originX = window.innerWidth / 2;
-  let originY = window.innerHeight / 2;
-
-  // Locate the clicked card element (supports both Bento and Rectangular cards)
-  let card = null;
-  if (event && event.target) {
-    card = event.target.closest('.studio-screen-container') || event.target.closest('.studio-window') || event.target.closest('.folder-body-card') || event.target.closest('.rect-project-card') || event.target.closest('.bento-card') || event.target.closest('article');
-  }
-  if (!card) {
-    card = document.getElementById('studio-window') || document.getElementById('dossier-folder-body') || document.getElementById(`rect-card-${id}`) || document.getElementById(id) || document.querySelector(`[onclick*="${id}"]`);
+    ` : "";
   }
 
-  if (card) {
-    lastClickedCardElement = card;
-    const rect = card.getBoundingClientRect();
-    originX = rect.left + rect.width / 2;
-    originY = rect.top + rect.height / 2;
-  } else if (event && event.clientX && event.clientY) {
-    originX = event.clientX;
-    originY = event.clientY;
-  }
+  content.innerHTML = buildProjectPopupContent(p, idx >= 0 ? idx : 0);
+  if (scrollBody) scrollBody.scrollTop = 0;
 
-  fullscreen.style.transformOrigin = `${originX}px ${originY}px`;
-  fullscreen.style.visibility = 'visible';
-  fullscreen.style.transition = "none";
-  fullscreen.classList.remove("is-open");
-  fullscreen.style.transform = "scale(0.2)";
-  fullscreen.style.opacity = "0";
-
-  if (scrollWrap) scrollWrap.scrollTop = 0;
-  void fullscreen.offsetWidth;
-
-  fullscreen.style.transition = "transform 0.44s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease";
-  fullscreen.classList.add("is-open");
-  fullscreen.style.transform = "scale(1) translate3d(0, 0, 0)";
-  fullscreen.style.opacity = "1";
-
+  popup.classList.add("is-open");
+  popup.setAttribute("aria-hidden", "false");
   document.body.classList.add("in-case-study-mode");
   document.body.style.overflow = "hidden";
-
-  fireConfetti(event);
 }
 
 function closeCaseStudyFullscreen(event) {
@@ -2767,38 +2897,45 @@ function closeCaseStudyFullscreen(event) {
     event.stopPropagation();
   }
 
-  const fullscreen = document.getElementById("case-study-fullscreen");
-  if (!fullscreen || !fullscreen.classList.contains("is-open")) return;
+  const popup = document.getElementById("project-detail-popup");
+  if (!popup || !popup.classList.contains("is-open")) return;
 
-  if (lastClickedCardElement) {
-    const rect = lastClickedCardElement.getBoundingClientRect();
-    fullscreen.style.transformOrigin = `${rect.left + rect.width / 2}px ${rect.top + rect.height / 2}px`;
-  }
-
-  fullscreen.style.transition = "transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.26s ease";
-  fullscreen.style.transform = "scale(0.2)";
-  fullscreen.style.opacity = "0";
-  fullscreen.classList.remove("is-open");
-
+  popup.classList.remove("is-open");
+  popup.setAttribute("aria-hidden", "true");
   document.body.classList.remove("in-case-study-mode");
+
   if (!document.body.classList.contains("in-all-projects-mode")) {
     document.body.style.overflow = "";
   } else {
     document.body.style.overflow = "hidden";
   }
+}
 
-  setTimeout(() => {
-    if (!fullscreen.classList.contains("is-open")) {
-      fullscreen.style.visibility = "hidden";
-      const content = document.getElementById("cs-fullscreen-content");
-      if (content) content.innerHTML = "";
-    }
-  }, 360);
+function handleProjectPopupOverlayClick(event) {
+  if (event && event.target && event.target.id === "project-detail-popup") {
+    closeCaseStudyFullscreen(event);
+  }
+}
+
+function navigateProjectPopup(delta, event) {
+  if (event) {
+    event.preventDefault();
+    event.stopPropagation();
+  }
+  const list = (activeProjects && activeProjects.length) ? activeProjects : PROJECTS_DATA;
+  if (!list.length) return;
+  const curIdx = list.findIndex(item => item.id === activeFullscreenProjectId);
+  const nextIdx = ((curIdx >= 0 ? curIdx : 0) + delta + list.length) % list.length;
+  openCaseStudyFullscreen(list[nextIdx].id);
 }
 
 // Backwards-compatible aliases
-function openCaseStudyModal(id) {
-  openCaseStudyFullscreen(id);
+function openProjectModal(id, event) {
+  openCaseStudyFullscreen(id, event);
+}
+
+function openCaseStudyModal(id, event) {
+  openCaseStudyFullscreen(id, event);
 }
 
 function closeModal() {
@@ -2820,15 +2957,18 @@ function initModalEvents() {
   }
 
   document.addEventListener("keydown", (e) => {
+    const popup = document.getElementById("project-detail-popup");
+    const allView = document.getElementById("all-projects-fullscreen");
     if (e.key === "Escape") {
-      const cs = document.getElementById("case-study-fullscreen");
-      const allView = document.getElementById("all-projects-fullscreen");
-      if (cs && cs.classList.contains("is-open")) {
+      if (popup && popup.classList.contains("is-open")) {
         closeCaseStudyFullscreen(e);
       } else if (allView && allView.classList.contains("is-open")) {
         closeAllProjectsView(e);
       }
       closeContactModal();
+    } else if (popup && popup.classList.contains("is-open")) {
+      if (e.key === "ArrowLeft") navigateProjectPopup(-1, e);
+      if (e.key === "ArrowRight") navigateProjectPopup(1, e);
     }
   });
 }
