@@ -1177,10 +1177,10 @@ const CAREER_CHAPTERS = [
     theme: "sandbox",
     skills: ["figma", "uiux", "ba", "ai"],
     bullets: [
-      "Phân tích yêu cầu và nhu cầu người dùng, làm rõ nghiệp vụ cùng khách hàng/sales để xác định bài toán và phạm vi tính năng. Chuyển hóa yêu cầu thành giải pháp sản phẩm, user flow và thiết kế UI/UX trên Figma.",
-      "Phối hợp với Developer trong quá trình handoff, giải thích yêu cầu và đảm bảo tính năng được triển khai đúng nghiệp vụ.",
-      "Kiểm tra, nghiệm thu sản phẩm sau triển khai và phối hợp xử lý các vấn đề phát sinh.",
-      "Ứng dụng AI tools như Claude để prototype và xây dựng nhanh frontend hỗ trợ kiểm chứng và hoàn thiện giải pháp."
+      "Business Analysis: Tiếp nhận, phân tích và làm rõ yêu cầu nghiệp vụ từ khách hàng hoặc sales.",
+      "Product Solution: Phân tích bài toán, nghiên cứu quy trình và đề xuất giải pháp sản phẩm phù hợp với nhu cầu người dùng và định hướng sản phẩm.",
+      "UI/UX Design: Xây dựng User Flow, thiết kế giao diện Web/Mobile và prototype, tối ưu luồng tương tác và trải nghiệm.",
+      "Product Delivery: Ứng dụng AI hỗ trợ phát triển sản phẩm. Kiểm tra và đảm bảo kết quả triển khai đáp ứng yêu cầu nghiệp vụ và thiết kế."
     ]
   },
   {
@@ -1193,8 +1193,9 @@ const CAREER_CHAPTERS = [
     theme: "vgs",
     skills: ["figma", "uiux", "ba"],
     bullets: [
-      "Trao đổi với khách hàng, lên wireframe, thiết kế UI/UX cho website & mobile app theo yêu cầu.",
-      "Khảo nghiệm và chọn lọc, tối ưu hóa giao diện."
+      "Requirement Analysis: Trao đổi trực tiếp với khách hàng, tiếp nhận và phân tích yêu cầu, chuyển hóa nhu cầu thành giải pháp thiết kế.",
+      "UI/UX Design: Xây dựng Wireframe, thiết kế giao diện Web/Mobile và hoàn thiện prototype theo yêu cầu sản phẩm.",
+      "UX Optimization: Đánh giá, thử nghiệm và tinh chỉnh giao diện nhằm cải thiện luồng thao tác và trải nghiệm người dùng."
     ]
   },
   {
@@ -1207,8 +1208,8 @@ const CAREER_CHAPTERS = [
     theme: "novatech",
     skills: ["figma", "uiux", "photoshop", "illustrator", "capcut"],
     bullets: [
-      "Lên ý tưởng và thiết kế UI/UX web, app, landing page theo yêu cầu của khách hàng trong lĩnh vực e-commerce.",
-      "Phối hợp với team marketing thiết kế các ấn phẩm phục vụ hoạt động truyền thông."
+      "Tham gia quá trình phát triển sản phẩm, phân tích và thiết kế layout, UI/UX cho app và web. Tối ưu giao diện nhằm cải thiện trải nghiệm của khách hàng.",
+      "Thiết kế đồ họa và ấn phẩm phục vụ hoạt động marketing của công ty."
     ]
   },
   {
@@ -1217,12 +1218,13 @@ const CAREER_CHAPTERS = [
     role: "Graphic Designer",
     period: "11/2021 — 02/2023",
     level: "JUNIOR",
-    domain: "",
+    domain: "Print & Brand",
     theme: "global",
     skills: ["photoshop", "illustrator", "print", "capcut"],
     bullets: [
-      "Lên ý tưởng và thiết kế ấn phẩm như box, label, bags, card, khuôn cắt, v.v... phê duyệt màu sắc thành phẩm và chất lượng.",
-      "Thiết kế trong lĩnh vực marketing như poster, banner, logo, brand identity, v.v..."
+      "Trao đổi, tiếp nhận yêu cầu từ khách hàng; tư vấn ý tưởng và định hướng thiết kế phù hợp với mục tiêu thương hiệu.",
+      "Lên ý tưởng và triển khai thiết kế package, label, bags, card... và các ấn phẩm khác.",
+      "Phối hợp với bộ phận sản xuất, kiểm duyệt màu sắc, chất liệu và chất lượng thành phẩm, đảm bảo thiết kế được triển khai chính xác."
     ]
   }
 ];
