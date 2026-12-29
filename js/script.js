@@ -2517,17 +2517,17 @@ function renderAllProjectsGrid() {
   if (!grid) return;
 
   const statusThemes = {
-    tasksync: { text: "LIVE SHIPPED", bg: "var(--neo-cyan)" },
-    explora: { text: "BIOTECH ROI", bg: "var(--neo-yellow)" },
-    miraai: { text: "AI WEARABLE", bg: "var(--neo-pink)" },
-    manage: { text: "FIELD COMMISSIONING", bg: "var(--neo-green)" },
-    "ai-insurance-claims": { text: "B2B PROTOTYPE", bg: "var(--neo-orange)" },
-    "ai-consumer-research": { text: "AI SPECIMEN", bg: "var(--neo-purple)" }
+    tasksync: { text: "LIVE SHIPPED", bg: "var(--tech-cyan-soft, var(--neo-cyan))", ink: "var(--tech-cyan-ink, #0F766E)" },
+    explora: { text: "BIOTECH ROI", bg: "var(--tech-blue-soft, var(--neo-yellow))", ink: "var(--tech-blue-ink, #434EB3)" },
+    miraai: { text: "AI WEARABLE", bg: "var(--tech-indigo-soft, var(--neo-pink))", ink: "var(--tech-indigo-ink, #5B4EE0)" },
+    manage: { text: "FIELD COMMISSIONING", bg: "var(--tech-mint-soft, var(--neo-green))", ink: "var(--tech-mint-ink, #047857)" },
+    "ai-insurance-claims": { text: "B2B PROTOTYPE", bg: "var(--tech-rose-soft, var(--neo-orange))", ink: "var(--tech-rose-ink, #BE123C)" },
+    "ai-consumer-research": { text: "AI SPECIMEN", bg: "var(--tech-indigo-soft, var(--neo-purple))", ink: "var(--tech-indigo-ink, #5B4EE0)" }
   };
 
   grid.innerHTML = PROJECTS_DATA.map((p, idx) => {
     const num = String(idx + 1).padStart(2, "0");
-    const theme = statusThemes[p.id] || { text: "CASE STUDY", bg: "var(--neo-yellow)" };
+    const theme = statusThemes[p.id] || { text: "CASE STUDY", bg: "var(--tech-blue-soft, var(--neo-yellow))", ink: "var(--tech-blue-ink, #434EB3)" };
     const imgSrc = p.image_url || p.image || "assets/tasksync/tasksync-cover.webp";
 
     const metricsHtml = (p.metrics && p.metrics.length) ? `
@@ -2557,7 +2557,7 @@ function renderAllProjectsGrid() {
           </div>
           <div class="rect-card-meta-tags">
             <span class="rect-num-tag">#${num}</span>
-            <span class="rect-status-pill" style="background:${theme.bg}; color:#000;">${theme.text}</span>
+            <span class="rect-status-pill" style="background:${theme.bg}; color:${theme.ink};">${theme.text}</span>
           </div>
         </div>
 
