@@ -37,7 +37,7 @@
   
   --font-serif: 'Fraunces', 'Playfair Display', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'Epilogue', monospace;
+  --font-mono: 'IBM Plex Mono', 'Be Vietnam Pro', ui-monospace, monospace;
   
   --radius-xs: 4px;
   --radius-sm: 8px;
@@ -7436,7 +7436,7 @@ body.in-all-projects-mode .header {
 }
 
 .career-span-pill {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 800;
   letter-spacing: 0.03em;
@@ -7524,7 +7524,7 @@ body.in-all-projects-mode .header {
 }
 
 .career-date-pill {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -7629,7 +7629,7 @@ body.in-all-projects-mode .header {
 }
 
 .career-level-tag {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -8462,7 +8462,7 @@ body.in-all-projects-mode .header {
 .cover-cursor-tag {
   margin-top: 16px;
   margin-left: -3px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 13.5px;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -8529,7 +8529,7 @@ body.in-all-projects-mode .header {
   left: 50%;
   bottom: -22px;
   transform: translateX(-50%);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -9034,7 +9034,7 @@ body.in-all-projects-mode .header {
 }
 
 .pcard-index-pill {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 800;
   padding: 3px 9px;
@@ -9045,7 +9045,7 @@ body.in-all-projects-mode .header {
 }
 
 .pcard-slug {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
   color: var(--text-main);
@@ -9076,7 +9076,7 @@ body.in-all-projects-mode .header {
 }
 
 .pcard-year-pill {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 700;
   padding: 3px 10px;
@@ -9225,7 +9225,7 @@ body.in-all-projects-mode .header {
 }
 
 .pcard-meta-chip strong {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 10.5px;
   color: var(--text-main);
   letter-spacing: 0.02em;
@@ -9276,7 +9276,7 @@ body.in-all-projects-mode .header {
 }
 
 .pcard-metric-val {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 17px;
   font-weight: 800;
   line-height: 1.1;

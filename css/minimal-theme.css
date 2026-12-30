@@ -63,6 +63,7 @@
   --min-shadow-lg: 0 20px 46px rgba(94, 106, 210, 0.11);
 
   --font-serif: 'Plus Jakarta Sans', 'Be Vietnam Pro', -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Be Vietnam Pro', ui-monospace, monospace;
 }
 
 [data-style="minimal"][data-theme="dark"] {
